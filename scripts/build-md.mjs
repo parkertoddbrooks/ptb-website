@@ -50,7 +50,8 @@ const esc = (s = '') => String(s).replace(/([\\[\]*_`])/g, '\\$1');
 // Sub-lines may carry *italic* (e.g. —*AD*); keep those asterisks as Markdown.
 const escSub = (s = '') => esc(s).replace(/\\\*([^*]+)\\\*/g, '*$1*');
 const link = (label, url) => (url ? `[${esc(label)}](${url})` : esc(label));
-const links = (arr) => arr.filter((l) => l && (l.href || l.page)).map((l) => link(String(l.label || '').replace(/\*/g, ''), l.href || `${SITE_URL}/#${l.page}`)).join(' · ');
+const pageHref = (l) => `${SITE_URL}/#${l.page}${l.section ? '/' + l.section : ''}`;
+const links = (arr) => arr.filter((l) => l && (l.href || l.page)).map((l) => link(String(l.label || '').replace(/\*/g, ''), l.href || pageHref(l))).join(' · ');
 
 // Plain ASCII punctuation for human-readable Markdown/text (no curly quotes, NBSP, or mojibake if viewed without UTF-8).
 const cleanPlain = (s = '') => String(s)
@@ -73,12 +74,12 @@ line(`Agents: API: ${SITE_URL}/api · sitemap.md: ${SITE_URL}/sitemap.md · llms
 line();
 line(S.home.body);
 line();
-if (S.home.bodyLink) { line(link(S.home.bodyLink.label.replace(/\*/g, ''), `${SITE_URL}/#${S.home.bodyLink.page}`)); line(); }
+if (S.home.bodyLink) { line(link(S.home.bodyLink.label.replace(/\*/g, ''), pageHref(S.home.bodyLink))); line(); }
 if (S.home.links) { line(links(S.home.links)); line(); }
 line(S.home.intro);
-if (S.home.introLink) { line(); line(link(S.home.introLink.label, `${SITE_URL}/#${S.home.introLink.page}`)); }
+if (S.home.introLink) { line(); line(link(S.home.introLink.label, pageHref(S.home.introLink))); }
 line();
-if (S.home.art) { line(`**${S.home.art.kicker}.** ${S.home.art.text.replace(/\*/g, '')}`); line(); line(link(S.home.art.link.label.replace(/\*/g, ''), `${SITE_URL}/#${S.home.art.link.page}`)); line(); }
+if (S.home.art) { line(`**${S.home.art.kicker}.** ${S.home.art.text.replace(/\*/g, '')}`); line(); line(link(S.home.art.link.label.replace(/\*/g, ''), pageHref(S.home.art.link))); line(); }
 
 // Written & Spoken Words — chronological, grouped by year, newest first.
 line('## Written & Spoken Words');
@@ -394,6 +395,8 @@ fs.writeFileSync(path.join(ROOT, 'llms.txt'), cleanPlain(llms.join('\n')));
 
   const sitemapUrls = [
     `${SITE_URL}/`,
+    `${SITE_URL}/ask`,
+    `${SITE_URL}/ask/connect`,
     `${SITE_URL}/index.md`,
     `${SITE_URL}/sitemap.md`,
     `${SITE_URL}/llms.txt`,
