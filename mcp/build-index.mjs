@@ -43,6 +43,30 @@ const platform = (url) => {
 };
 const mdLinks = (links) => links.filter((l) => l.url).map((l) => `- [${strip(l.label)}](${l.url})`).join('\n');
 const names = (s) => String(s || '').split(/\s*(?:&|,| and | feat\. | ft\. )\s*/).map(strip).filter((x) => x && !/^unknown artist$/i.test(x));
+const normTitle = (s) => strip(s).toLowerCase().replace(/\s+/g, ' ');
+const normUrl = (u) => String(u || '').trim().replace(/\/+$/, '').toLowerCase();
+const isExtUrl = (u) => {
+  try {
+    const p = new URL(u);
+    return (p.protocol === 'https:' || p.protocol === 'http:') && p.origin !== SITE_URL;
+  } catch {
+    return false;
+  }
+};
+const addTag = (entry, tag) => { if (tag && !entry.tags.includes(tag)) entry.tags.push(tag); };
+const mergeUniqueLinks = (target, additions) => {
+  const seen = new Set(target.filter((l) => l.url).map((l) => normUrl(l.url)));
+  let changed = false;
+  for (const l of additions) {
+    if (!l.url) continue;
+    const key = normUrl(l.url);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    target.push(l);
+    changed = true;
+  }
+  return changed;
+};
 
 export function loadSite() {
   const sandbox = { window: {} };
@@ -67,6 +91,7 @@ export function entries() {
   };
 
   // ---- Written & Spoken Words ----
+  const blogByTitle = new Map();
   for (const p of S.blog) {
     const podcast = p.kind === 'Podcast';
     const m = String(p.kind || '').match(/^([^(]+?)\s*(?:\(([^)]*)\))?$/) || [];
@@ -75,18 +100,23 @@ export function entries() {
     if (p.href) links.push({ label: platform(p.href), url: p.href });
     for (const l of p.links || []) links.push({ label: l.label, url: siteHref(l) });
     const anchor = autoAnchor(p, podcast ? 'speaking-' : 'writing-', p.title);
-    const text = [p.sub, p.desc, p.credit && `Credit: ${p.credit}`].filter(Boolean).map(strip).join('\n\n');
-    out.push({
+    const baseText = [p.sub, p.desc, p.credit && `Credit: ${p.credit}`].filter(Boolean).map(strip).join('\n\n');
+    const entry = {
       id: uniq(anchor),
       title: strip(p.title),
       kind: (m[1] || p.kind || 'Writing').trim(),
       date: isoDate(p.date),
       url: `${SITE_URL}/#blog/${anchor}`,
       tags: [m[2]].filter(Boolean),
-      text: [text, links.length ? mdLinks(links) : ''].filter(Boolean).join('\n\n'),
+      text: [baseText, links.length ? mdLinks(links) : ''].filter(Boolean).join('\n\n'),
       links,
       page: 'blog', section, original: p.href || null,
-    });
+    };
+    out.push(entry);
+    const key = normTitle(p.title);
+    const extUrls = new Set(links.map((l) => l.url).filter(isExtUrl).map(normUrl));
+    if (!blogByTitle.has(key)) blogByTitle.set(key, []);
+    blogByTitle.get(key).push({ entry, date: entry.date, extUrls, baseText });
   }
 
   // ---- Selected Works (Photography is a grid of Instagram posts: one entry for the section) ----
@@ -125,33 +155,72 @@ export function entries() {
   }
 
   // ---- Technology & Research: each section, then each project in it ----
+  const canonicalTechTitles = new Set();
+  for (const g of S.techGroups) {
+    for (const t of g.items) {
+      if (!t.alsoIn) canonicalTechTitles.add(normTitle(t.name));
+    }
+  }
+  const pendingAlsoIn = new Map();
   for (const g of S.techGroups) {
     const gid = secId(g.label);
+    const groupLabel = strip(g.label);
     if (g.sub !== 2) {
-      out.push({ id: uniq(gid), title: strip(g.label), kind: 'Tech section', date: null, url: `${SITE_URL}/#tech/${gid}`, text: strip(g.intro || ''), links: (g.introLinks || []).map((l) => ({ label: l.label, url: siteHref(l) })), page: 'tech', section: strip(g.label) });
+      out.push({ id: uniq(gid), title: groupLabel, kind: 'Tech section', date: null, url: `${SITE_URL}/#tech/${gid}`, text: strip(g.intro || ''), links: (g.introLinks || []).map((l) => ({ label: l.label, url: siteHref(l) })), page: 'tech', section: groupLabel });
     }
     for (const t of g.items) {
+      // Keep autoAnchor call order identical to index.html even for skipped cross-listings.
       const anchor = autoAnchor(t, 'tech-', t.name);
       const shown = (t.links || []).filter((x) => !x.pending && !x.localOnly && (x.href || x.page));
       const links = shown.map((x) => ({ label: x.label, url: siteHref(x) }));
       if (t.jumpLink) links.push({ label: t.jumpLink.label, url: siteHref(t.jumpLink) });
-      const text = [
+      const key = normTitle(t.name);
+      const techDate = isoDate(t.when) || isoDate(t.year);
+      const blogMatches = blogByTitle.get(key) || [];
+      const blogMatch = techDate && blogMatches.find((b) => (
+        b.date && b.date === techDate && links.some((l) => isExtUrl(l.url) && b.extUrls.has(normUrl(l.url)))
+      ));
+      if (blogMatch) {
+        addTag(blogMatch.entry, groupLabel);
+        if (mergeUniqueLinks(blogMatch.entry.links, links)) {
+          blogMatch.entry.text = [blogMatch.baseText, blogMatch.entry.links.length ? mdLinks(blogMatch.entry.links) : ''].filter(Boolean).join('\n\n');
+        }
+        continue;
+      }
+      if (t.alsoIn && canonicalTechTitles.has(key)) {
+        if (!pendingAlsoIn.has(key)) pendingAlsoIn.set(key, []);
+        pendingAlsoIn.get(key).push({ group: groupLabel, links });
+        continue;
+      }
+      const baseText = [
         t.desc,
         t.credit && `Credit: ${[t.company, ...[].concat(t.credit)].filter(Boolean).join(' · ')}`,
         t.note && `Project note: ${t.note}`,
       ].filter(Boolean).map((s) => String(s).replace(/<[^>]+>/g, '')).join('\n\n');
-      out.push({
+      const entry = {
         id: uniq(anchor),
         title: strip(t.name),
         kind: 'Project',
-        date: isoDate(t.when) || isoDate(t.year),
+        date: techDate,
         url: `${SITE_URL}/#tech/${anchor}`,
         people: [].concat(t.credit || []).map(strip).filter((c) => !/:/.test(c)),
-        tags: [strip(g.label), t.status, !isoDate(t.when) && t.when].filter(Boolean),
-        text: [text, links.length ? mdLinks(links) : ''].filter(Boolean).join('\n\n'),
+        tags: [groupLabel, t.status, !isoDate(t.when) && t.when].filter(Boolean),
+        text: [baseText, links.length ? mdLinks(links) : ''].filter(Boolean).join('\n\n'),
         links,
-        page: 'tech', section: strip(g.label), status: t.status || null,
-      });
+        page: 'tech', section: groupLabel, status: t.status || null,
+      };
+      if (!t.alsoIn && pendingAlsoIn.has(key)) {
+        let changed = false;
+        for (const extra of pendingAlsoIn.get(key)) {
+          addTag(entry, extra.group);
+          if (mergeUniqueLinks(entry.links, extra.links)) changed = true;
+        }
+        if (changed) {
+          entry.text = [baseText, entry.links.length ? mdLinks(entry.links) : ''].filter(Boolean).join('\n\n');
+        }
+        pendingAlsoIn.delete(key);
+      }
+      out.push(entry);
     }
   }
 

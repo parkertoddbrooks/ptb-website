@@ -7,15 +7,15 @@ Agents: API: https://parkertoddbrooks.com/api | sitemap.md: https://parkertoddbr
 
 At Apple Music, I helped build a way to identify the records in a DJ Mix so the people who made them could get paid. Years later, I made a cover of *It Ain't All Flowers* by Sturgill Simpson with AI. That put me on the other side of a familiar question. Whose work went into what I'd made, and how should they get credit?
 
-[Read my proposal for how this could work while you listen: Work in Progress Music](https://parkertoddbrooks.com/#tech)
+[Read my proposal for how this could work while you listen: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)
 
 I'm building WIP Computer so you can carry your memory and identity from one AI tool to another and decide what each one is allowed to do.
 
-[Explore WIP Computer](https://parkertoddbrooks.com/#tech)
+[Explore WIP Computer](https://parkertoddbrooks.com/#tech/sec-wip-computer)
 
 **Art.** Just like with It Ain't All Flowers (Cover), I am not sure what to call this other than it looks like magick to me.
 
-[Explore the series: Emerge (Hyper-media-ocrity?)](https://parkertoddbrooks.com/#works)
+[Explore the series: Emerge (Hyper-media-ocrity?)](https://parkertoddbrooks.com/#works/works-emerge)
 
 ## Written & Spoken Words
 
@@ -26,13 +26,13 @@ Essays, field notes, fiction, papers, and conversations.
 - 2026.12.24 - [We Are Everywhere Computer](https://x.com/Boomcat/status/2136364924649746615) - Field Note (Emergent Behavior)
   - Written by Gemini 4 Neon. Published by Parker Todd Brooks.
   - A review by Google's Gemini 4 Neon of the WEAC (We Are Everywhere Computer) server's code from September 2025, plus the original prompt.
-  - [X (Article)](https://x.com/Boomcat/status/2136364924649746615) | [Related: WEAC (Selected Works)](https://parkertoddbrooks.com/#works)
+  - [X (Article)](https://x.com/Boomcat/status/2136364924649746615) | [Related: WEAC (Selected Works)](https://parkertoddbrooks.com/#works/works-weac)
 - 2026.12.19 - [Did My Imagination Become Your Competition?](https://x.com/Boomcat/status/2134442351787704694) - Essay (AI)
   - What interests me is how closely the economic incentives of frontier AI companies could come to resemble their safety policies. And how difficult it's going to be for any of us to tell the difference.
   - [X (Article)](https://x.com/Boomcat/status/2134442351787704694)
 - 2026.10.22 - [Work in Progress Music: A Proposal](https://wip.computer/wip-music/a-proposal/#full) - Paper (Music Policy)
   - The paper: a settlement layer for AI music, built on what Apple Music's DJ Mixes already proved.
-  - [WIP Computer (Post)](https://wip.computer/wip-music/a-proposal/#full) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech)
+  - [WIP Computer (Post)](https://wip.computer/wip-music/a-proposal/#full) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)
 - 2026.10.19 - [An Embodiment of Knowledge: Notes from a slice of the US supply chain](https://x.com/boomcat/status/2112275662434365888) - Essay (Hardware)
   - [X (Article)](https://x.com/boomcat/status/2112275662434365888)
 - 2026.10.15 - [American Dynamism: The Missing Handoff](https://x.com/boomcat/status/2110816911462388206) - Essay (Hardware)
@@ -54,31 +54,31 @@ Essays, field notes, fiction, papers, and conversations.
   - [X (Article)](https://x.com/boomcat/status/2020392686931571187)
 - 2026.01.15 - [A Concrete Plan for UHI (Since You Asked)](https://x.com/boomcat/status/2011971611620978726) - Essay (Music Policy)
   - The framework (why money flows, who gets paid) and the architecture (namespace, attribution, payment) for paying artists when AI makes music.
-  - [X (Article)](https://x.com/boomcat/status/2011971611620978726) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech)
+  - [X (Article)](https://x.com/boomcat/status/2011971611620978726) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)
 
 ### 2025
 
 - 2025.12.19 - [From Schedule I to Samples: Rethinking Broken Classifications](https://parkertoddbrooks.bearblog.dev/rethinking-broken-classifications/) - Essay (Music Rights)
   - What cannabis reform reveals about copyright, creativity, and progress once thought impossible
-  - [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/rethinking-broken-classifications/) | [X (Article)](https://x.com/boomcat/status/2002109850583515358) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech)
+  - [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/rethinking-broken-classifications/) | [X (Article)](https://x.com/boomcat/status/2002109850583515358) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)
 - 2025.12.05 - [Move, Human: How Innovation in Music Rights Will Define Our Creative Future, pt II](https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future-ptii/) - Essay (Music Rights)
   - Stream to prompt as the next format, the path the AI music lawsuits are on, and the case for permission first.
-  - [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future-ptii/) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech)
+  - [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future-ptii/) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)
 - 2025.07.25 - [We are here.](https://x.com/boomcat/status/1948948205183664553) - Field Note
   - [X (Article)](https://x.com/boomcat/status/1948948205183664553)
 - 2025.06.09 - [(WIP) Embracing the Inevitable: Harmonizing Innovation and Legacy in Music](https://parkertoddbrooks.bearblog.dev/embracing-the-inevitable/) - Essay (Music Rights)
   - Metallica vs. Napster, and how Apple legitimized what people were already doing with iTunes Match.
-  - [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/embracing-the-inevitable/) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech)
+  - [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/embracing-the-inevitable/) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)
 - 2025.06.03 - [The Echo of Silence](https://x.com/boomcat/status/1930041781791723731) - Fiction
   - [X (Article)](https://x.com/boomcat/status/1930041781791723731)
 - 2025.05.30 - [Bone Dust - Pilot Episode: "The First Fracture"](https://x.com/boomcat/status/1928643236043829342) - Fiction
   - [X (Article)](https://x.com/boomcat/status/1928643236043829342)
 - 2025.05.12 - [Galaxy Brain Survey](https://parkertoddbrooks.bearblog.dev/galaxy-brain-survey/) - Essay (AI)
   - A follow-on to Move, Human. AI-generated tracks will always be created, and our choice is whether to enable and compensate them properly, starting at the moment of creation.
-  - [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/galaxy-brain-survey/) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech)
+  - [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/galaxy-brain-survey/) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)
 - 2025.05.03 - [Thoughts in Progress: Music & AI](https://parkertoddbrooks.bearblog.dev/music-ai-winter-2025/) - Essay (Liner Notes)
   - Making music again with AI, and the instinct to pay first and distribute later.
-  - [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/music-ai-winter-2025/) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech)
+  - [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/music-ai-winter-2025/) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)
 - 2025.04.29 - [Music: Winter/Spring 2025](https://parkertoddbrooks.bearblog.dev/ptbla-winterspring-2025) - Essay (Liner Notes)
   - [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/ptbla-winterspring-2025)
 - 2025.04.29 - [Culinary Arts: Paris](https://parkertoddbrooks.bearblog.dev/ptbparis-culinary-arts/) - Essay (Food, Paris, Google Maps)
@@ -89,7 +89,7 @@ Essays, field notes, fiction, papers, and conversations.
   - [GitHub (Repo)](https://github.com/parkertoddbrooks/an-ai-thesis--empowering-humanity/tree/main)
 - 2025.04.24 - ERA Protocol - Paper (AI Research)
   - Originally published 03/30/2025
-  - [Technology & Research (Project Note)](https://parkertoddbrooks.com/#tech)
+  - [Technology & Research (Project Note)](https://parkertoddbrooks.com/#tech/tech-era-protocol)
 - 2025.04.09 - [The Role I Envision Inside the Frontier](https://github.com/parkertoddbrooks/ideal-role-at-frontier-lab) - Essay (AI)
   - A written exploration of AI product work, frontier labs, human agency, and the kind of operating role needed as AI systems become creative and infrastructural collaborators.
   - [GitHub (Repo)](https://github.com/parkertoddbrooks/ideal-role-at-frontier-lab)
@@ -98,7 +98,7 @@ Essays, field notes, fiction, papers, and conversations.
 
 - 2024.11.14 - [Move, Human: Why Innovation in Music Rights Will Shape Our Creative Future](https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future) - Essay (Music Rights)
   - The original: DJ Mixes as proof, a warning from Web3, and expanding DJ Mixes to stems and samples.
-  - [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future) | [X (Article)](https://x.com/boomcat/status/1921330952363815405) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech)
+  - [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future) | [X (Article)](https://x.com/boomcat/status/1921330952363815405) | [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)
 - 2024.07.28 - [An AI Thesis: Empowering Humanity](https://github.com/parkertoddbrooks/an-ai-thesis--empowering-humanity/blob/main/revs/v2024-07-28.md) - Essay (AI)
   - v2024-07-28 | WIP thoughts on working with AI
   - An early public thesis on working with AI, human agency, and AI-assisted product development. Originally published July 28, 2024.
@@ -627,7 +627,7 @@ Accepted pull requests contributed upstream.
 - 2010 - 2014 - Daphne - The shared web platform and configuration engine built under Topspin Labs to unify Download Anywhere, Bleach, Link Builder, iFrame Anywhere, and YouTube Email for Media into one system. Setting up a campaign once in Daphne saved a single configuration that carried across tools (so a Download Anywhere setup also produced a matching Bleach widget and Link Builder share links) and included live Sharealytics reporting. Between 2011 and early 2014, artists and teams saved more than 7,000 campaign configurations on it.
   - Credit: Topspin Media | Product lead & designer
 
-[See Topspin Creative Services in Selected Works / Direct to Fan](https://parkertoddbrooks.com/#works)
+[See Topspin Creative Services in Selected Works / Direct to Fan](https://parkertoddbrooks.com/#works/works-topspin)
 
 ## Playlists
 

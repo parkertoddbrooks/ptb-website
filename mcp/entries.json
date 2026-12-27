@@ -59,7 +59,8 @@
       "date": "2026-10-22",
       "url": "https://parkertoddbrooks.com/#blog/writing-work-in-progress-music-a-proposal",
       "tags": [
-        "Music Policy"
+        "Music Policy",
+        "Work in Progress Music"
       ],
       "text": "The paper: a settlement layer for AI music, built on what Apple Music’s DJ Mixes already proved.\n\n- [wip.computer](https://wip.computer/wip-music/a-proposal/#full)\n- [WIP Computer (Post)](https://wip.computer/wip-music/a-proposal/#full)\n- [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)",
       "links": [
@@ -259,7 +260,8 @@
       "date": "2026-01-15",
       "url": "https://parkertoddbrooks.com/#blog/writing-a-concrete-plan-for-uhi-since-you-asked",
       "tags": [
-        "Music Policy"
+        "Music Policy",
+        "Work in Progress Music"
       ],
       "text": "The framework (why money flows, who gets paid) and the architecture (namespace, attribution, payment) for paying artists when AI makes music.\n\n- [X](https://x.com/boomcat/status/2011971611620978726)\n- [X (Article)](https://x.com/boomcat/status/2011971611620978726)\n- [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)",
       "links": [
@@ -287,7 +289,8 @@
       "date": "2025-12-19",
       "url": "https://parkertoddbrooks.com/#blog/writing-from-schedule-i-to-samples-rethinking-broken-classifications",
       "tags": [
-        "Music Rights"
+        "Music Rights",
+        "Work in Progress Music"
       ],
       "text": "What cannabis reform reveals about copyright, creativity, and progress once thought impossible\n\n- [Bear Blog](https://parkertoddbrooks.bearblog.dev/rethinking-broken-classifications/)\n- [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/rethinking-broken-classifications/)\n- [X (Article)](https://x.com/boomcat/status/2002109850583515358)\n- [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)",
       "links": [
@@ -319,7 +322,8 @@
       "date": "2025-12-05",
       "url": "https://parkertoddbrooks.com/#blog/writing-move-human-how-innovation-in-music-rights-will-define-our-cr",
       "tags": [
-        "Music Rights"
+        "Music Rights",
+        "Work in Progress Music"
       ],
       "text": "Stream to prompt as the next format, the path the AI music lawsuits are on, and the case for permission first.\n\n- [Bear Blog](https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future-ptii/)\n- [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future-ptii/)\n- [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)",
       "links": [
@@ -369,7 +373,8 @@
       "date": "2025-06-09",
       "url": "https://parkertoddbrooks.com/#blog/writing-wip-embracing-the-inevitable-harmonizing-innovation-and-lega",
       "tags": [
-        "Music Rights"
+        "Music Rights",
+        "Work in Progress Music"
       ],
       "text": "Metallica vs. Napster, and how Apple legitimized what people were already doing with iTunes Match.\n\n- [Bear Blog](https://parkertoddbrooks.bearblog.dev/embracing-the-inevitable/)\n- [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/embracing-the-inevitable/)\n- [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)",
       "links": [
@@ -441,7 +446,8 @@
       "date": "2025-05-12",
       "url": "https://parkertoddbrooks.com/#blog/writing-galaxy-brain-survey",
       "tags": [
-        "AI"
+        "AI",
+        "Work in Progress Music"
       ],
       "text": "A follow-on to Move, Human. AI-generated tracks will always be created, and our choice is whether to enable and compensate them properly, starting at the moment of creation.\n\n- [Bear Blog](https://parkertoddbrooks.bearblog.dev/galaxy-brain-survey/)\n- [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/galaxy-brain-survey/)\n- [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)",
       "links": [
@@ -469,7 +475,8 @@
       "date": "2025-05-03",
       "url": "https://parkertoddbrooks.com/#blog/writing-music-ai-winter-2025",
       "tags": [
-        "Liner Notes"
+        "Liner Notes",
+        "Work in Progress Music"
       ],
       "text": "Making music again with AI, and the instinct to pay first and distribute later.\n\n- [Bear Blog](https://parkertoddbrooks.bearblog.dev/music-ai-winter-2025/)\n- [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/music-ai-winter-2025/)\n- [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)",
       "links": [
@@ -613,7 +620,8 @@
       "date": "2024-11-14",
       "url": "https://parkertoddbrooks.com/#blog/writing-move-human-why-innovation-in-music-rights-will-shape-our-cre",
       "tags": [
-        "Music Rights"
+        "Music Rights",
+        "Work in Progress Music"
       ],
       "text": "The original: DJ Mixes as proof, a warning from Web3, and expanding DJ Mixes to stems and samples.\n\n- [Bear Blog](https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future)\n- [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future)\n- [X (Article)](https://x.com/boomcat/status/1921330952363815405)\n- [Related: Work in Progress Music](https://parkertoddbrooks.com/#tech/sec-work-in-progress-music)",
       "links": [
@@ -2109,62 +2117,6 @@
       "status": null
     },
     {
-      "id": "tech-site-playlist-insights",
-      "title": "Playlist Insights",
-      "kind": "Project",
-      "date": null,
-      "url": "https://parkertoddbrooks.com/#tech/tech-site-playlist-insights",
-      "people": [],
-      "tags": [
-        "On This Site",
-        "Live"
-      ],
-      "text": "Stats for every playlist on this site: top artists, labels and records, genres, eras, how new the music was, and what lasts year after year. My playlists (taste) and Apple Music Replay (listening) are always counted apart. Built from the public playlist pages and open music databases; no account needed. Part of WIP Network Graph, MIT licensed.\n\n- [Playlist Insights (Page)](https://parkertoddbrooks.com/#playlist-insights)",
-      "links": [
-        {
-          "label": "Playlist Insights (Page)",
-          "url": "https://parkertoddbrooks.com/#playlist-insights"
-        }
-      ],
-      "page": "tech",
-      "section": "On This Site",
-      "status": null
-    },
-    {
-      "id": "tech-site-wip-writer",
-      "title": "WIP Writer",
-      "kind": "Project",
-      "date": null,
-      "url": "https://parkertoddbrooks.com/#tech/tech-site-wip-writer",
-      "people": [],
-      "tags": [
-        "On This Site",
-        "Live"
-      ],
-      "text": "The GitHub diff viewer for writing. For prose, not code. Every folder is a piece and every commit is a revision, so you can read any two side by side, leave notes on a paragraph, and work through the piece with an AI without copying and pasting. Built to work with any model; it runs on Claude today.\n\nProject note: Started the night of October 21, 2026, when the WIP Music manifesto went through twelve revisions with Claude, GPT, Grok and an outside reviewer, and the copying and pasting between them became the problem. Today it’s a working sketch I use every day: revisions side by side, notes and edits sent to the model with replies under each paragraph, and a reader page. The app itself comes later.",
-      "links": [],
-      "page": "tech",
-      "section": "On This Site",
-      "status": null
-    },
-    {
-      "id": "tech-site-infinite-ui",
-      "title": "∞ Infinite UI",
-      "kind": "Project",
-      "date": null,
-      "url": "https://parkertoddbrooks.com/#tech/tech-site-infinite-ui",
-      "people": [],
-      "tags": [
-        "On This Site",
-        "Live"
-      ],
-      "text": "I wanted moving through this notebook to feel effortless, so you can put on a record and swipe through the photos while it plays.",
-      "links": [],
-      "page": "tech",
-      "section": "On This Site",
-      "status": null
-    },
-    {
       "id": "tech-site-ask-parker",
       "title": "Ask Parker.",
       "kind": "Project",
@@ -2510,7 +2462,8 @@
       "url": "https://parkertoddbrooks.com/#tech/tech-playlist-insights",
       "people": [],
       "tags": [
-        "Apps & Tools"
+        "Apps & Tools",
+        "On This Site"
       ],
       "text": "Stats for every playlist on this site: top artists, labels and records, genres, eras, how new the music was, and what lasts year after year. My playlists (taste) and Apple Music Replay (listening) are always counted apart. Built from the public playlist pages and open music databases; no account needed. Part of WIP Network Graph, MIT licensed.\n\n- [Playlist Insights (Page)](https://parkertoddbrooks.com/#playlist-insights)\n- [Playlist Insights (Guide)](https://github.com/wipcomputer/wip-dev-kit/blob/main/network-graph/docs/use/playlist-insights.md)",
       "links": [
@@ -2535,7 +2488,8 @@
       "url": "https://parkertoddbrooks.com/#tech/tech-wip-writer",
       "people": [],
       "tags": [
-        "Apps & Tools"
+        "Apps & Tools",
+        "On This Site"
       ],
       "text": "The GitHub diff viewer for writing. For prose, not code. Every folder is a piece and every commit is a revision, so you can read any two side by side, leave notes on a paragraph, and work through the piece with an AI without copying and pasting. Built to work with any model; it runs on Claude today.\n\nProject note: Started the night of October 21, 2026, when the WIP Music manifesto went through twelve revisions with Claude, GPT, Grok and an outside reviewer, and the copying and pasting between them became the problem. Today it’s a working sketch I use every day: revisions side by side, notes and edits sent to the model with replies under each paragraph, and a reader page. The app itself comes later.",
       "links": [],
@@ -2552,7 +2506,8 @@
       "people": [],
       "tags": [
         "Apps & Tools",
-        "Live"
+        "Live",
+        "On This Site"
       ],
       "text": "I wanted moving through this notebook to feel effortless. You can put on a record, open a photo, and swipe through the years while the music plays. Close the gallery and you’re right where you left off.\n\nProject note: If you just want to look at pictures, you can go through the whole notebook that way. Stay in one gallery or tap ∞ to keep going through every photo on the site. The captions tell you who’s there, what you’re looking at, and how I was involved. You can switch the background between black and white.\n\nThe small player and the full player are two views of the same thing. Open the full player when you want to spend time with a record. Close it and the music stays with you while you browse. When you’re done, swipe the small player away the way you’d archive an email.\n\nI spent a lot of time on where your thumb lands. On a phone, you can swipe the shelf open and closed. The area that responds to your touch is bigger than the little mark you see. You shouldn’t have to stop looking at a photograph to aim for the thing that closes it.\n\n- [Infinite UI (Code)](https://github.com/wipcomputer/wip-dev-kit/tree/main/web/infinite-ui)\n- [Highlight to Share (Code)](https://github.com/wipcomputer/wip-dev-kit/tree/main/web/highlight-to-share)\n- [Lēsa (Code)](https://github.com/wipcomputer/wip-dev-kit/tree/main/lesa)",
       "links": [
@@ -2759,182 +2714,6 @@
       "links": [],
       "page": "tech",
       "section": "Work in Progress Music"
-    },
-    {
-      "id": "tech-work-in-progress-music-a-proposal",
-      "title": "Work in Progress Music: A Proposal",
-      "kind": "Project",
-      "date": "2026-10-22",
-      "url": "https://parkertoddbrooks.com/#tech/tech-work-in-progress-music-a-proposal",
-      "people": [],
-      "tags": [
-        "Work in Progress Music"
-      ],
-      "text": "The paper: a settlement layer for AI music, built on what Apple Music's DJ Mixes already proved.\n\n- [WIP Computer (Post)](https://wip.computer/wip-music/a-proposal/#full)",
-      "links": [
-        {
-          "label": "WIP Computer (Post)",
-          "url": "https://wip.computer/wip-music/a-proposal/#full"
-        }
-      ],
-      "page": "tech",
-      "section": "Work in Progress Music",
-      "status": null
-    },
-    {
-      "id": "tech-a-concrete-plan-for-uhi-since-you-asked",
-      "title": "A Concrete Plan for UHI (Since You Asked)",
-      "kind": "Project",
-      "date": "2026-01-15",
-      "url": "https://parkertoddbrooks.com/#tech/tech-a-concrete-plan-for-uhi-since-you-asked",
-      "people": [],
-      "tags": [
-        "Work in Progress Music"
-      ],
-      "text": "The framework (why money flows, who gets paid) and the architecture (namespace, attribution, payment) for paying artists when AI makes music.\n\n- [X (Article)](https://x.com/boomcat/status/2011971611620978726)",
-      "links": [
-        {
-          "label": "X (Article)",
-          "url": "https://x.com/boomcat/status/2011971611620978726"
-        }
-      ],
-      "page": "tech",
-      "section": "Work in Progress Music",
-      "status": null
-    },
-    {
-      "id": "tech-from-schedule-i-to-samples-rethinking-broken-classifications",
-      "title": "From Schedule I to Samples: Rethinking Broken Classifications",
-      "kind": "Project",
-      "date": "2025-12-19",
-      "url": "https://parkertoddbrooks.com/#tech/tech-from-schedule-i-to-samples-rethinking-broken-classifications",
-      "people": [],
-      "tags": [
-        "Work in Progress Music"
-      ],
-      "text": "What cannabis reform reveals about copyright, creativity, and progress once thought impossible.\n\n- [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/rethinking-broken-classifications/)\n- [X (Article)](https://x.com/boomcat/status/2002109850583515358)",
-      "links": [
-        {
-          "label": "Bear Blog (Post)",
-          "url": "https://parkertoddbrooks.bearblog.dev/rethinking-broken-classifications/"
-        },
-        {
-          "label": "X (Article)",
-          "url": "https://x.com/boomcat/status/2002109850583515358"
-        }
-      ],
-      "page": "tech",
-      "section": "Work in Progress Music",
-      "status": null
-    },
-    {
-      "id": "tech-move-human-how-innovation-in-music-rights-will-define-our-cr",
-      "title": "Move, Human: How Innovation in Music Rights Will Define Our Creative Future, pt II",
-      "kind": "Project",
-      "date": "2025-12-05",
-      "url": "https://parkertoddbrooks.com/#tech/tech-move-human-how-innovation-in-music-rights-will-define-our-cr",
-      "people": [],
-      "tags": [
-        "Work in Progress Music"
-      ],
-      "text": "Stream to prompt as the next format, the path the AI music lawsuits are on, and the case for permission first.\n\n- [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future-ptii/)",
-      "links": [
-        {
-          "label": "Bear Blog (Post)",
-          "url": "https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future-ptii/"
-        }
-      ],
-      "page": "tech",
-      "section": "Work in Progress Music",
-      "status": null
-    },
-    {
-      "id": "tech-wip-embracing-the-inevitable-harmonizing-innovation-and-lega",
-      "title": "(WIP) Embracing the Inevitable: Harmonizing Innovation and Legacy in Music",
-      "kind": "Project",
-      "date": "2025-06-09",
-      "url": "https://parkertoddbrooks.com/#tech/tech-wip-embracing-the-inevitable-harmonizing-innovation-and-lega",
-      "people": [],
-      "tags": [
-        "Work in Progress Music"
-      ],
-      "text": "Metallica vs. Napster, and how Apple legitimized what people were already doing with iTunes Match.\n\n- [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/embracing-the-inevitable/)",
-      "links": [
-        {
-          "label": "Bear Blog (Post)",
-          "url": "https://parkertoddbrooks.bearblog.dev/embracing-the-inevitable/"
-        }
-      ],
-      "page": "tech",
-      "section": "Work in Progress Music",
-      "status": null
-    },
-    {
-      "id": "tech-galaxy-brain-survey",
-      "title": "Galaxy Brain Survey",
-      "kind": "Project",
-      "date": "2025-05-12",
-      "url": "https://parkertoddbrooks.com/#tech/tech-galaxy-brain-survey",
-      "people": [],
-      "tags": [
-        "Work in Progress Music"
-      ],
-      "text": "A follow-on to Move, Human. AI-generated tracks will always be created, and our choice is whether to enable and compensate them properly, starting at the moment of creation.\n\n- [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/galaxy-brain-survey/)",
-      "links": [
-        {
-          "label": "Bear Blog (Post)",
-          "url": "https://parkertoddbrooks.bearblog.dev/galaxy-brain-survey/"
-        }
-      ],
-      "page": "tech",
-      "section": "Work in Progress Music",
-      "status": null
-    },
-    {
-      "id": "tech-thoughts-in-progress-music-ai",
-      "title": "Thoughts in Progress: Music & AI",
-      "kind": "Project",
-      "date": "2025-05-03",
-      "url": "https://parkertoddbrooks.com/#tech/tech-thoughts-in-progress-music-ai",
-      "people": [],
-      "tags": [
-        "Work in Progress Music"
-      ],
-      "text": "Making music again with AI, and the instinct to pay first and distribute later.\n\n- [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/music-ai-winter-2025/)",
-      "links": [
-        {
-          "label": "Bear Blog (Post)",
-          "url": "https://parkertoddbrooks.bearblog.dev/music-ai-winter-2025/"
-        }
-      ],
-      "page": "tech",
-      "section": "Work in Progress Music",
-      "status": null
-    },
-    {
-      "id": "tech-move-human-why-innovation-in-music-rights-will-shape-our-cre",
-      "title": "Move, Human: Why Innovation in Music Rights Will Shape Our Creative Future",
-      "kind": "Project",
-      "date": "2024-11-14",
-      "url": "https://parkertoddbrooks.com/#tech/tech-move-human-why-innovation-in-music-rights-will-shape-our-cre",
-      "people": [],
-      "tags": [
-        "Work in Progress Music"
-      ],
-      "text": "The original: DJ Mixes as proof, a warning from Web3, and expanding DJ Mixes to stems and samples.\n\n- [Bear Blog (Post)](https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future)\n- [X (Article)](https://x.com/boomcat/status/1921330952363815405)",
-      "links": [
-        {
-          "label": "Bear Blog (Post)",
-          "url": "https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future"
-        },
-        {
-          "label": "X (Article)",
-          "url": "https://x.com/boomcat/status/1921330952363815405"
-        }
-      ],
-      "page": "tech",
-      "section": "Work in Progress Music",
-      "status": null
     },
     {
       "id": "sec-independent-explorations",

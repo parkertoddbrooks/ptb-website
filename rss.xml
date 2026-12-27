@@ -64,14 +64,6 @@
       <description>The GitHub diff viewer for writing. For prose, not code. Every folder is a piece and every commit is a revision, so you can read any two side by side, leave notes on a paragraph, and work through the piece with an AI without copying and pasting. Built to work with any model; i...</description>
     </item>
     <item>
-      <title>Work in Progress Music: A Proposal</title>
-      <link>https://parkertoddbrooks.com/#tech/tech-work-in-progress-music-a-proposal</link>
-      <guid isPermaLink="false">tech-work-in-progress-music-a-proposal:https://parkertoddbrooks.com/#tech/tech-work-in-progress-music-a-proposal</guid>
-      <pubDate>Thu, 22 Oct 2026 12:00:00 GMT</pubDate>
-      <category>Project</category>
-      <description>The paper: a settlement layer for AI music, built on what Apple Music&apos;s DJ Mixes already proved. - WIP Computer (Post)</description>
-    </item>
-    <item>
       <title>An Embodiment of Knowledge: Notes from a slice of the US supply chain</title>
       <link>https://parkertoddbrooks.com/#blog/writing-an-embodiment-of-knowledge-notes-from-a-slice-of-the-us-supp</link>
       <guid isPermaLink="false">writing-an-embodiment-of-knowledge-notes-from-a-slice-of-the-us-supp:https://parkertoddbrooks.com/#blog/writing-an-embodiment-of-knowledge-notes-from-a-slice-of-the-us-supp</guid>
@@ -296,28 +288,12 @@
       <description>The framework (why money flows, who gets paid) and the architecture (namespace, attribution, payment) for paying artists when AI makes music. - X - X (Article) - Related: Work in Progress Music</description>
     </item>
     <item>
-      <title>A Concrete Plan for UHI (Since You Asked)</title>
-      <link>https://parkertoddbrooks.com/#tech/tech-a-concrete-plan-for-uhi-since-you-asked</link>
-      <guid isPermaLink="false">tech-a-concrete-plan-for-uhi-since-you-asked:https://parkertoddbrooks.com/#tech/tech-a-concrete-plan-for-uhi-since-you-asked</guid>
-      <pubDate>Thu, 15 Jan 2026 12:00:00 GMT</pubDate>
-      <category>Project</category>
-      <description>The framework (why money flows, who gets paid) and the architecture (namespace, attribution, payment) for paying artists when AI makes music. - X (Article)</description>
-    </item>
-    <item>
       <title>From Schedule I to Samples: Rethinking Broken Classifications</title>
       <link>https://parkertoddbrooks.com/#blog/writing-from-schedule-i-to-samples-rethinking-broken-classifications</link>
       <guid isPermaLink="false">writing-from-schedule-i-to-samples-rethinking-broken-classifications:https://parkertoddbrooks.com/#blog/writing-from-schedule-i-to-samples-rethinking-broken-classifications</guid>
       <pubDate>Fri, 19 Dec 2025 12:00:00 GMT</pubDate>
       <category>Essay</category>
       <description>What cannabis reform reveals about copyright, creativity, and progress once thought impossible - Bear Blog - Bear Blog (Post) - X (Article) - Related: Work in Progress Music</description>
-    </item>
-    <item>
-      <title>From Schedule I to Samples: Rethinking Broken Classifications</title>
-      <link>https://parkertoddbrooks.com/#tech/tech-from-schedule-i-to-samples-rethinking-broken-classifications</link>
-      <guid isPermaLink="false">tech-from-schedule-i-to-samples-rethinking-broken-classifications:https://parkertoddbrooks.com/#tech/tech-from-schedule-i-to-samples-rethinking-broken-classifications</guid>
-      <pubDate>Fri, 19 Dec 2025 12:00:00 GMT</pubDate>
-      <category>Project</category>
-      <description>What cannabis reform reveals about copyright, creativity, and progress once thought impossible. - Bear Blog (Post) - X (Article)</description>
     </item>
     <item>
       <title>Grok TUI Vision MCP</title>
@@ -334,14 +310,6 @@
       <pubDate>Fri, 05 Dec 2025 12:00:00 GMT</pubDate>
       <category>Essay</category>
       <description>Stream to prompt as the next format, the path the AI music lawsuits are on, and the case for permission first. - Bear Blog - Bear Blog (Post) - Related: Work in Progress Music</description>
-    </item>
-    <item>
-      <title>Move, Human: How Innovation in Music Rights Will Define Our Creative Future, pt II</title>
-      <link>https://parkertoddbrooks.com/#tech/tech-move-human-how-innovation-in-music-rights-will-define-our-cr</link>
-      <guid isPermaLink="false">tech-move-human-how-innovation-in-music-rights-will-define-our-cr:https://parkertoddbrooks.com/#tech/tech-move-human-how-innovation-in-music-rights-will-define-our-cr</guid>
-      <pubDate>Fri, 05 Dec 2025 12:00:00 GMT</pubDate>
-      <category>Project</category>
-      <description>Stream to prompt as the next format, the path the AI music lawsuits are on, and the case for permission first. - Bear Blog (Post)</description>
     </item>
     <item>
       <title>PTB.EARTH: Fall 2025</title>
@@ -416,14 +384,6 @@
       <description>Metallica vs. Napster, and how Apple legitimized what people were already doing with iTunes Match. - Bear Blog - Bear Blog (Post) - Related: Work in Progress Music</description>
     </item>
     <item>
-      <title>(WIP) Embracing the Inevitable: Harmonizing Innovation and Legacy in Music</title>
-      <link>https://parkertoddbrooks.com/#tech/tech-wip-embracing-the-inevitable-harmonizing-innovation-and-lega</link>
-      <guid isPermaLink="false">tech-wip-embracing-the-inevitable-harmonizing-innovation-and-lega:https://parkertoddbrooks.com/#tech/tech-wip-embracing-the-inevitable-harmonizing-innovation-and-lega</guid>
-      <pubDate>Mon, 09 Jun 2025 12:00:00 GMT</pubDate>
-      <category>Project</category>
-      <description>Metallica vs. Napster, and how Apple legitimized what people were already doing with iTunes Match. - Bear Blog (Post)</description>
-    </item>
-    <item>
       <title>The Echo of Silence</title>
       <link>https://parkertoddbrooks.com/#blog/writing-the-echo-of-silence</link>
       <guid isPermaLink="false">writing-the-echo-of-silence:https://parkertoddbrooks.com/#blog/writing-the-echo-of-silence</guid>
@@ -448,28 +408,12 @@
       <description>A follow-on to Move, Human. AI-generated tracks will always be created, and our choice is whether to enable and compensate them properly, starting at the moment of creation. - Bear Blog - Bear Blog (Post) - Related: Work in Progress Music</description>
     </item>
     <item>
-      <title>Galaxy Brain Survey</title>
-      <link>https://parkertoddbrooks.com/#tech/tech-galaxy-brain-survey</link>
-      <guid isPermaLink="false">tech-galaxy-brain-survey:https://parkertoddbrooks.com/#tech/tech-galaxy-brain-survey</guid>
-      <pubDate>Mon, 12 May 2025 12:00:00 GMT</pubDate>
-      <category>Project</category>
-      <description>A follow-on to Move, Human. AI-generated tracks will always be created, and our choice is whether to enable and compensate them properly, starting at the moment of creation. - Bear Blog (Post)</description>
-    </item>
-    <item>
       <title>Thoughts in Progress: Music &amp; AI</title>
       <link>https://parkertoddbrooks.com/#blog/writing-music-ai-winter-2025</link>
       <guid isPermaLink="false">writing-music-ai-winter-2025:https://parkertoddbrooks.com/#blog/writing-music-ai-winter-2025</guid>
       <pubDate>Sat, 03 May 2025 12:00:00 GMT</pubDate>
       <category>Essay</category>
       <description>Making music again with AI, and the instinct to pay first and distribute later. - Bear Blog - Bear Blog (Post) - Related: Work in Progress Music</description>
-    </item>
-    <item>
-      <title>Thoughts in Progress: Music &amp; AI</title>
-      <link>https://parkertoddbrooks.com/#tech/tech-thoughts-in-progress-music-ai</link>
-      <guid isPermaLink="false">tech-thoughts-in-progress-music-ai:https://parkertoddbrooks.com/#tech/tech-thoughts-in-progress-music-ai</guid>
-      <pubDate>Sat, 03 May 2025 12:00:00 GMT</pubDate>
-      <category>Project</category>
-      <description>Making music again with AI, and the instinct to pay first and distribute later. - Bear Blog (Post)</description>
     </item>
     <item>
       <title>RUN</title>
@@ -542,14 +486,6 @@
       <pubDate>Thu, 14 Nov 2024 12:00:00 GMT</pubDate>
       <category>Essay</category>
       <description>The original: DJ Mixes as proof, a warning from Web3, and expanding DJ Mixes to stems and samples. - Bear Blog - Bear Blog (Post) - X (Article) - Related: Work in Progress Music</description>
-    </item>
-    <item>
-      <title>Move, Human: Why Innovation in Music Rights Will Shape Our Creative Future</title>
-      <link>https://parkertoddbrooks.com/#tech/tech-move-human-why-innovation-in-music-rights-will-shape-our-cre</link>
-      <guid isPermaLink="false">tech-move-human-why-innovation-in-music-rights-will-shape-our-cre:https://parkertoddbrooks.com/#tech/tech-move-human-why-innovation-in-music-rights-will-shape-our-cre</guid>
-      <pubDate>Thu, 14 Nov 2024 12:00:00 GMT</pubDate>
-      <category>Project</category>
-      <description>The original: DJ Mixes as proof, a warning from Web3, and expanding DJ Mixes to stems and samples. - Bear Blog (Post) - X (Article)</description>
     </item>
     <item>
       <title>An AI Thesis: Empowering Humanity</title>
