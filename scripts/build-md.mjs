@@ -9,6 +9,7 @@
 // current versions of the scripts and styles (?v=<fingerprint>).
 
 import fs from 'node:fs';
+import { applyShell, standaloneShell } from './site-shell.mjs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
@@ -22,6 +23,10 @@ const SITE_URL = 'https://parkertoddbrooks.com';
 const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/content.js'), 'utf8'), sandbox);
 const S = sandbox.window.SITE;
+const shellFile = path.join(ROOT, 'index.html');
+const source = fs.readFileSync(shellFile, 'utf8');
+const rendered = applyShell(source, S);
+if (rendered !== source) fs.writeFileSync(shellFile, rendered);
 
 const platform = (url) => {
   if (!url) return '';
@@ -383,6 +388,7 @@ fs.writeFileSync(path.join(ROOT, 'llms.txt'), cleanPlain(llms.join('\n')));
   for (const name of ['api.json', 'sitemap.md', 'skills.md', 'rss.xml']) {
     fs.writeFileSync(path.join(ROOT, name), surfaces[name]);
   }
+  fs.writeFileSync(path.join(ROOT, 'mcp/site-shell.json'), JSON.stringify(standaloneShell(rendered, S), null, 2) + '\n');
   fs.writeFileSync(path.join(ROOT, 'mcp/entries.json'), surfaces['entries.json']);
 
   const sitemapUrls = [

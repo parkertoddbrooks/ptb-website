@@ -119,11 +119,13 @@ window.SITE = {
     ]
   },
 
+  amIcon: '<svg class="am-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.7"/><g transform="translate(5.6 5.4) scale(.54)"><path d="M18.6 3.4v11.4a3.1 3.1 0 1 1-1.7-2.8V7.5l-7.5 1.6v8.2a3.1 3.1 0 1 1-1.7-2.8V5.8c0-.6.4-1 .9-1.1l8.9-1.9c.6-.1 1.1.3 1.1.6z" fill="currentColor"/></g></svg>',
+
   nav: [
     { id: "home",     label: "Home",                    short: "Home" },
-    { id: "blog",     label: "Written & Spoken Words",  short: "Words" },
-    { id: "works",    label: "Selected Works",          short: "Works" },
-    { id: "tech",     label: "Technology & Research",   short: "Tech" },
+    { id: "blog",     label: "Written & Spoken Words",  short: "Words", dropdown: true },
+    { id: "works",    label: "Selected Works",          short: "Works", dropdown: true },
+    { id: "tech",     label: "Technology & Research",   short: "Tech", dropdown: true },
     { id: "playlists",label: "Playlists",               short: "Playlists" },
     { id: "profile",  label: "Profile",                 short: "Profile" }
   ],

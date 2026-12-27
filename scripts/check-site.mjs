@@ -20,6 +20,7 @@ const count = checkGenerated({
     'rss.xml',
     'sitemap.xml',
     'mcp/entries.json',
+    'mcp/site-shell.json',
     'data/connections/claude-opus-5-5/graph.json',
     'data/connections/claude-opus-5-5/playlists.json',
   ],

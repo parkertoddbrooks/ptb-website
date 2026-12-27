@@ -274,7 +274,17 @@
     .wordmark { font-family: var(--font-mono); font-size: calc(12px * var(--ts)); letter-spacing: 0.16em;
       font-weight: 400;
       color: var(--fg-heading); white-space: nowrap; }
-    .topbar nav { display: flex; gap: 24px; }
+    .topbar nav { display: flex; align-items: center; gap: 24px; }
+    .topbar-right { display: flex; align-items: center; gap: 24px; }
+    .nav-orb { appearance: none; border: 0; background: none; padding: 4px; margin: -4px -4px -4px 0; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      color: var(--fg-heading, #181818); opacity: 0.3; -webkit-tap-highlight-color: transparent;
+      transition: opacity 160ms var(--ease); }
+    .nav-orb[aria-pressed="true"] { opacity: 0.85; }
+    @media (hover: hover) { .nav-orb:hover { opacity: 1; } }
+    .nav-orb:focus:not(:focus-visible) { outline: none; }
+    .nav-orb:focus-visible { outline: 1px solid var(--fg-heading); outline-offset: 2px; border-radius: 3px; }
+    .nav-orb .lucide { width: 18px; height: 18px; margin: 0; display: block; }
     .topbar nav a { font-family: var(--font-mono); font-size: calc(12px * var(--ts)); letter-spacing: 0.12em;
       text-transform: uppercase; color: var(--fg-muted); position: relative; padding-bottom: 2px; }
     .topbar nav a.is-current { color: var(--fg-heading); }
@@ -941,6 +951,7 @@
     @media (max-width: 900px) {
       .topbar-inner { padding: 12px 20px; flex-wrap: wrap; gap: 12px; }
       .topbar nav { gap: 16px; }
+      .topbar-right { gap: 16px; }
       .home-hero, .home-band, .works-wrap, .index-wrap, .profile-wrap { padding-left: 20px; padding-right: 20px; }
       .home-plates, .credit-grid { grid-template-columns: 1fr 1fr; }
       .section-head { grid-template-columns: 1fr; }
@@ -1347,6 +1358,9 @@
     @media (max-width: 833px) {
       .topbar nav { display: none; }
       .topbar-inner { flex-wrap: nowrap; }
+      .topbar-right { gap: 4px; }
+      .nav-orb { width: 40px; height: 40px; padding: 0; margin: -10px 0; }
+      .nav-orb .lucide { width: 20px; height: 20px; }
       .nav-toggle { display: block; }
       .mobile-menu { display: block; position: fixed; left: 0; right: 0; top: 0;
         height: 0; overflow: hidden; visibility: hidden; z-index: 49;
@@ -1356,8 +1370,8 @@
         overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
         transition: height 320ms cubic-bezier(.4, 0, .6, 1); }
       .is-menu-open .topbar { background: #ffffff !important; border-bottom-color: transparent; }
-      .topbar .wordmark { transition: opacity 200ms ease, visibility 0s; }
-      .is-menu-open .topbar .wordmark { opacity: 0; visibility: hidden; pointer-events: none;
+      .topbar .wordmark, .topbar .nav-orb { transition: opacity 200ms ease, visibility 0s; }
+      .is-menu-open .topbar .wordmark, .is-menu-open .topbar .nav-orb { opacity: 0; visibility: hidden; pointer-events: none;
         transition: opacity 160ms ease, visibility 0s 160ms; }
       .mm-list { list-style: none; margin: 0; padding: 16px 20px calc(40px + env(safe-area-inset-bottom)); }
       .mm-list li { opacity: 0; transform: translateY(-8px);
@@ -1380,7 +1394,7 @@
       .mm-sublink.is-subhead:hover, .mm-sublink.is-subhead:focus-visible { opacity: 0.4; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .nt-line, .mobile-menu, .mm-list li { transition: none !important; }
+      .nt-line, .mobile-menu, .mm-list li, .nav-orb { transition: none !important; }
     }
       /* ---- Three layouts ----------------------------------------------------
        Desktop  1024px and up   the layout above
@@ -1606,32 +1620,37 @@
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <div class="shell">
+<!-- shared header -->
     <header class="topbar">
       <div class="topbar-inner">
         <a href="#home" class="wordmark">IN†∑₲R∆†€ ¥ØUR$∑£ƒ</a>
-        <nav>
-          <span class="nav-dd"><a href="#blog" data-nav="blog"></a><button class="nav-dd-toggle" type="button" aria-label="Words sections" aria-expanded="false" aria-controls="nav-panel-blog"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><div class="nav-panel" id="nav-panel-blog" data-jumps-menu="blog" data-link-class="nav-panel-link"></div></span>
-          <span class="nav-dd"><a href="#works" data-nav="works"></a><button class="nav-dd-toggle" type="button" aria-label="Selected Works sections" aria-expanded="false" aria-controls="nav-panel-works"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><div class="nav-panel" id="nav-panel-works" data-jumps-menu="works" data-link-class="nav-panel-link"></div></span>
-          <span class="nav-dd"><a href="#tech" data-nav="tech"></a><button class="nav-dd-toggle" type="button" aria-label="Technology &amp; Research sections" aria-expanded="false" aria-controls="nav-panel-tech"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><div class="nav-panel" id="nav-panel-tech" data-jumps-menu="tech" data-link-class="nav-panel-link"></div></span>
-          <a href="#playlists" data-nav="playlists" class="is-current"></a>
-          <a href="#profile" data-nav="profile"></a>
-        </nav>
-        <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
-          <span class="nt-line nt-top" aria-hidden="true"></span>
-          <span class="nt-line nt-bottom" aria-hidden="true"></span>
-        </button>
+        <div class="topbar-right">
+          <nav aria-label="Primary">
+            <span class="nav-dd"><a href="#blog" data-nav="blog">Words</a><button class="nav-dd-toggle" type="button" aria-label="Written &amp; Spoken Words sections" aria-expanded="false" aria-controls="nav-panel-blog"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><div class="nav-panel" id="nav-panel-blog" data-jumps-menu="blog" data-link-class="nav-panel-link"></div></span>
+            <span class="nav-dd"><a href="#works" data-nav="works">Works</a><button class="nav-dd-toggle" type="button" aria-label="Selected Works sections" aria-expanded="false" aria-controls="nav-panel-works"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><div class="nav-panel" id="nav-panel-works" data-jumps-menu="works" data-link-class="nav-panel-link"></div></span>
+            <span class="nav-dd"><a href="#tech" data-nav="tech">Tech</a><button class="nav-dd-toggle" type="button" aria-label="Technology &amp; Research sections" aria-expanded="false" aria-controls="nav-panel-tech"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><div class="nav-panel" id="nav-panel-tech" data-jumps-menu="tech" data-link-class="nav-panel-link"></div></span>
+            <a href="#playlists" data-nav="playlists">Playlists</a>
+            <a href="#profile" data-nav="profile">Profile</a>
+          </nav>
+          <button class="nav-orb" type="button" aria-pressed="false" aria-label="Show Lēsa &amp; Bucky" title="Lēsa &amp; Bucky"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2 20.66,7 20.66,17 12,22 3.34,17 3.34,7"/><polygon points="12,6.4 16.85,14.8 7.15,14.8"/><path d="M12 2v4.4M20.66 7 12 6.4M20.66 7l-3.81 7.8M20.66 17l-3.81-2.2M12 22l4.85-7.2M12 22l-4.85-7.2M3.34 17l3.81-2.2M3.34 7l3.81 7.8M3.34 7 12 6.4"/></svg></button>
+          <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span class="nt-line nt-top" aria-hidden="true"></span>
+            <span class="nt-line nt-bottom" aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
     </header>
     <div class="mobile-menu" id="mobile-menu" aria-label="Site">
       <ul class="mm-list">
-        <li style="--i: 0"><a class="mm-link" href="#home" data-nav="home"></a></li>
-        <li style="--i: 1"><a class="mm-link" href="#blog" data-nav="blog"></a><div class="mm-sublinks" data-jumps-menu="blog"></div></li>
-        <li style="--i: 2"><a class="mm-link" href="#works" data-nav="works"></a><div class="mm-sublinks" data-jumps-menu="works"></div></li>
-        <li style="--i: 3"><a class="mm-link" href="#tech" data-nav="tech"></a><div class="mm-sublinks" data-jumps-menu="tech"></div></li>
-        <li style="--i: 4"><a class="mm-link" href="#playlists" data-nav="playlists"></a></li>
-        <li style="--i: 5"><a class="mm-link" href="#profile" data-nav="profile"></a></li>
+        <li style="--i: 0"><a class="mm-link" href="#home" data-nav="home">Home</a></li>
+          <li style="--i: 1"><a class="mm-link" href="#blog" data-nav="blog">Written &amp; Spoken Words</a><div class="mm-sublinks" data-jumps-menu="blog"></div></li>
+          <li style="--i: 2"><a class="mm-link" href="#works" data-nav="works">Selected Works</a><div class="mm-sublinks" data-jumps-menu="works"></div></li>
+          <li style="--i: 3"><a class="mm-link" href="#tech" data-nav="tech">Technology &amp; Research</a><div class="mm-sublinks" data-jumps-menu="tech"></div></li>
+          <li style="--i: 4"><a class="mm-link" href="#playlists" data-nav="playlists">Playlists</a></li>
+          <li style="--i: 5"><a class="mm-link" href="#profile" data-nav="profile">Profile</a></li>
       </ul>
     </div>
+<!-- end shared header -->
 
     <main id="main">
       <div class="prev-runway"><span class="nr-kicker">Previous</span><span class="nr-title"></span><span class="nr-arrow" role="button" aria-label="Go to the previous section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></span></div>
@@ -2507,6 +2526,7 @@
       </section>
     </main>
 
+<!-- shared footer -->
     <footer class="site">
       <div class="colophon">
         <div class="brand">Parker Todd Brooks</div>
@@ -2521,18 +2541,19 @@
       <div class="col">
         <div class="col-head">Sections</div>
         <nav class="sections">
-          <a href="#blog" data-section="blog"></a>
-          <a href="#works" data-section="works"></a>
-          <a href="#tech" data-section="tech"></a>
-          <a href="#playlists" data-section="playlists"></a>
-          <a href="#profile" data-section="profile"></a>
+          <a href="#blog" data-section="blog">Written &amp; Spoken Words</a>
+          <a href="#works" data-section="works">Selected Works</a>
+          <a href="#tech" data-section="tech">Technology &amp; Research</a>
+          <a href="#playlists" data-section="playlists">Playlists</a>
+          <a href="#profile" data-section="profile">Profile</a>
           <div class="link-gap" aria-hidden="true"></div>
           <a href="#connections">Network Graph</a>
+
         </nav>
       </div>
       <div class="col">
         <div class="col-head">Elsewhere</div>
-        <div class="links" id="footer-links"></div>
+        <div class="links" id="footer-links"><a href="https://x.com/Boomcat" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.66l-5.214-6.817-5.97 6.817H1.673l7.73-8.835L1.254 2.25h6.83l4.713 6.231 5.447-6.231zM17.083 19.77h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg></span>@boomcat <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://github.com/parkertoddbrooks" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>@parkertoddbrooks <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://music.apple.com/profile/parker" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg class="am-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.7"/><g transform="translate(5.6 5.4) scale(.54)"><path d="M18.6 3.4v11.4a3.1 3.1 0 1 1-1.7-2.8V7.5l-7.5 1.6v8.2a3.1 3.1 0 1 1-1.7-2.8V5.8c0-.6.4-1 .9-1.1l8.9-1.9c.6-.1 1.1.3 1.1.6z" fill="currentColor"/></g></svg></span>@parker <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><div class="link-gap" aria-hidden="true"></div><a href="https://wip.computer" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>wip.computer <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://github.com/wipcomputer" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>@wipcomputer <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><div class="link-gap" aria-hidden="true"></div><a href="https://ptb.la" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>ptb.la <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://bumpthetrunk.com" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>bumpthetrunk.com <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
       </div>
       <div class="machine machine--end">
         <div class="machine-toggles">
@@ -2543,6 +2564,7 @@
       </div>
       <div class="sub-footer"><span>© 2026 Parker Todd Brooks</span><nav aria-label="Legal"><a href="#terms">Terms of Use</a><a href="#privacy">Privacy Policy</a><a href="#license">License</a><a href="#credits">Credits</a><a class="sub-ai" href="#credits/superintelligence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c.35 5.4 3.6 8.65 9 9-5.4.35-8.65 3.6-9 9-.35-5.4-3.6-8.65-9-9 5.4-.35 8.65-3.6 9-9Z"/><path d="M5.5 2c.18 2.25 1.25 3.32 3.5 3.5-2.25.18-3.32 1.25-3.5 3.5-.18-2.25-1.25-3.32-3.5-3.5 2.25-.18 3.32-1.25 3.5-3.5Z"/></svg><span>Made with SI</span></a></nav></div>
     </footer>
+<!-- end shared footer -->
     <div class="next-runway"><span class="nr-arrow" role="button" aria-label="Go to the next section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span><span class="nr-kicker">Next</span><span class="nr-title"></span></div>
   </div>
 
@@ -2550,7 +2572,7 @@
   <script src="./js/photo-viewer.js?v=c7f87364"></script>
   <script src="./js/gestures.js?v=9a2c4df7"></script>
   <script src="./js/lesa-orb.js?v=6a402ac8"></script>
-  <script src="./js/content.js?v=a3191712"></script>
+  <script src="./js/content.js?v=a8fb5993"></script>
   <script src="./js/highlight-to-share.js?v=624e8f39"></script>
   <script src="./js/ai-disclosure.js?v=ecedff97"></script>
   <script src="./js/musickit-config.js?v=ff6d10f1"></script>
@@ -2578,14 +2600,11 @@ function linkLabel(url) {
 
     // Section names and intros: content.js is the only place they're typed.
     const NAV = Object.fromEntries(S.nav.map(n => [n.id, n]));
-    // Header: short names. Phone menu: full names.
-    document.querySelectorAll('[data-nav]').forEach(a => { const n = NAV[a.dataset.nav]; if (n) a.textContent = a.classList.contains('mm-link') ? n.label : n.short; });
-    document.querySelectorAll('[data-section]').forEach(a => { const n = NAV[a.dataset.section]; if (n) a.textContent = n.label; });
     document.querySelectorAll('[data-intro]').forEach(p => { p.textContent = (S.intros || {})[p.dataset.intro] || ''; });
     // Home copy: *Title* in content.js renders in italics (titles of works).
     const inlineMd = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<em>$1</em>');
     // The Apple Music mark: the site's own music note in a rounded square (Apple's own icon isn't allowed on other sites).
-    window.PTB.amIcon = '<svg class="am-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.7"/><g transform="translate(5.6 5.4) scale(.54)"><path d="M18.6 3.4v11.4a3.1 3.1 0 1 1-1.7-2.8V7.5l-7.5 1.6v8.2a3.1 3.1 0 1 1-1.7-2.8V5.8c0-.6.4-1 .9-1.1l8.9-1.9c.6-.1 1.1.3 1.1.6z" fill="currentColor"/></g></svg>';
+    window.PTB.amIcon = S.amIcon;
     window.PTB.galleryBadge = GalleryBadge.install();
     document.getElementById('home-intro').innerHTML = inlineMd(S.home.intro);
     { const l = S.home.introLink, el = document.getElementById('home-intro-link');  // in-site link under WIP Computer
@@ -3791,18 +3810,6 @@ function linkLabel(url) {
       btns.forEach(b => b.addEventListener('click', () => { box.dataset.size = b.dataset.size; btns.forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
     })();
 
-    document.getElementById('footer-links').innerHTML = S.links.map(l => {
-      if (l.gap) return '<div class="link-gap" aria-hidden="true"></div>';
-      const arrow = '<svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
-      // A small mark before each, as on wip.computer: GitHub and X their own marks, Apple Music the site's music note (not Apple's logo), sites a globe.
-      const host = (l.href.match(/^https?:\/\/([^/]+)/) || [])[1] || '';
-      const MARK = /(^|\.)github\.com$/.test(host) ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>'
-        : /(^|\.)(x|twitter)\.com$/.test(host) ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.66l-5.214-6.817-5.97 6.817H1.673l7.73-8.835L1.254 2.25h6.83l4.713 6.231 5.447-6.231zM17.083 19.77h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg>'
-        : /music\.apple\.com$/.test(host) ? window.PTB.amIcon
-        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
-      return '<a href="' + l.href + '" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true">' + MARK + '</span>' + l.label + (l.note ? ' <span class="link-note">(' + l.note + ')</span>' : '') + ' ' + arrow + '</a>';
-    }).join('');
-
     // Terms of Service, Privacy Policy, License and Credits (#terms, #privacy, #license, #credits), from content.js (legal, credits).
     // Legal text is Markdown-ish: [text](url) links (↗ when they leave the site) and `code`.
     (function legalPages() {
@@ -3865,18 +3872,19 @@ function linkLabel(url) {
       if (sec && sec.id) return { page: route, id: sec.id, label: clean(said(sec.querySelector('h2, .credit-section-title') || sec)) };
       return { page: route, id: '', label: clean(said(page.querySelector('h1'))) || route };
     };
-    if (window.HighlightToShare) window.HighlightToShare.install({
+    const htsCtrl = window.HighlightToShare ? window.HighlightToShare.install({
       mark: { src: "data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='2.4'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M10%2013a5%205%200%200%200%207.54.54l3-3a5%205%200%200%200-7.07-7.07l-1.72%201.71'/%3E%3Cpath%20d='M14%2011a5%205%200%200%200-7.54-.54l-3%203a5%205%200%200%200%207.07%207.07l1.71-1.71'/%3E%3C/svg%3E", bg: '#0033FF' },
       toggleMount: [...document.querySelectorAll('.hts-slot')],
       resolve: resolveShareNode
-    });
-    // Lēsa & Bucky (off by default, footer toggle): floating 20<->80 iridescent Dymaxion orb above URL / mini-player.
+    }) : null;
+    // Lēsa & Bucky (off by default; toggled via the header icosahedron icon or footer switch; mutually exclusive with Highlight to share):
+    // floating 20<->80 iridescent Dymaxion orb above URL / mini-player, matching the gallery viewer toggle.
     // On local preview with highlighted text: spins/morphs then opens the Wispr Flow note sheet -> changes.jsonl.
     // Otherwise (and for public visitors): billiard-cue spin + 20->80->20 morph; repeated taps pop Lēsa & Bucky bubbles.
     (() => {
       const isLocal = false;
       const KEY = 'lesa-bucky:on';
-      const isOn = () => { try { return localStorage.getItem(KEY) !== 'off'; } catch (_) { return true; } };
+      const isOn = () => { try { return localStorage.getItem(KEY) === 'on'; } catch (_) { return false; } };
       const setOn = v => { try { localStorage.setItem(KEY, v ? 'on' : 'off'); } catch (_) {} };
       const { orb, fieldSvg, scrim, bubble, kickOrb } = LesaWebKit.mount({
         label: 'Lēsa & Bucky', managed: true
@@ -3949,7 +3957,7 @@ function linkLabel(url) {
         bubble.inert = false;
         bubble.classList.add('on');
         clearTimeout(bubT);
-        bubT = setTimeout(() => { hideBubble(); scheduleOrbFade(); }, 5600);
+        bubT = setTimeout(hideBubble, 5600);
       };
       bubble.addEventListener('pointerdown', e => { e.stopPropagation(); });
       bubble.addEventListener('click', e => {
@@ -3987,34 +3995,12 @@ function linkLabel(url) {
         if (bubble.style.bottom !== bubBot) bubble.style.bottom = bubBot;
         if (sh && !sh.classList.contains('is-compose') && sh.style.bottom !== shBot) sh.style.bottom = shBot;
       };
-      let revealed = false, landingArmed = true, baseY = window.scrollY, settleT = null, fadeT = null, sh = null, cur = null, snapSel = null, openT = null;
-      const orbBusy = () => {
-        const sel = window.getSelection();
-        const hasSel = !!(sel && !sel.isCollapsed && String(sel).trim());
-        return hasSel || !!(orb._isDrifting && orb._isDrifting()) || !!(sh && sh.classList.contains('on')) || bubble.classList.contains('on');
-      };
-      const scheduleOrbFade = ms => {
-        clearTimeout(fadeT);
-        if (!revealed) return;
-        fadeT = setTimeout(() => {
-          if (orbBusy()) { scheduleOrbFade(ms); return; }
-          revealed = false;
-          syncVis();
-        }, ms || 3000);
-      };
-      orb._onArriveHome = () => { revealed = true; scheduleOrbFade(1400); };
-      const wakeOrb = () => {
-        landingArmed = false;
-        if (!revealed) { revealed = true; syncVis(); }
-        scheduleOrbFade();
-      };
+      let sh = null, cur = null, snapSel = null, openT = null;
       const armLanding = () => {
-        revealed = false; landingArmed = true; clearTimeout(fadeT); clearTimeout(openT);
-        bubble.classList.remove('on'); bubble.inert = true;
+        clearTimeout(openT);
+        hideBubble();
         if (sh && sh.classList.contains('on')) sh._close();
         syncVis();
-        clearTimeout(settleT);
-        settleT = setTimeout(() => { baseY = window.scrollY; }, 450);
       };
       const syncVis = () => {
         const sheet = document.documentElement.classList.contains('is-sheet-open');
@@ -4028,8 +4014,7 @@ function linkLabel(url) {
           hasSel = !!(stEl && !stEl.closest('input, textarea, [contenteditable="true"], .orb-sheet, .hal-orb, .orb-bubble'));
         }
         const seamOn = !!(sh && sh.classList.contains('on'));
-        const drifting = !!(orb._isDrifting && orb._isDrifting());
-        const show = picOpen ? (!sheet && (picOrb || seamOn)) : (isOn() && !sheet && (revealed || hasSel || drifting || seamOn || bubble.classList.contains('on')));
+        const show = picOpen ? (!sheet && (picOrb || seamOn)) : (isOn() && !sheet);
         orb.classList.toggle('is-on', show);
         orb.classList.toggle('has-sel', show && hasSel && !seamOn);
         orb.inert = !show;
@@ -4037,7 +4022,8 @@ function linkLabel(url) {
         else { bubble.classList.remove('on'); bubble.inert = true; }
       };
       window.addEventListener('ptb-pic-orb', syncVis);
-      // Mount Lēsa & Bucky toggle right under Highlight to share in both footers (on by default)
+      // Mount Lēsa & Bucky toggle right under Highlight to share in both footers (off by default; synced with .nav-orb)
+      const navOrbBtns = [...document.querySelectorAll('.nav-orb')];
       const toggles = [...document.querySelectorAll('.lesa-slot')].map(slot => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'hts-toggle';
         b.innerHTML = '<span class="hts-dot" aria-hidden="true"></span><span class="hts-label"></span>';
@@ -4047,14 +4033,28 @@ function linkLabel(url) {
         const on = isOn();
         document.documentElement.classList.toggle('has-lesa-bucky', on);
         toggles.forEach(b => { b.setAttribute('aria-pressed', String(on)); b.querySelector('.hts-label').textContent = 'Lēsa & Bucky ' + (on ? 'on' : 'off'); });
+        navOrbBtns.forEach(b => { b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', (on ? 'Hide ' : 'Show ') + 'Lēsa & Bucky'); });
       };
-      toggles.forEach(b => b.addEventListener('click', () => { const next = !isOn(); setOn(next); paintToggles(); if (next) wakeOrb(); else { clearTimeout(fadeT); revealed = false; syncVis(); } }));
+      const setLesa = next => {
+        const on = !!next;
+        setOn(on);
+        if (on) {
+          if (htsCtrl && htsCtrl.isOn()) htsCtrl.setOn(false);
+          document.querySelector('.hts-pop')?.classList.remove('is-shown');
+        } else {
+          clearTimeout(openT);
+          hideBubble();
+          if (sh && sh.classList.contains('on')) sh._close();
+        }
+        paintToggles();
+        syncVis();
+      };
+      if (isOn() && htsCtrl && htsCtrl.isOn()) htsCtrl.setOn(false);
+      [...toggles, ...navOrbBtns].forEach(b => b.addEventListener('click', () => setLesa(!isOn())));
+      document.querySelectorAll('.hts-slot .hts-toggle').forEach(b => b.addEventListener('click', () => {
+        if (htsCtrl && htsCtrl.isOn() && isOn()) setLesa(false);
+      }));
       paintToggles();
-      window.addEventListener('scroll', () => {
-        if (!isOn()) return;
-        if (landingArmed) { if (Math.abs(window.scrollY - baseY) > 40) wakeOrb(); }
-        else wakeOrb();
-      }, { passive: true });
       window.addEventListener('hashchange', armLanding);
       document.addEventListener('selectionchange', () => { if (isOn()) syncVis(); });
       window.addEventListener('resize', positionOrb, { passive: true });
@@ -4166,7 +4166,7 @@ function linkLabel(url) {
         const panel = sh.querySelector('.orb-panel'), xcL = sh.querySelector('.orb-xc.is-l'), xcR = sh.querySelector('.orb-xc.is-r');
         let dismissT = null;
         const hideXc = () => { [xcL, xcR].forEach(x => { x.style.opacity = ''; x.style.transform = ''; }); };
-        const close = () => { clearTimeout(dismissT); sh.classList.remove('on', 'is-compose', 'is-drag'); sh.setAttribute('aria-modal', 'false'); sh.style.transform = ''; sh.style.opacity = ''; scrim.classList.remove('on'); scrim.style.opacity = ''; hideXc(); compose.hidden = true; ta.blur(); scheduleOrbFade(); };
+        const close = () => { clearTimeout(dismissT); sh.classList.remove('on', 'is-compose', 'is-drag'); sh.setAttribute('aria-modal', 'false'); sh.style.transform = ''; sh.style.opacity = ''; scrim.classList.remove('on'); scrim.style.opacity = ''; hideXc(); compose.hidden = true; ta.blur(); syncVis(); };
         const save = async () => {
           if (saveBtn.disabled) return;
           const text = ta.value.trim(), snap = cur;
@@ -4320,7 +4320,6 @@ function linkLabel(url) {
       };
       orb.addEventListener('pointerdown', e => {
         e.stopPropagation();
-        wakeOrb();
         snapSel = captureSelection();
         const r = orb.getBoundingClientRect();
         const dx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / (r.width || 44) - 0.5) * 2));
@@ -4463,7 +4462,7 @@ function linkLabel(url) {
       const closeAll = () => { clearTimeout(t); setCarry(null); set(null, false); };
       // Playlists and Profile: arriving from an open Words, Works or Tech, they act the same (the overlay
       // stays down and the name sits in the white tab); arriving from anywhere else, just the usual dim.
-      document.querySelectorAll('.topbar nav > a[data-nav="playlists"], .topbar nav > a[data-nav="profile"]').forEach(a => {
+      document.querySelectorAll('.topbar nav > a[data-nav]').forEach(a => {
         a.addEventListener('mouseenter', () => { if (!openDd && !carry) return; clearTimeout(t); setCarry(a); set(null, false); });
         a.addEventListener('mouseleave', () => { if (carry === a) { clearTimeout(t); t = setTimeout(closeAll, 220); } });
       });
@@ -4492,7 +4491,7 @@ function linkLabel(url) {
 
     PageGestures.install({
       api: window.PTB,
-      order: ['home', 'blog', 'works', 'tech', 'playlists', 'profile', 'energy-grid'],
+      order: [...S.nav.map(n => n.id), 'energy-grid'],
       labels: { ...Object.fromEntries(S.nav.map(n => [n.id, n.label])), 'energy-grid': 'Consciousness Energy Grid' },
       onArrowChange: () => window.dispatchEvent(new Event('ptb-pic-orb'))
     });
