@@ -255,7 +255,7 @@
   <link rel="alternate" type="application/rss+xml" href="rss.xml" title="Parker Todd Brooks">
   <link rel="stylesheet" href="./css/tokens.css?v=cb7ba627">
   <link rel="stylesheet" href="./css/type-size.css?v=81f919b7">
-  <link rel="stylesheet" href="./css/site-shell.css?v=9c8996ba">
+  <link rel="stylesheet" href="./css/site-shell.css?v=84cb729f">
   <style>
     /* DIRECTION D — MIXED (working from A as the base, swapping in B-style pieces as Parker calls them out).
        Photographs do the work. Type quiet at the edges. */
@@ -354,20 +354,20 @@
     }
     .home-hero .hero-meta p { text-wrap: pretty; max-width: none; font-size: calc(16.5px * var(--ts)); line-height: 1.65; color: var(--fg); margin: 0; }
     .home-hero .home-col > div + div { margin-top: 48px; }   /* the same space above every section on Home */
-    /* Below 834px (tablets and phones): one column, WIP Computer, Music & Rights, Art, ∞ Infinite UI, 48px apart; the name
+    /* Below 834px (tablets and phones): one column, Music & Rights, WIP Computer, Art, ∞ Infinite UI, 48px apart; the name
        fits the width; two columns there were wider than the screen and cut Art and the footer off. */
     @media (max-width: 833px) {
       .home-hero .hero-meta { display: flex; flex-direction: column; gap: 48px; }
       .home-hero .hero-meta .home-col { display: contents; }
       .home-hero .home-col > div + div { margin-top: 0; }
-      #home-wip-computer { order: 1; } #home-music-rights { order: 2; } #home-art { order: 3; } #home-infinite { order: 4; }
+      #home-music-rights { order: 1; } #home-wip-computer { order: 2; } #home-art { order: 3; } #home-infinite { order: 4; }
       .home-hero .hero-title { font-size: min(calc((100vw - 40px) / 6.3), 4rem); min-width: 0; max-width: 100%; }
     }
     .home-hero .home-col > [hidden] + div { margin-top: 0; }
     .home-hero .hero-meta p:empty { display: none; }   /* an empty link line adds no space */
     .home-hero .home-inline { color: inherit; text-decoration: none; }   /* a link inside a line: no underline, lighter on hover, the arrow kept */
     .home-hero .home-inline:hover { opacity: .6; }
-    .home-hero .home-inline .lucide { width: 10.2px; height: 10.2px; vertical-align: 1px; margin-left: 2px; color: var(--fg-faint); }   /* Music & Rights under WIP Computer */
+    .home-hero .home-inline .lucide { width: 10.2px; height: 10.2px; vertical-align: 1px; margin-left: 2px; color: var(--fg-faint); }   /* inline arrow inside Home copy */
     .home-hero .home-art-pic { display: block; margin-top: 22px; position: relative; }
     .credit-entry .ce-cover.is-lead { position: relative; }
     .home-hero .home-art-pic img { display: block; width: 100%; height: auto; }
@@ -1445,12 +1445,7 @@
             <span class="ht-line ht-line-2"><span class="hero-name">Parker Todd Brooks.</span></span>
           </h1>
           <div class="hero-meta">
-            <div class="home-col">   <!-- left: WIP Computer, Music & Rights, ∞ Infinite UI; right: Art -->
-            <div id="home-wip-computer">
-              <div class="kicker">WIP Computer</div>
-              <p id="home-intro"></p>
-              <p class="home-links" id="home-intro-link"></p>
-            </div>
+            <div class="home-col">   <!-- left: Music & Rights, WIP Computer, ∞ Infinite UI; right: Art -->
             <div id="home-music-rights">
               <div class="kicker">Music &amp; Rights</div>
               <p id="home-body"></p>
@@ -1458,13 +1453,18 @@
               <p class="home-links" id="home-body-link"></p>
               <p class="home-foot" id="home-foot"></p>   <!-- Liner notes, small, under the links -->
             </div>
+            <div id="home-wip-computer">
+              <div class="kicker">WIP Computer</div>
+              <p id="home-intro"></p>
+              <p class="home-links" id="home-intro-link"></p>
+            </div>
             <div id="home-infinite" hidden>   <!-- ∞ Infinite UI: a line and a link to its entry on Tech -->
               <div class="kicker" id="home-infinite-kicker"></div>
               <p id="home-infinite-text"></p>
               <p class="home-links" id="home-infinite-link"></p>
             </div>
             </div>
-            <div class="home-col">   <!-- right: Art (on one column: after Music & Rights, before ∞ Infinite UI) -->
+            <div class="home-col">   <!-- right: Art (on one column: after WIP Computer, before ∞ Infinite UI) -->
             <div id="home-art" hidden>   <!-- Art: a line, a link to the series, and one picture -->
               <div class="kicker" id="home-art-kicker"></div>
               <p id="home-art-text"></p>
@@ -1781,7 +1781,7 @@
   <script src="./js/lesa-orb.js?v=6a402ac8"></script>
   <script src="./js/content.js?v=6841fd88"></script>
   <script src="./js/highlight-to-share.js?v=624e8f39"></script>
-  <script src="./js/site-shell.js?v=f48edc42"></script>
+  <script src="./js/site-shell.js?v=3551fdbc"></script>
   <script src="./js/ai-disclosure.js?v=ecedff97"></script>
   <script src="./js/musickit-config.js?v=ff6d10f1"></script>
   <script src="./js/aptik-player.js?v=7f492cac"></script>
