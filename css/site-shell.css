@@ -28,7 +28,7 @@ a:hover .lucide { color: var(--fg-heading); }
 .nav-orb:focus:not(:focus-visible) { outline: none; }
 .nav-orb:focus-visible { outline: 1px solid var(--fg-heading); outline-offset: 2px; border-radius: 3px; }
 .nav-orb .lucide { width: 18px; height: 18px; margin: 0; display: block; color: currentColor; transition: opacity 240ms var(--ease); }
-.nav-orb .nav-orb-cv { position: absolute; left: 4px; top: 4px; width: 18px; height: 18px; display: block; pointer-events: none; opacity: 0;
+.nav-orb .nav-orb-cv { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 18px; height: 18px; display: block; pointer-events: none; opacity: 0;
   transition: opacity 240ms var(--ease), filter 550ms var(--ease);
   filter: drop-shadow(0 1px 4px rgba(88, 162, 255, 0.55)) drop-shadow(0 0 6px rgba(200, 130, 245, 0.34)); }
 .nav-orb.is-orb .lucide { opacity: 0; }
@@ -176,7 +176,7 @@ footer.site .sub-footer a { color: var(--fg-muted); text-decoration: none; }
   .topbar-inner { flex-wrap: nowrap; }
   .topbar-right { gap: 4px; }
   .nav-orb { top: 0; width: 40px; height: 40px; padding: 0; margin: -10px 0; }
-  .nav-orb .lucide { width: 20px; height: 20px; }
+  .nav-orb .lucide, .nav-orb .nav-orb-cv { width: 20px; height: 20px; }
   .nav-toggle { display: block; }
   .mobile-menu { display: block; position: fixed; left: 0; right: 0; top: 0;
     height: 0; overflow: hidden; visibility: hidden; z-index: 49;
