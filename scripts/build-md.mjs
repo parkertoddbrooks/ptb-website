@@ -71,13 +71,13 @@ line();
 line(`Site: ${SITE_URL} · Markdown: ${SITE_URL}/index.md · MCP: ${SITE_URL}/mcp`);
 line(`Agents: API: ${SITE_URL}/api · sitemap.md: ${SITE_URL}/sitemap.md · llms.txt: ${SITE_URL}/llms.txt · skills.md: ${SITE_URL}/skills.md · rss.xml: ${SITE_URL}/rss.xml`);
 line();
-line(S.home.intro);
-if (S.home.introLink) { line(); line(link(S.home.introLink.label, `${SITE_URL}/#${S.home.introLink.page}`)); }
-line();
 line(S.home.body);
 line();
 if (S.home.bodyLink) { line(link(S.home.bodyLink.label.replace(/\*/g, ''), `${SITE_URL}/#${S.home.bodyLink.page}`)); line(); }
 if (S.home.links) { line(links(S.home.links)); line(); }
+line(S.home.intro);
+if (S.home.introLink) { line(); line(link(S.home.introLink.label, `${SITE_URL}/#${S.home.introLink.page}`)); }
+line();
 if (S.home.art) { line(`**${S.home.art.kicker}.** ${S.home.art.text.replace(/\*/g, '')}`); line(); line(link(S.home.art.link.label.replace(/\*/g, ''), `${SITE_URL}/#${S.home.art.link.page}`)); line(); }
 
 // Written & Spoken Words — chronological, grouped by year, newest first.

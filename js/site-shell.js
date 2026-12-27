@@ -20,6 +20,285 @@
   const claimed = { mobileMenu: false, controls: false, dropdowns: false };
   let tbBound = false;
   let boundControls = null;
+  let orbCtrl = null;
+
+  function createNavOrbController() {
+    let geom = null;
+    const states = new Map();
+    const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const reduced = () => !!(mq && mq.matches);
+    const getGeom = () => {
+      if (geom) return geom;
+      const phi = (1 + Math.sqrt(5)) / 2;
+      const norm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+      const V0 = [[-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],[0,-1,phi],[0,1,phi],[0,-1,-phi],[0,1,-phi],[phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]].map(norm);
+      const F0 = [[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+      const Vflat = V0.map(v => v.slice()), Vsph = V0.map(v => v.slice());
+      const midCache = new Map();
+      const mid = (a, b) => {
+        const k = a < b ? a + ',' + b : b + ',' + a;
+        if (midCache.has(k)) return midCache.get(k);
+        const i = Vflat.length;
+        const f = [(V0[a][0] + V0[b][0]) / 2, (V0[a][1] + V0[b][1]) / 2, (V0[a][2] + V0[b][2]) / 2];
+        Vflat.push(f); Vsph.push(norm(f)); midCache.set(k, i);
+        return i;
+      };
+      const F80 = [];
+      for (const [a, b, c] of F0) { const ab = mid(a, b), bc = mid(b, c), ca = mid(c, a); F80.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]); }
+      const pal = [[88,162,255],[155,140,255],[248,154,218],[255,214,132],[120,218,255]];
+      const sample = t => {
+        const u = ((t % 1) + 1) % 1 * pal.length, i = Math.floor(u), f = u - i;
+        const a = pal[i % pal.length], b = pal[(i + 1) % pal.length];
+        return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+      };
+      geom = { Vflat, Vsph, F0, F80, sample };
+      return geom;
+    };
+    const ensureState = btn => {
+      let st = states.get(btn);
+      if (st) return st;
+      let cv = btn.querySelector('.nav-orb-cv');
+      if (!cv) {
+        cv = document.createElement('canvas');
+        cv.className = 'nav-orb-cv';
+        cv.setAttribute('aria-hidden', 'true');
+        btn.appendChild(cv);
+      }
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      cv.width = 18 * dpr;
+      cv.height = 18 * dpr;
+      const ctx = cv.getContext('2d');
+      if (!ctx) return null;
+      st = { btn, mode: 'off', ax: 0.42, ay: 0, vx: 0, vy: 0.36, morph: 0, push: 0, raf: 0, last: 0, start: 0, drainAt: 0, settleAt: 0, paneFade: 1, faces: 0, cv, ctx, dpr };
+      states.set(btn, st);
+      return st;
+    };
+    const render = (st, now) => {
+      const { Vflat, Vsph, F0, F80, sample } = getGeom();
+      const { ctx, cv, dpr, ax, ay, morph, push } = st;
+      const S = cv.width, cx = S / 2, cy = S / 2, R = (S * 0.46) * (1 - push * 0.14);
+      const t = now * 0.001;
+      const breath = 0.5 + 0.5 * Math.sin(t * 1.15);
+      const cy1 = Math.cos(ay), sy1 = Math.sin(ay), cx1 = Math.cos(ax), sx1 = Math.sin(ax);
+      const use80 = morph > 0.04, faces = use80 ? F80 : F0, vLen = use80 ? Vflat.length : 12;
+      if (st.faces !== faces.length) {
+        st.faces = faces.length;
+        st.btn.dataset.orbFaces = String(faces.length);
+      }
+      const P = new Array(vLen);
+      for (let i = 0; i < vLen; i++) {
+        const vf = Vflat[i], vs = Vsph[i];
+        const x = vf[0] + (vs[0] - vf[0]) * morph;
+        const y = vf[1] + (vs[1] - vf[1]) * morph;
+        const z = vf[2] + (vs[2] - vf[2]) * morph;
+        const x1 = x * cy1 + z * sy1, z1 = -x * sy1 + z * cy1;
+        const y2 = y * cx1 - z1 * sx1, z2 = y * sx1 + z1 * cx1;
+        P[i] = [x1, y2, z2];
+      }
+      ctx.clearRect(0, 0, S, S);
+      const tris = [];
+      for (let fi = 0; fi < faces.length; fi++) {
+        const [a, b, c] = faces[fi], pa = P[a], pb = P[b], pc = P[c];
+        const ux = pb[0] - pa[0], uy = pb[1] - pa[1], uz = pb[2] - pa[2];
+        const vx1 = pc[0] - pa[0], vy1 = pc[1] - pa[1], vz1 = pc[2] - pa[2];
+        const nx = uy * vz1 - uz * vy1, ny = uz * vx1 - ux * vz1, nz = ux * vy1 - uy * vx1;
+        const nl = Math.hypot(nx, ny, nz) || 1;
+        tris.push({ pa, pb, pc, z: (pa[2] + pb[2] + pc[2]) / 3, nx: nx / nl, ny: ny / nl, nz: nz / nl, fi });
+      }
+      tris.sort((a, b) => a.z - b.z);
+      const paneFade = st.paneFade == null ? 1 : st.paneFade;
+      for (const tr of tris) {
+        const { pa, pb, pc, nx, ny, nz, fi } = tr;
+        const front = nz > 0;
+        if (!front && breath > 0.96 && paneFade > 0.98) continue;
+        const anx = front ? nx : -nx, any = front ? ny : -ny, anz = Math.abs(nz);
+        const light = Math.max(0, anx * -0.45 + any * -0.55 + anz * 0.7);
+        const spec = front ? Math.pow(Math.max(0, nx * -0.3 + ny * -0.45 + nz * 0.84), 12 + breath * 2) : 0;
+        const glint = front ? Math.pow(Math.max(0, Math.sin(t * 2.1 + fi * 1.37)), 16 + breath * 2) * nz * (0.75 - breath * 0.1) : 0;
+        const hueT = (1 - anz) * 0.55 + anx * 0.18 + any * 0.15 + t * 0.08 + morph * 0.12 + (front ? 0 : 0.35);
+        let [r, g, b] = sample(hueT);
+        const shade = front ? ((0.62 - breath * 0.1) + light * (0.42 + breath * 0.06)) : (0.55 + light * 0.3);
+        const add = (spec * (195 - breath * 20)) + (glint * (210 - breath * 20));
+        r = Math.min(255, Math.round(r * shade + add));
+        g = Math.min(255, Math.round(g * shade + add));
+        b = Math.min(255, Math.round(b * shade + add));
+        const crystalA = Math.min(0.88, 0.42 + (1 - nz) * 0.24 + spec * 0.38 + glint * 0.32);
+        const alpha = front ? (crystalA + (1 - crystalA) * breath) : (0.18 * (1 - breath));
+        ctx.beginPath();
+        ctx.moveTo(cx + pa[0] * R, cy + pa[1] * R);
+        ctx.lineTo(cx + pb[0] * R, cy + pb[1] * R);
+        ctx.lineTo(cx + pc[0] * R, cy + pc[1] * R);
+        ctx.closePath();
+        const fillA = alpha * paneFade;
+        if (fillA > 0.005) {
+          ctx.fillStyle = `rgba(${r},${g},${b},${fillA.toFixed(2)})`;
+          ctx.fill();
+        }
+        const edgeA = front ? Math.min(0.95, (0.36 - breath * 0.16) + spec * 0.5 + glint * 0.55) : (0.16 * (1 - breath));
+        const wireA = front ? 0.36 : 0.16;
+        const strokeA = wireA + (edgeA - wireA) * paneFade;
+        const ink = Math.round(24 + (255 - 24) * paneFade);
+        ctx.strokeStyle = `rgba(${ink},${ink},${ink},${strokeA.toFixed(2)})`;
+        ctx.lineWidth = (use80 ? 0.5 : (0.65 + 0.35 * (1 - paneFade))) * dpr;
+        ctx.stroke();
+      }
+    };
+    const finishOff = (btn, st) => {
+      if (st.raf) { cancelAnimationFrame(st.raf); st.raf = 0; }
+      st.mode = 'off';
+      st.drainAt = 0;
+      st.settleAt = 0;
+      st.paneFade = 1;
+      st.faces = 0;
+      delete btn.dataset.orbFaces;
+      st.ctx.clearRect(0, 0, st.cv.width, st.cv.height);
+      const svg = btn.querySelector('.lucide');
+      btn.style.transition = 'none';
+      if (svg) svg.style.transition = 'none';
+      btn.classList.remove('is-orb', 'is-turning-off', 'is-draining', 'is-settling');
+      void btn.offsetWidth;
+      btn.style.transition = '';
+      if (svg) svg.style.transition = '';
+    };
+    const tick = (btn, st, now) => {
+      st.raf = 0;
+      if (document.hidden) return;
+      if (reduced()) {
+        if (st.mode === 'off-spin') { finishOff(btn, st); return; }
+        if (st.mode === 'on') {
+          st.vx = 0; st.vy = 0; st.morph = 0; st.push = 0; st.paneFade = 1;
+          render(st, now);
+        }
+        return;
+      }
+      const dt = Math.min(0.05, Math.max(0.001, (now - st.last) * 0.001));
+      st.last = now;
+      if (st.mode === 'on') {
+        const targetVy = 0.36;
+        const targetVx = 0.08 * Math.cos(now * 0.0003);
+        st.vx += (targetVx - st.vx) * Math.min(1, dt * 1.6);
+        st.vy += (targetVy - st.vy) * Math.min(1, dt * 1.45);
+        st.push *= Math.exp(-dt * 9.5);
+        st.ax += st.vx * dt;
+        st.ay += st.vy * dt;
+        const speed = Math.hypot(st.vx, st.vy - 0.36);
+        const wantMorph = Math.max(0, Math.min(1, (speed - 0.45) / 2.2));
+        st.morph += (wantMorph - st.morph) * Math.min(1, dt * (wantMorph > st.morph ? 9.0 : 3.2));
+        render(st, now);
+        st.raf = requestAnimationFrame(n => tick(btn, st, n));
+      } else if (st.mode === 'off-spin') {
+        st.vx *= Math.exp(-dt * 1.55);
+        st.vy *= Math.exp(-dt * 1.45);
+        st.push *= Math.exp(-dt * 9.5);
+        st.ax += st.vx * dt;
+        st.ay += st.vy * dt;
+        const speed = Math.hypot(st.vx, st.vy);
+        const wantMorph = Math.max(0, Math.min(1, (speed - 2.2) / 5.5));
+        st.morph += (wantMorph - st.morph) * (1 - Math.exp(-dt * 5.2));
+        if (st.morph <= 0.04) st.morph = 0;
+        if (!st.drainAt && ((speed < 1.15 && st.morph <= 0.04) || now - st.start >= 1750)) {
+          st.morph = 0;
+          st.drainAt = now;
+          btn.classList.add('is-draining');
+        }
+        if (st.drainAt) {
+          const p = Math.min(1, (now - st.drainAt) / 550);
+          st.paneFade = 1 - p * p * (3 - 2 * p);
+          if (!st.settleAt && p >= 1) {
+            st.paneFade = 0;
+            st.settleAt = now;
+            btn.classList.add('is-settling');
+          }
+        }
+        render(st, now);
+        if (st.settleAt && now - st.settleAt >= 520) {
+          finishOff(btn, st);
+          return;
+        }
+        st.raf = requestAnimationFrame(n => tick(btn, st, n));
+      }
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) return;
+      states.forEach((st, btn) => {
+        if (st.mode === 'off-spin') finishOff(btn, st);
+        else if (st.mode === 'on' && !st.raf && !reduced()) {
+          st.last = performance.now();
+          st.raf = requestAnimationFrame(n => tick(btn, st, n));
+        }
+      });
+    });
+    const onReducedChange = () => {
+      const isReduced = reduced();
+      states.forEach((st, btn) => {
+        if (isReduced) {
+          if (st.mode === 'off-spin') {
+            finishOff(btn, st);
+          } else if (st.mode === 'on') {
+            if (st.raf) { cancelAnimationFrame(st.raf); st.raf = 0; }
+            st.vx = 0;
+            st.vy = 0;
+            st.morph = 0;
+            st.push = 0;
+            st.paneFade = 1;
+            render(st, performance.now());
+          }
+        } else if (st.mode === 'on' && !st.raf && !document.hidden) {
+          st.vx = 0;
+          st.vy = 0.36;
+          st.last = performance.now();
+          st.raf = requestAnimationFrame(n => tick(btn, st, n));
+        }
+      });
+    };
+    if (mq) {
+      if (mq.addEventListener) mq.addEventListener('change', onReducedChange);
+      else if (mq.addListener) mq.addListener(onReducedChange);
+    }
+    return {
+      turnOn(btn) {
+        const st = ensureState(btn);
+        if (!st) return;
+        st.mode = 'on';
+        st.drainAt = 0;
+        st.settleAt = 0;
+        st.paneFade = 1;
+        btn.classList.remove('is-turning-off', 'is-draining', 'is-settling');
+        btn.classList.add('is-orb');
+        if (reduced()) {
+          if (st.raf) { cancelAnimationFrame(st.raf); st.raf = 0; }
+          st.morph = 0;
+          st.push = 0;
+          render(st, performance.now());
+          return;
+        }
+        st.vx = 3.2;
+        st.vy = 11.8;
+        st.morph = 1;
+        st.push = 0.65;
+        st.last = performance.now();
+        if (!st.raf) st.raf = requestAnimationFrame(n => tick(btn, st, n));
+      },
+      turnOff(btn) {
+        const st = states.get(btn);
+        if (!st || !btn.classList.contains('is-orb')) return;
+        if (reduced()) { finishOff(btn, st); return; }
+        st.mode = 'off-spin';
+        st.start = performance.now();
+        st.last = st.start;
+        st.drainAt = 0;
+        st.settleAt = 0;
+        st.paneFade = 1;
+        st.vx = -2.8;
+        st.vy = -10.8;
+        st.morph = 1;
+        st.push = 0.55;
+        btn.classList.remove('is-draining', 'is-settling');
+        btn.classList.add('is-turning-off');
+        if (!st.raf) st.raf = requestAnimationFrame(n => tick(btn, st, n));
+      },
+    };
+  }
 
   const isHtsUserOff = () => {
     try { return localStorage.getItem(HTS_USER_OFF) === '1'; } catch (_) { return false; }
@@ -227,12 +506,17 @@
 
     const setLesa = (next, { restoreHts = false } = {}) => {
       lesaOn = !!next;
+      if (!orbCtrl) orbCtrl = createNavOrbController();
       if (lesaOn) {
         if (htsCtrl && htsCtrl.isOn()) htsCtrl.setOn(false);
         const pop = document.querySelector('.hts-pop.is-shown');
         if (pop) pop.classList.remove('is-shown');
-      } else if (restoreHts && !isHtsUserOff() && htsCtrl && !htsCtrl.isOn()) {
-        htsCtrl.setOn(true);
+        navOrbBtns.forEach(b => orbCtrl.turnOn(b));
+      } else {
+        if (restoreHts && !isHtsUserOff() && htsCtrl && !htsCtrl.isOn()) {
+          htsCtrl.setOn(true);
+        }
+        navOrbBtns.forEach(b => orbCtrl.turnOff(b));
       }
       paint();
       if (onLesaChange) onLesaChange(lesaOn);

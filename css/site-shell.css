@@ -23,11 +23,23 @@ a:hover .lucide { color: var(--fg-heading); }
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   color: var(--fg-heading, #181818); opacity: 0.3; -webkit-tap-highlight-color: transparent;
   transition: opacity 160ms var(--ease); }
-.nav-orb[aria-pressed="true"] { opacity: 1; }
-@media (hover: hover) { .nav-orb[aria-pressed="false"]:hover { opacity: 0.45; } }
+.nav-orb[aria-pressed="true"], .nav-orb.is-orb { opacity: 1; }
+@media (hover: hover) { .nav-orb[aria-pressed="false"]:not(.is-orb):hover { opacity: 0.45; } }
 .nav-orb:focus:not(:focus-visible) { outline: none; }
 .nav-orb:focus-visible { outline: 1px solid var(--fg-heading); outline-offset: 2px; border-radius: 3px; }
-.nav-orb .lucide { width: 18px; height: 18px; margin: 0; display: block; color: currentColor; }
+.nav-orb .lucide { width: 18px; height: 18px; margin: 0; display: block; color: currentColor; transition: opacity 240ms var(--ease); }
+.nav-orb .nav-orb-cv { position: absolute; left: 4px; top: 4px; width: 18px; height: 18px; display: block; pointer-events: none; opacity: 0;
+  transition: opacity 240ms var(--ease), filter 550ms var(--ease);
+  filter: drop-shadow(0 1px 4px rgba(88, 162, 255, 0.55)) drop-shadow(0 0 6px rgba(200, 130, 245, 0.34)); }
+.nav-orb.is-orb .lucide { opacity: 0; }
+.nav-orb.is-orb .nav-orb-cv { opacity: 1; }
+.nav-orb.is-orb.is-turning-off .lucide,
+.nav-orb.is-orb.is-turning-off .nav-orb-cv { transition: opacity 500ms var(--ease), filter 550ms var(--ease); }
+.nav-orb.is-orb.is-turning-off.is-draining .nav-orb-cv { filter: none; }
+.nav-orb.is-orb.is-turning-off.is-settling .nav-orb-cv { opacity: 0; }
+.nav-orb.is-orb.is-turning-off.is-settling .lucide { opacity: 0.3; }
+@media (hover: hover) { .nav-orb.is-orb.is-turning-off.is-settling:hover .lucide { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .nav-orb .lucide, .nav-orb .nav-orb-cv, .nav-orb.is-orb.is-turning-off .lucide, .nav-orb.is-orb.is-turning-off .nav-orb-cv { transition: none; } }
 .topbar nav a { font-family: var(--font-mono); font-size: calc(12px * var(--ts)); letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--fg-muted); position: relative; padding-bottom: 2px; }
 .topbar nav a.is-current { color: var(--fg-heading); --progress: 1; }

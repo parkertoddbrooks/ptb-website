@@ -5,13 +5,13 @@ A notebook by Parker Todd Brooks. IN†∑₲R∆†€ ¥ØUR$∑£ƒ (Integrat
 Site: https://parkertoddbrooks.com | Markdown: https://parkertoddbrooks.com/index.md | MCP: https://parkertoddbrooks.com/mcp
 Agents: API: https://parkertoddbrooks.com/api | sitemap.md: https://parkertoddbrooks.com/sitemap.md | llms.txt: https://parkertoddbrooks.com/llms.txt | skills.md: https://parkertoddbrooks.com/skills.md | rss.xml: https://parkertoddbrooks.com/rss.xml
 
-I'm building WIP Computer so you can carry your memory and identity from one AI tool to another and decide what each one is allowed to do.
-
-[Explore WIP Computer](https://parkertoddbrooks.com/#tech)
-
 At Apple Music, I helped build a way to identify the records in a DJ Mix so the people who made them could get paid. Years later, I made a cover of *It Ain't All Flowers* by Sturgill Simpson with AI. That put me on the other side of a familiar question. Whose work went into what I'd made, and how should they get credit?
 
 [Read my proposal for how this could work while you listen: Work in Progress Music](https://parkertoddbrooks.com/#tech)
+
+I'm building WIP Computer so you can carry your memory and identity from one AI tool to another and decide what each one is allowed to do.
+
+[Explore WIP Computer](https://parkertoddbrooks.com/#tech)
 
 **Art.** Just like with It Ain't All Flowers (Cover), I am not sure what to call this other than it looks like magick to me.
 
