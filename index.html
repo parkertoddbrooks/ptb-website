@@ -253,9 +253,9 @@
   <link rel="canonical" href="https://parkertoddbrooks.com/">
   <link rel="alternate" type="text/markdown" href="index.md" title="Markdown">
   <link rel="alternate" type="application/rss+xml" href="rss.xml" title="Parker Todd Brooks">
-  <link rel="stylesheet" href="./css/tokens.css?v=cb7ba627">
+  <link rel="stylesheet" href="./css/tokens.css?v=9ffd8ea6">
   <link rel="stylesheet" href="./css/type-size.css?v=81f919b7">
-  <link rel="stylesheet" href="./css/site-shell.css?v=03b76387">
+  <link rel="stylesheet" href="./css/site-shell.css?v=ca03a7c5">
   <style>
     /* DIRECTION D — MIXED (working from A as the base, swapping in B-style pieces as Parker calls them out).
        Photographs do the work. Type quiet at the edges. */
@@ -291,8 +291,8 @@
     @media (hover: hover) and (pointer: fine) and (min-width: 834px) { .ce-platforms .am-ico, .pl-links .am-ico { display: inline-block; } }
     .p-sheet .ps-mrow .am-ico { color: currentColor; width: 18px; height: 18px; margin-right: 10px; }
     .p-sheet .ps-mrow .ps-mname { flex: 1; text-align: left; }   /* mark, name, then the arrow at the right */
-    /* Phones: room under the copyright line so the mini player never covers its links at the very end of a page. */
-    @media (hover: none) and (pointer: coarse), (max-width: 833px) { html:has(.mini-player.is-on) footer.site .sub-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
+    /* Phones: room under the copyright line on terminal pages so the mini player never covers its links. */
+    @media (hover: none) and (pointer: coarse), (max-width: 833px) { html:has(.mini-player.is-on) footer.site:not(:has(+ .next-runway .nr-title:not(:empty))) .sub-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
     /* Terms of Service, Privacy Policy, License (#terms, #privacy, #license): the text in one reading column. */
     .legal-body { max-width: 680px; }
     .legal-body .legal-updated { margin: 0 0 40px; font-family: var(--font-mono); font-size: calc(12px * var(--ts)); letter-spacing: 0.06em; color: var(--fg-muted); }
@@ -341,8 +341,9 @@
        init time. Force block layout + will-change so the parallax transform
        stays GPU-cheap and the line break is preserved across all pages. */
     .ht-line { display: block; will-change: transform; padding-left: 0.12em; margin-left: -0.12em; }
-    .home-hero .hero-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+    .home-hero .hero-meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px;
       padding-top: 48px; border-top: 1px solid var(--border); }
+    .home-hero .home-col { min-width: 0; }
     .home-hero .hero-meta--top {
       padding-top: 0; padding-bottom: 64px;
       border-top: none; border-bottom: 1px solid var(--border);
@@ -375,7 +376,7 @@
     /* Links right under the Background paragraph, so they read as part of it. */
     .home-hero .hero-meta p.home-links { margin-top: 14px; font-family: var(--font-mono); font-size: calc(12px * var(--ts));
       letter-spacing: 0.06em; line-height: 1.9; }
-    .home-hero .home-links a { color: var(--fg-heading); white-space: nowrap; }
+    .home-hero .home-links a { color: var(--fg-heading); white-space: normal; }
     .home-hero .home-links .lucide { width: 10.2px; height: 10.2px; vertical-align: -2px; margin-left: 0; }
     .home-hero .home-links .sep { margin: 0 10px; color: var(--fg-faint); }
     .home-hero .home-play { border: 0; background: none; padding: 0; margin: 0 8px 0 -2px; width: 18px; height: 18px; vertical-align: -4px; cursor: pointer; color: var(--fg-heading); display: inline-flex; align-items: center; justify-content: center; }
@@ -1193,7 +1194,7 @@
       .home-hero, .home-band, .works-wrap, .index-wrap, .profile-wrap {
         padding-left: 40px; padding-right: 40px; }
       .home-hero { padding-top: 96px; gap: 48px; }
-      .home-hero .hero-meta { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .home-hero .hero-meta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
       .section-head { grid-template-columns: 1fr; gap: 20px; }
       .section-head .head-note { justify-self: start; text-align: left; }
       .index-list li, .tech-card, .playlist-card {
@@ -1400,6 +1401,8 @@
       .orb-sent-k { margin: 0 0 6px; font: 700 10.5px/1.2 var(--font-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: #1d7a3c; }
       .orb-sent-url { display: block; margin: 0 0 8px; font: 12px/1.4 var(--font-mono, monospace); color: var(--fg-heading, #111); word-break: break-all; text-decoration: none; }
       .orb-sent-url:hover { text-decoration: underline; }
+      /* Keep the transition runway borderless under the footer while preserving gestures.css padding. */
+      html .next-runway { border-top: 0; }
     </style><style data-designer-overlay="1"></style></head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -1726,10 +1729,7 @@
         <div class="brand">Parker Todd Brooks</div>
         Connected thoughts, archives, and works in progress.
         <div class="made-in">Made in California.</div>
-        <div class="machine machine-toggles">
-          <div class="hts-slot"></div>
-          <div class="lesa-slot"></div>
-        </div>
+        <div class="machine machine-toggles"></div>
         <nav class="machine machine-links" aria-label="For agents" style="padding-top: 1lh">
           <div class="sections">
             <div class="col-head">FOR AGENTS</div>
@@ -1740,15 +1740,20 @@
       </div>
       <div class="col">
         <div class="col-head">Sections</div>
-        <nav class="sections">
+        <nav class="sections" aria-label="Sections">
           <a href="#blog" data-section="blog">Written &amp; Spoken Words</a>
           <a href="#works" data-section="works">Selected Works</a>
           <a href="#tech" data-section="tech">Technology &amp; Research</a>
           <a href="#playlists" data-section="playlists">Playlists</a>
           <a href="#profile" data-section="profile">Profile</a>
-          <div class="link-gap" aria-hidden="true"></div>
+        </nav>
+        <div class="col-head col-head--sub">Applications</div>
+        <nav class="sections footer-apps" aria-label="Applications">
           <a href="/ask" data-ask-link>Ask Parker.</a>
           <a href="#connections">Network Graph</a>
+          <a href="#playlist-insights">Playlist Insights</a>
+          <div class="footer-app-row"><div class="hts-slot"></div><a class="footer-info" href="#tech/sec-on-this-site" aria-label="About Highlight to share" title="About Highlight to share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></a></div>
+          <div class="footer-app-row"><div class="lesa-slot"></div><a class="footer-info" href="#tech/sec-on-this-site" aria-label="About Lēsa &amp; Bucky" title="About Lēsa &amp; Bucky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></a></div>
 
         </nav>
       </div>
@@ -1757,10 +1762,7 @@
         <div class="links" id="footer-links"><a href="https://x.com/Boomcat" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.66l-5.214-6.817-5.97 6.817H1.673l7.73-8.835L1.254 2.25h6.83l4.713 6.231 5.447-6.231zM17.083 19.77h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg></span>@boomcat <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://github.com/parkertoddbrooks" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>@parkertoddbrooks <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://music.apple.com/profile/parker" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg class="am-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.7"/><g transform="translate(5.6 5.4) scale(.54)"><path d="M18.6 3.4v11.4a3.1 3.1 0 1 1-1.7-2.8V7.5l-7.5 1.6v8.2a3.1 3.1 0 1 1-1.7-2.8V5.8c0-.6.4-1 .9-1.1l8.9-1.9c.6-.1 1.1.3 1.1.6z" fill="currentColor"/></g></svg></span>@parker <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><div class="link-gap" aria-hidden="true"></div><a href="https://wip.computer" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>wip.computer <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://github.com/wipcomputer" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>@wipcomputer <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><div class="link-gap" aria-hidden="true"></div><a href="https://ptb.la" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>ptb.la <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="https://bumpthetrunk.com" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>bumpthetrunk.com <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
       </div>
       <div class="machine machine--end">
-        <div class="machine-toggles">
-          <div class="hts-slot"></div>
-          <div class="lesa-slot"></div>
-        </div>
+        <div class="machine-toggles"></div>
         <nav class="machine-links" aria-label="For agents" style="padding-top: 1lh">
           <div class="sections">
             <div class="col-head">FOR AGENTS</div>
@@ -1777,7 +1779,7 @@
 
   <script src="./js/gallery-badge.js?v=d72923c3"></script>
   <script src="./js/photo-viewer.js?v=c7f87364"></script>
-  <script src="./js/gestures.js?v=9a2c4df7"></script>
+  <script src="./js/gestures.js?v=6475402f"></script>
   <script src="./js/lesa-orb.js?v=6a402ac8"></script>
   <script src="./js/content.js?v=e2fd0d3d"></script>
   <script src="./js/highlight-to-share.js?v=624e8f39"></script>

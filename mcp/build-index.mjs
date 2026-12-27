@@ -44,7 +44,25 @@ const platform = (url) => {
 const mdLinks = (links) => links.filter((l) => l.url).map((l) => `- [${strip(l.label)}](${l.url})`).join('\n');
 const names = (s) => String(s || '').split(/\s*(?:&|,| and | feat\. | ft\. )\s*/).map(strip).filter((x) => x && !/^unknown artist$/i.test(x));
 const normTitle = (s) => strip(s).toLowerCase().replace(/\s+/g, ' ');
-const normUrl = (u) => String(u || '').trim().replace(/\/+$/, '').toLowerCase();
+export const normUrl = (u) => {
+  const s = String(u || '').trim();
+  if (!s) return '';
+  try {
+    const p = new URL(s);
+    if (p.protocol !== 'http:' && p.protocol !== 'https:') return s;
+    const pathname = p.pathname.length > 1 ? p.pathname.replace(/\/+$/, '') : p.pathname;
+    const pathPart = pathname === '/' && !p.search && !p.hash ? '' : pathname;
+    return `${p.origin}${pathPart}${p.search}${p.hash}`;
+  } catch {
+    return s.replace(/\/+$/, '');
+  }
+};
+const techLinks = (t) => {
+  const shown = (t.links || []).filter((x) => !x.pending && !x.localOnly && (x.href || x.page));
+  const links = shown.map((x) => ({ label: x.label, url: siteHref(x) }));
+  if (t.jumpLink) links.push({ label: t.jumpLink.label, url: siteHref(t.jumpLink) });
+  return links;
+};
 const isExtUrl = (u) => {
   try {
     const p = new URL(u);
@@ -74,8 +92,8 @@ export function loadSite() {
   return sandbox.window.SITE;
 }
 
-export function entries() {
-  const S = loadSite();
+export function entries(siteOverride = null) {
+  const S = siteOverride || loadSite();
   const out = [];
   const ids = new Set();
   const uniq = (base) => { let id = base, k = 2; while (ids.has(id)) id = `${base}-${k++}`; ids.add(id); return id; };
@@ -155,13 +173,41 @@ export function entries() {
   }
 
   // ---- Technology & Research: each section, then each project in it ----
-  const canonicalTechTitles = new Set();
+  // Resolve alsoIn teasers before emitting so merging is order-independent and scoped to the named group.
+  const canonicalByGroup = new Map();
   for (const g of S.techGroups) {
+    const gk = normTitle(g.label);
+    const list = [];
     for (const t of g.items) {
-      if (!t.alsoIn) canonicalTechTitles.add(normTitle(t.name));
+      if (t.alsoIn) continue;
+      list.push({
+        item: t,
+        titleKey: normTitle(t.name),
+        descKey: normTitle(t.desc),
+        linkUrls: new Set(techLinks(t).map((l) => l.url).filter(Boolean).map(normUrl)),
+      });
+    }
+    if (list.length) canonicalByGroup.set(gk, list);
+  }
+  const mergedTeasers = new Set();
+  const alsoInExtras = new Map();
+  for (const g of S.techGroups) {
+    const groupLabel = strip(g.label);
+    for (const t of g.items) {
+      if (!t.alsoIn) continue;
+      const candidates = canonicalByGroup.get(normTitle(t.alsoIn)) || [];
+      const tTitle = normTitle(t.name);
+      const tDesc = normTitle(t.desc);
+      const links = techLinks(t);
+      const tUrls = links.map((l) => l.url).filter(Boolean).map(normUrl);
+      const match = candidates.find((c) => c.titleKey === tTitle)
+        || (tDesc && candidates.find((c) => c.descKey === tDesc && tUrls.some((u) => c.linkUrls.has(u))));
+      if (!match) continue;
+      mergedTeasers.add(t);
+      if (!alsoInExtras.has(match.item)) alsoInExtras.set(match.item, []);
+      alsoInExtras.get(match.item).push({ group: groupLabel, links });
     }
   }
-  const pendingAlsoIn = new Map();
   for (const g of S.techGroups) {
     const gid = secId(g.label);
     const groupLabel = strip(g.label);
@@ -171,9 +217,9 @@ export function entries() {
     for (const t of g.items) {
       // Keep autoAnchor call order identical to index.html even for skipped cross-listings.
       const anchor = autoAnchor(t, 'tech-', t.name);
-      const shown = (t.links || []).filter((x) => !x.pending && !x.localOnly && (x.href || x.page));
-      const links = shown.map((x) => ({ label: x.label, url: siteHref(x) }));
-      if (t.jumpLink) links.push({ label: t.jumpLink.label, url: siteHref(t.jumpLink) });
+      if (mergedTeasers.has(t)) continue;
+      const links = techLinks(t);
+      const extras = alsoInExtras.get(t) || [];
       const key = normTitle(t.name);
       const techDate = isoDate(t.when) || isoDate(t.year);
       const blogMatches = blogByTitle.get(key) || [];
@@ -182,14 +228,14 @@ export function entries() {
       ));
       if (blogMatch) {
         addTag(blogMatch.entry, groupLabel);
-        if (mergeUniqueLinks(blogMatch.entry.links, links)) {
+        let changed = mergeUniqueLinks(blogMatch.entry.links, links);
+        for (const extra of extras) {
+          addTag(blogMatch.entry, extra.group);
+          if (mergeUniqueLinks(blogMatch.entry.links, extra.links)) changed = true;
+        }
+        if (changed) {
           blogMatch.entry.text = [blogMatch.baseText, blogMatch.entry.links.length ? mdLinks(blogMatch.entry.links) : ''].filter(Boolean).join('\n\n');
         }
-        continue;
-      }
-      if (t.alsoIn && canonicalTechTitles.has(key)) {
-        if (!pendingAlsoIn.has(key)) pendingAlsoIn.set(key, []);
-        pendingAlsoIn.get(key).push({ group: groupLabel, links });
         continue;
       }
       const baseText = [
@@ -209,16 +255,15 @@ export function entries() {
         links,
         page: 'tech', section: groupLabel, status: t.status || null,
       };
-      if (!t.alsoIn && pendingAlsoIn.has(key)) {
+      if (extras.length) {
         let changed = false;
-        for (const extra of pendingAlsoIn.get(key)) {
+        for (const extra of extras) {
           addTag(entry, extra.group);
           if (mergeUniqueLinks(entry.links, extra.links)) changed = true;
         }
         if (changed) {
           entry.text = [baseText, entry.links.length ? mdLinks(entry.links) : ''].filter(Boolean).join('\n\n');
         }
-        pendingAlsoIn.delete(key);
       }
       out.push(entry);
     }
