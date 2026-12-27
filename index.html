@@ -254,56 +254,12 @@
   <link rel="alternate" type="text/markdown" href="index.md" title="Markdown">
   <link rel="alternate" type="application/rss+xml" href="rss.xml" title="Parker Todd Brooks">
   <link rel="stylesheet" href="./css/tokens.css?v=cb7ba627">
+  <link rel="stylesheet" href="./css/type-size.css?v=81f919b7">
+  <link rel="stylesheet" href="./css/site-shell.css?v=9c8996ba">
   <style>
     /* DIRECTION D — MIXED (working from A as the base, swapping in B-style pieces as Parker calls them out).
        Photographs do the work. Type quiet at the edges. */
 
-    html, body { background: var(--bg); }
-    .skip-link { position: fixed; top: -100px; left: 16px; z-index: 9999; background: #000; color: #fff; font-family: var(--mono); font-size: 12px; padding: 8px 12px; text-decoration: none; }
-    .skip-link:focus { top: 12px; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    /* Keep iOS Safari from enlarging text on its own; the sizes here are already set for phones. */
-    .shell { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
-
-    /* Topbar */
-    .topbar { position: sticky; top: 0; z-index: 50; background: rgba(248,248,248,0.92);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border); }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 32px; }
-    .wordmark { font-family: var(--font-mono); font-size: calc(12px * var(--ts)); letter-spacing: 0.16em;
-      font-weight: 400;
-      color: var(--fg-heading); white-space: nowrap; }
-    .topbar nav { display: flex; align-items: center; gap: 24px; }
-    .topbar-right { display: flex; align-items: center; gap: 24px; }
-    .nav-orb { appearance: none; border: 0; background: none; padding: 4px; margin: -4px -4px -4px 0; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-      color: var(--fg-heading, #181818); opacity: 0.3; -webkit-tap-highlight-color: transparent;
-      transition: opacity 160ms var(--ease); }
-    .nav-orb[aria-pressed="true"] { opacity: 0.85; }
-    @media (hover: hover) { .nav-orb:hover { opacity: 1; } }
-    .nav-orb:focus:not(:focus-visible) { outline: none; }
-    .nav-orb:focus-visible { outline: 1px solid var(--fg-heading); outline-offset: 2px; border-radius: 3px; }
-    .nav-orb .lucide { width: 18px; height: 18px; margin: 0; display: block; }
-    .topbar nav a { font-family: var(--font-mono); font-size: calc(12px * var(--ts)); letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--fg-muted); position: relative; padding-bottom: 2px; }
-    .topbar nav a.is-current { color: var(--fg-heading); }
-    /* Each nav item has an underline driven by --progress (0 → 1).
-       --progress-origin controls which side it grows from (left | right).
-       The active page sets --progress: 1 via .is-current; the snap-scroll
-       JS overrides --progress mid-scroll to drive the "pressure" indicator
-       under the next (or current) nav item. */
-    .topbar nav a::after {
-      content: '';
-      position: absolute; left: 0; right: 0; bottom: -3px;
-      height: 1px; background: currentColor;
-      transform: scaleX(var(--progress, 0));
-      transform-origin: var(--progress-origin, left);
-      transition: transform 80ms linear;
-    }
-    .topbar nav a.is-current { --progress: 1; }
-    /* Works dropdown (wide only): squared tab + panel in a slight black tint, chevron flips when open. */
-    .topbar { --dd-bg: #ffffff; }
     /* Breadcrumbs: hangs just under the top bar once the page title has scrolled away. */
     .crumbs { position: absolute; left: 0; right: 0; top: calc(100% + 1px); z-index: 1;   /* just under the top bar's rule, which stays */ display: flex; align-items: center; gap: 0; height: 24px; box-sizing: border-box;
       font-family: var(--font-mono); font-size: calc(10.5px * var(--ts)); letter-spacing: 0.06em; color: var(--fg-faint); white-space: nowrap; overflow: hidden;
@@ -322,109 +278,19 @@
     .crumbs .sep { margin: 0 8px; color: var(--fg-faint); }
     html.has-crumbs { --crumbs-h: 25px; }   /* the top bar keeps its rule; the crumbs are a plain light grey strip below it */
     @media (prefers-reduced-motion: reduce) { .crumbs { transition: none; } }
-    .nav-dd { position: relative; display: inline-flex; align-items: center; gap: 6px;
-      padding: 16px 12px 17px; margin: -16px -12px -17px; transition: background-color 160ms var(--ease); }
-    .nav-dd:hover, .nav-dd.is-open { background: var(--dd-bg); }
-    .nav-dd:hover > a, .nav-dd.is-open > a { color: var(--fg-heading); opacity: 1; }
-    .nav-dd:hover > a::after, .nav-dd.is-open > a::after { transform: scaleX(0); }
-    .topbar nav > a[data-nav] { transition: background-color 160ms var(--ease); }
-    .topbar nav > a.is-carry { background: var(--dd-bg); color: var(--fg-heading); opacity: 1;
-      padding: 16px 12px 17px; margin: -16px -12px -17px; }
-    .topbar nav > a.is-carry::after { transform: scaleX(0); }
-    .nav-dd-toggle { appearance: none; border: 0; background: none; padding: 2px; margin: 0; cursor: pointer;
-      color: var(--fg-muted); display: inline-flex; line-height: 0; }
-    .nav-dd-toggle svg { width: 8px; height: 8px; transition: transform 200ms var(--ease); }
-    .nav-dd:hover .nav-dd-toggle, .nav-dd.is-open .nav-dd-toggle { color: var(--fg-heading); }
-    .nav-dd.is-open .nav-dd-toggle svg { transform: rotate(180deg); }
-    .nav-panel { position: absolute; top: calc(100% - 1px); left: 0; z-index: 2; width: max-content; background: var(--dd-bg);
-      padding: 14px 28px 22px 12px; display: grid; gap: 2px;
-      opacity: 0; visibility: hidden; transform: translateY(-4px);
-      transition: opacity 160ms var(--ease), transform 160ms var(--ease), visibility 0s 160ms; }
-    .nav-dd.is-open .nav-panel { opacity: 1; visibility: visible; transform: none;
-      transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
-    .topbar nav .nav-panel a { color: var(--fg-heading); padding: 8px 0; white-space: nowrap;
-      transition: opacity 160ms var(--ease); }
-    .topbar nav .nav-panel a::after { display: none; }
-    .topbar nav .nav-panel a:hover, .topbar nav .nav-panel a:focus-visible { opacity: 0.55; }
-    /* Tech sub-heads in the dropdown (Software Platform, Papers & Protocols…): indented, smaller, muted. */
-    /* Desktop dropdown: Tech sub-heads indented, smaller and muted, tighter (the phone menu keeps them full size). */
-    .topbar nav .nav-panel a.is-subhead { padding: 4px 0 4px 18px; font-size: calc(10.5px * var(--ts)); letter-spacing: 0.12em; color: var(--fg-muted); }
-    /* The Tech panel is the widest, so it opens leftward from its tab to stay on screen. */
-    #nav-panel-tech { left: auto; right: 0; }
-    .topbar nav .nav-panel a { opacity: 0; transform: translateY(-4px); }
-    .nav-dd.is-open .nav-panel a { opacity: 1; transform: none;
-      transition: opacity 240ms var(--ease) calc(60ms + var(--i, 0) * 35ms), transform 240ms var(--ease) calc(60ms + var(--i, 0) * 35ms); }
-    .nav-dd.is-open .nav-panel a:hover, .nav-dd.is-open .nav-panel a:focus-visible { opacity: 0.55; transition-delay: 0s; }
-    .nav-scrim { position: fixed; inset: 0; z-index: 40; background: rgba(232, 232, 237, 0.4);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      opacity: 0; visibility: hidden; transition: opacity 240ms var(--ease), visibility 0s 240ms; }
-    .is-nav-open .nav-scrim { opacity: 1; visibility: visible; transition: opacity 240ms var(--ease); }
-    .topbar { transition: background-color 240ms var(--ease); }
-    .is-nav-open .topbar { background: rgb(246, 246, 248) !important; border-bottom-color: transparent; }
-    @media (prefers-reduced-motion: reduce) { .nav-dd, .nav-panel, .nav-panel a, .nav-dd-toggle svg, .nav-scrim { transition: none !important; } }
-
     /* Pages */
     [data-page] { display: none; }
     [data-page].is-active { display: block; }
 
-    /* Footer */
-    footer.site {
-      border-top: 1px solid var(--border); padding: 64px 32px 64px;
-      display: grid; grid-template-columns: 1fr auto auto;
-      align-items: start; gap: 32px 96px;
-    }
-    footer.site .colophon { font-family: var(--font-mono); font-size: calc(12px * var(--ts));
-      letter-spacing: 0.08em; color: var(--fg-muted); max-width: 480px; line-height: 1.7; }
-    /* Plain-text and AI access to the archive, as on herndondryhurst.studio. */
-    footer.site .colophon .machine { margin-top: 16px; }
-    footer.site .colophon .machine-toggles,
-    footer.site .machine--end .machine-toggles { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
     /* Connections: the Filter picks whose map; it doesn't pin like the Insights filter. */
     .pi-filter.cx-filter { position: static; margin: 0 0 24px; justify-content: flex-start; }
     .pi-filter.cx-filter[hidden] { display: none; }
-    footer.site .colophon .machine a { color: var(--fg-heading); }
-    footer.site .colophon .machine .sep,
-    footer.site .machine--end .sep { margin: 0 8px; color: var(--fg-faint); }
-    /* Phones: the footer stacks into one column, and toggles + agent links move to the very bottom, after Elsewhere. */
-    footer.site .machine--end { display: none; font-family: var(--font-mono); font-size: calc(12px * var(--ts)); letter-spacing: 0.08em; }
-    footer.site .machine--end a { color: var(--fg-heading); }
-    footer.site .colophon .brand {
-      color: var(--fg-heading); margin-bottom: 8px;
-    }
-    footer.site .col { display: flex; flex-direction: column; gap: 12px; min-width: 160px; }
-    footer.site .col-head {
-      font-family: var(--font-mono); font-size: calc(11px * var(--ts));
-      letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--fg-muted); margin: 0;
-    }
-    footer.site .sections, footer.site .links {
-      display: flex; flex-direction: column; gap: 6px;
-    }
-    footer.site .sections a, footer.site .links a {
-      font-family: var(--font-mono); font-size: calc(12px * var(--ts));
-      letter-spacing: 0.08em; color: var(--fg-heading);
-    }
-    footer.site .links a:has(.link-mark) { display: inline-flex; align-items: center; }   /* mark, words and arrow on one centred line */
-    footer.site .links .link-mark { display: inline-flex; align-items: center; justify-content: center; flex: none; width: calc(14px * var(--ts)); height: calc(14px * var(--ts)); margin-right: 9px; color: #6b6b6b; }   /* the network's mark, in wip.computer's grey */
-    footer.site .links a:hover .link-mark { color: var(--fg-heading); }
-    footer.site .links .link-mark svg { width: 100%; height: 100%; }
     /* The Apple Music mark: on desktop before each Apple Music link; in the phone's ⋯ menu before its row; in the footer. */
     .am-ico { width: 1.05em; height: 1.05em; flex: none; vertical-align: -.17em; margin-right: .45em; color: var(--fg-heading); }
     .ce-platforms .am-ico, .pl-links .am-ico { display: none; }
     @media (hover: hover) and (pointer: fine) and (min-width: 834px) { .ce-platforms .am-ico, .pl-links .am-ico { display: inline-block; } }
     .p-sheet .ps-mrow .am-ico { color: currentColor; width: 18px; height: 18px; margin-right: 10px; }
     .p-sheet .ps-mrow .ps-mname { flex: 1; text-align: left; }   /* mark, name, then the arrow at the right */
-    footer.site .links .link-mark .am-ico { width: 100%; height: 100%; margin: 0; color: inherit; vertical-align: 0; }
-    footer.site .made-in { margin-top: 1em; }   /* a line's space above Made in California. */
-    /* The line under the footer, as on wip.computer: the copyright, then Terms of Service, Privacy Policy and Credits.
-       It spans the footer's columns, grey, small and centred. Links lighter on hover (the site's a:hover). */
-    footer.site .sub-footer { grid-column: 1 / -1; padding-top: 20px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px 22px; text-align: right;   /* right-aligned (Parker) */
-      font-family: var(--font-mono); font-size: calc(11px * var(--ts)); letter-spacing: 0.06em; color: var(--fg-faint); }
-    footer.site .sub-footer .sub-ai { display: inline-flex; align-items: center; gap: 5px; }
-    footer.site .sub-footer .sub-ai svg { width: 13px; height: 13px; flex: none; fill: currentColor; }
-    footer.site .sub-footer nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px 22px; }
-    footer.site .sub-footer a { color: var(--fg-muted); text-decoration: none; }
     /* Phones: room under the copyright line so the mini player never covers its links at the very end of a page. */
     @media (hover: none) and (pointer: coarse), (max-width: 833px) { html:has(.mini-player.is-on) footer.site .sub-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
     /* Terms of Service, Privacy Policy, License (#terms, #privacy, #license): the text in one reading column. */
@@ -452,10 +318,6 @@
     .credits-body .cr-foot { margin: 10px 0 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
     .credits-body a { color: var(--fg-heading); text-decoration: none; }
     .credits-body .cr-license a { color: var(--fg-muted); }
-    @media (max-width: 833px) {
-      footer.site { grid-template-columns: 1fr; gap: 32px; padding: 48px 20px; }
-      footer.site .col { min-width: 0; }
-    }
 
     /* HOME hero */
     [data-page="home"] { position: relative; }
@@ -700,8 +562,6 @@
        padding grows. (Below 1280px nothing changes; the Tablet and Phone paddings further down still apply.) */
     .home-hero, .home-band, .works-wrap, .index-wrap, .profile-wrap {
       padding-left: max(64px, calc(50% - 576px)); padding-right: max(64px, calc(50% - 576px)); }
-    .topbar-inner, footer.site {
-      padding-left: max(64px, calc(50% - 576px)); padding-right: max(64px, calc(50% - 576px)); }
     .index-list { list-style: none; padding: 0; margin: 0; }
     .index-list li { display: grid; grid-template-columns: 120px 1fr auto; gap: 32px;
       padding: 28px 0; border-top: 1px solid var(--border); align-items: start; }
@@ -782,7 +642,8 @@
       padding: 28px 0; border-top: 1px solid var(--border); align-items: start; }
     .tech-card:last-child { border-bottom: 1px solid var(--border); }
     /* An intro followed straight by entries (Work in Progress Music): same 55px from its last line to the next rule as the other sections. */
-    .tech-group-intro + .tech-card, .tech-group-links + .tech-card { margin-top: 55px; }
+    .tech-group-intro + .tech-card, .tech-group-links + .tech-card, .tech-group-ai + .tech-card { margin-top: 55px; }
+    .tech-group-ai { margin: 14px 0 8px; }
     .tech-also { margin: 14px 0 0; font: calc(11px * var(--ts)) var(--font-mono); letter-spacing: .06em; color: var(--fg-faint); }
     .tech-card .name { font-family: var(--font-serif); font-style: italic; font-size: calc(24px * var(--ts));
       line-height: 1.2; letter-spacing: -0.01em; color: var(--fg-heading); margin: 0 0 6px; }
@@ -841,6 +702,7 @@
     .tech-jump:hover .lucide { color: var(--fg-heading); }
     /* A short intro under a Tech section title (WIP Computer, Work in Progress Music). */
     .tech-card .alt-links { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; justify-self: end; padding-top: 1px; }
+    .tech-card .alt-links-label { font-family: var(--font-mono); font-size: calc(11px * var(--ts)); letter-spacing: .06em; color: var(--fg-faint); white-space: nowrap; }
     .tech-card .alt-link { font-family: var(--font-mono); font-size: calc(12px * var(--ts)); letter-spacing: .06em; color: var(--fg-heading); text-decoration: none; white-space: nowrap; }
     .tech-card .alt-link .lucide { width: 10.2px; height: 10.2px; vertical-align: -1px; margin-left: 2px; color: var(--fg-faint); }
     .tech-card .alt-link:hover .lucide { color: var(--fg-heading); }
@@ -949,16 +811,11 @@
     }
 
     @media (max-width: 900px) {
-      .topbar-inner { padding: 12px 20px; flex-wrap: wrap; gap: 12px; }
-      .topbar nav { gap: 16px; }
-      .topbar-right { gap: 16px; }
       .home-hero, .home-band, .works-wrap, .index-wrap, .profile-wrap { padding-left: 20px; padding-right: 20px; }
       .home-plates, .credit-grid { grid-template-columns: 1fr 1fr; }
       .section-head { grid-template-columns: 1fr; }
       .section-head .head-note { text-align: left; justify-self: start; }
       .chapter, .index-list li, .tech-card, .playlist-card { grid-template-columns: 1fr; gap: 12px; }
-      footer.site { grid-template-columns: 1fr; }
-      footer.site .links, footer.site .sections { text-align: left; }
     }
   
     .tech-group-title {
@@ -1302,7 +1159,6 @@
     .credit-entry .ce-tracks .track-platform { color: var(--fg-muted); font-size: calc(13px * var(--ts)); white-space: nowrap; }
     .credit-entry .ce-tracks a { color: var(--fg-heading); white-space: nowrap; }
   </style>
-  <link rel="stylesheet" href="./css/type-size.css?v=81f919b7">
   <link rel="stylesheet" href="./css/gallery-badge.css?v=17218051">
   <link rel="stylesheet" href="./css/photo-viewer.css?v=3d815e2c">
   <link rel="stylesheet" href="./css/gestures.css?v=c79e30b5">
@@ -1314,13 +1170,8 @@
       .credit-entry .ce-cover { max-width: 240px; margin-bottom: 12px; }
       .credit-entry .ce-format-block { text-align: left; justify-self: start; margin-top: 8px; }
     }
-      .lucide { display: inline-block; width: 0.85em; height: 0.85em;
-      vertical-align: -0.08em; margin-left: 4px; color: var(--fg-faint); opacity: 1; }
-    a:hover .lucide { color: var(--fg-heading); }
     /* Links under rows (papers, playlists): arrow size and gap as on Selected Works. */
     .index-list .alt-link .lucide, .pl-link .lucide { width: 10.2px; height: 10.2px; vertical-align: -2px; margin-left: 0; }
-      footer.site .link-gap { height: 12px; }
-    footer.site .link-note { color: var(--fg-faint); font-size: calc(11px * var(--ts)); letter-spacing: 0.06em; }
       /* Site rule: no double lines. A list ends without its own closing
        line; whatever follows (the next section, the footer) draws the only one. */
     .index-list li:last-child,
@@ -1332,80 +1183,15 @@
     /* Same under a page's heading line: the first row doesn't add a second. */
     .section-head + div > .playlist-card:first-child,
     .section-head + .index-list > li:first-child { border-top: none; }
-      /* ---- Mobile nav, after apple.com: below 834px the nav folds into a
-       two-line button on the right. Opening it morphs the lines into an X
-       (they meet in the middle, then turn) while a white panel drops down
-       from the bar and the links fade in one after another. */
-    .nav-toggle { display: none; position: relative; width: 44px; height: 44px;
-      margin: -12px -12px -12px 0; padding: 0; border: 0; background: none;
-      color: var(--fg-heading); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    .nav-toggle:focus-visible { outline: 1px solid var(--fg-heading); outline-offset: -6px; }
-    .nt-line { position: absolute; left: 13px; width: 18px; height: 1.25px;
-      background: currentColor; border-radius: 1px;
-      /* closing: turn back first, then separate */
-      transition: transform 200ms cubic-bezier(.4, 0, .6, 1),
-                  top 120ms 180ms cubic-bezier(.4, 0, .6, 1); }
-    .nt-top { top: 18px; }
-    .nt-bottom { top: 25px; }
-    .is-menu-open .nt-line {
-      /* opening: meet in the middle first, then turn into an X */
-      transition: top 120ms cubic-bezier(.4, 0, .6, 1),
-                  transform 200ms 120ms cubic-bezier(.4, 0, .6, 1); }
-    .is-menu-open .nt-top { top: 21.5px; transform: rotate(45deg); }
-    .is-menu-open .nt-bottom { top: 21.5px; transform: rotate(-45deg); }
-
-    .mobile-menu { display: none; }
-    @media (max-width: 833px) {
-      .topbar nav { display: none; }
-      .topbar-inner { flex-wrap: nowrap; }
-      .topbar-right { gap: 4px; }
-      .nav-orb { width: 40px; height: 40px; padding: 0; margin: -10px 0; }
-      .nav-orb .lucide { width: 20px; height: 20px; }
-      .nav-toggle { display: block; }
-      .mobile-menu { display: block; position: fixed; left: 0; right: 0; top: 0;
-        height: 0; overflow: hidden; visibility: hidden; z-index: 49;
-        background: #ffffff; padding-top: 64px;
-        transition: height 320ms cubic-bezier(.4, 0, .6, 1), visibility 0s 320ms; }
-      .is-menu-open .mobile-menu { height: 100vh; height: 100dvh; visibility: visible;
-        overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-        transition: height 320ms cubic-bezier(.4, 0, .6, 1); }
-      .is-menu-open .topbar { background: #ffffff !important; border-bottom-color: transparent; }
-      .topbar .wordmark, .topbar .nav-orb { transition: opacity 200ms ease, visibility 0s; }
-      .is-menu-open .topbar .wordmark, .is-menu-open .topbar .nav-orb { opacity: 0; visibility: hidden; pointer-events: none;
-        transition: opacity 160ms ease, visibility 0s 160ms; }
-      .mm-list { list-style: none; margin: 0; padding: 16px 20px calc(40px + env(safe-area-inset-bottom)); }
-      .mm-list li { opacity: 0; transform: translateY(-8px);
-        transition: opacity 160ms ease, transform 160ms ease; }
-      .is-menu-open .mm-list li { opacity: 1; transform: none;
-        transition: opacity 240ms calc(120ms + var(--i) * 30ms) ease,
-                    transform 240ms calc(120ms + var(--i) * 30ms) cubic-bezier(.4, 0, .6, 1); }
-      .mm-link { display: block; padding: 8px 0; font-family: var(--font-serif);
-        font-style: italic; font-size: calc(34px * var(--ts)); line-height: 1.15; letter-spacing: -0.02em;
-        color: var(--fg-muted); }
-      .mm-link.is-current { color: var(--fg-heading); }
-      /* Links are only as wide as their words, so the space beside them (the column under the X) is panel, not link. */
-      .mm-link, .mm-sublink { width: fit-content; }
-      .mm-sublinks { padding: 0 0 8px 20px; }
-      .mm-sublink { display: block; padding: 4px 0; font-family: var(--font-serif); font-style: italic;
-        font-size: calc(24px * var(--ts)); line-height: 1.2; letter-spacing: -0.01em; color: var(--fg-muted);
-        transition: opacity 160ms var(--ease); }
-      .mm-sublink:hover, .mm-sublink:focus-visible { opacity: 0.55; }
-      .mm-sublink.is-subhead { padding-left: 20px; opacity: 0.7; }  /* same size and spacing, indented, a shade lighter */
-      .mm-sublink.is-subhead:hover, .mm-sublink.is-subhead:focus-visible { opacity: 0.4; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .nt-line, .mobile-menu, .mm-list li, .nav-orb { transition: none !important; }
-    }
       /* ---- Three layouts ----------------------------------------------------
        Desktop  1024px and up   the layout above
        Pad      600 to 1023px   tighter margins and columns, heading stacked
        Phone    up to 599px     one column: date, then title, then links
-       (The nav turns into the menu button below 834px; see above.)
+       (The nav turns into the menu button below 834px; see site-shell.css.)
        These come last so they win over the older one-off breakpoints. */
     @media (max-width: 1023px) {
       .home-hero, .home-band, .works-wrap, .index-wrap, .profile-wrap {
         padding-left: 40px; padding-right: 40px; }
-      .topbar-inner { padding: 14px 40px; }
       .home-hero { padding-top: 96px; gap: 48px; }
       .home-hero .hero-meta { grid-template-columns: 1fr 1fr; gap: 40px; }
       .section-head { grid-template-columns: 1fr; gap: 20px; }
@@ -1416,15 +1202,10 @@
         grid-template-columns: 72px minmax(0, 1fr) 112px; gap: 24px; }
       .credit-entry .ce-format-block { text-align: right; justify-self: end; margin-top: 0; }
       .chapter { grid-template-columns: 120px minmax(0, 1fr); gap: 32px; }
-      footer.site { grid-template-columns: 1fr auto auto; gap: 32px 56px; padding: 56px 40px; }
-    }
-    @media (max-width: 833px) {   /* tablets: the footer stacks, as on phones, instead of three columns wider than the screen */
-      footer.site { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 48px 20px; }
     }
     @media (max-width: 599px) {
       .home-hero, .home-band, .works-wrap, .index-wrap, .profile-wrap {
         padding-left: 20px; padding-right: 20px; }
-      .topbar-inner { padding: 12px 20px; }
       .home-hero { padding-top: 64px; padding-bottom: 40px; gap: 40px; }
       .home-hero .hero-meta { padding-top: 32px; }
       /* Phones: the headline follows the screen width (no 64px floor) so "Parker Todd Brooks." stays on one
@@ -1450,9 +1231,6 @@
       .credit-entry .ce-cover.is-wide.is-photo { width: 100%; }
       .credit-entry .ce-format-block { text-align: left; justify-self: start; margin-top: 4px; }
       .chapter { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 36px 0; }
-      footer.site { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 48px 20px; }
-      footer.site .colophon .machine { display: none; }
-      footer.site .machine--end { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
     }
       /* A row with no link doesn't move on hover. */
     .index-list li.no-link:hover { padding-left: 0; }
@@ -1593,8 +1371,7 @@
       .home-hero .hero-meta p.home-links { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
       .credit-entry .ce-tracks a { white-space: normal; }   /* a long track title wraps on a narrow phone */
       .home-hero .home-links a { white-space: normal; }   /* one per line here, so a long one wraps (its arrow stays with the last word) instead of widening the page */
-      .home-hero .home-links .sep, footer.site .machine--end .sep { display: none; }
-      footer.site .machine--end .machine-links { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+      .home-hero .home-links .sep { display: none; }
     }
   </style><style>
       #ptb-waves {
@@ -1607,15 +1384,22 @@
         display: block;
       }
       body { background: #ffffff !important; }
-      .shell { position: relative; z-index: 1; }
-      /* Make sure nav + footer fully obscure the canvas behind them */
-      .topbar { background: rgba(248, 248, 248, 0.92) !important; }
-      footer.site { background: rgba(255, 255, 255, 0.96); position: relative; z-index: 1; }
       /* And the reading-column block on home keeps its content over the canvas */
       .home-hero, .ed-body, .ed-credits, .index-wrap, .profile-wrap, .works-wrap { position: relative; z-index: 1; }
       @media (prefers-reduced-motion: reduce) {
         #ptb-waves { display: none; }
       }
+      /* Ask Parker extensions inside Lēsa orb sheet (keeps vendored lesa-orb.css unmodified) */
+      .orb-name { width: 100%; box-sizing: border-box; margin-top: 8px; font: 15px/1.4 var(--font-sans, system-ui); color: var(--fg-heading, #111); background: rgba(0,0,0,.03); border: 1px solid var(--border, rgba(0,0,0,.14)); border-radius: 10px; padding: 8px 11px; }
+      .orb-name:focus { outline: 2px solid #4d88ff; outline-offset: -1px; }
+      .orb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+      .orb-note { margin: 8px 0 0; font: 12px/1.45 var(--font-sans, system-ui); color: var(--fg-muted, #666); }
+      .orb-note a { color: #0033FF; text-decoration: none; }
+      .orb-note a:hover { text-decoration: underline; }
+      .orb-sent { margin: 10px 0 4px; padding: 12px; border-radius: 12px; background: rgba(0,0,0,.035); border: 1px solid var(--border, rgba(0,0,0,.1)); }
+      .orb-sent-k { margin: 0 0 6px; font: 700 10.5px/1.2 var(--font-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: #1d7a3c; }
+      .orb-sent-url { display: block; margin: 0 0 8px; font: 12px/1.4 var(--font-mono, monospace); color: var(--fg-heading, #111); word-break: break-all; text-decoration: none; }
+      .orb-sent-url:hover { text-decoration: underline; }
     </style><style data-designer-overlay="1"></style></head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -1883,596 +1667,6 @@
         </div>
       </section>
 
-      <!-- tech0: a frozen copy of Technology & Research as it was on 2026-12-01, before the "arms of WIP
-           Computer" refinement. Not in the nav. Remove before deploying. -->
-      <section data-page="tech0">
-        <div class="index-wrap">
-          <div class="section-head">
-            <h1><span class="ht-line ht-line-1">Technology<br>&amp; Research.</span></h1>
-            <p class="head-note">Software, protocols, papers,&nbsp;&amp;&nbsp;tools.</p>
-          </div>
-          <div>
-        <h3 class="tech-group-title">WIP Computer</h3>
-        <p class="tech-group-intro">Every major AI company is building its own agent universe. None of them are connected. WIP Computer is building the missing layer: portable memory, persistent identity, agent-to-agent coordination, and human-in-the-loop control across every AI a person uses.</p>
-        <p class="tech-group-links"><a href="https://wip.computer" target="_blank" rel="noopener">WIP Computer (Site) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="https://github.com/wipcomputer" target="_blank" rel="noopener">GitHub (README) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></p>
-        
-      
-        <h3 class="tech-group-title is-sub">Platform</h3>
-        
-        
-        
-          <div class="tech-card">
-            <span class="when">Demo</span>
-            <div>
-              <h3 class="name">Kaleidoscope</h3>
-              <p class="desc">The first user-facing expression of WIP's operating layer for AI: memory, permissions, identity, secure access, payments, and coordination across every connected AI. Lēsa is the AI inside it.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://wip.computer/login?next=/demo" target="_blank" rel="noopener">WIP Computer (Demo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when"></span>
-            <div>
-              <h3 class="name">LDM OS</h3>
-              <p class="desc">Learning Dreaming Machines Operating System. WIP's operating layer for AI. A userland where Claude Code, Codex, OpenClaw, and local models share memory, permissions, tools, and coordination instead of becoming isolated universes.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/wipcomputer/wip-ldm-os" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when"></span>
-            <div>
-              <h3 class="name">Memory Crystal</h3>
-              <p class="desc">Portable memory for AIs. Persists across sessions, harnesses, and models. Encrypted, locally controlled, cryptographically provenanced. Yours, not the platform's.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/wipcomputer/memory-crystal" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">Beta</span>
-            <div>
-              <h3 class="name">Remote Control</h3>
-              <p class="desc">Your AIs anywhere. One secure remote for every AI you run. The first release drives local Codex CLI sessions from a phone, with pairing, phone approval, and end-to-end encryption.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/wipcomputer/wip-codex-remote-control" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when"></span>
-            <div>
-              <h3 class="name">Bridge</h3>
-              <p class="desc">Cross-harness coordination. Your AIs talk to each other through a neutral, secure protocol instead of being locked inside vendor-specific APIs. Part of LDM OS.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/wipcomputer/wip-ldm-os/blob/main/docs/bridge/README.md" target="_blank" rel="noopener">GitHub (Markdown) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">Demo</span>
-            <div>
-              <h3 class="name">Sapien ID</h3>
-              <p class="desc">Phone-rooted identity. The phone proves the human. The human authorizes the AI.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://wip.computer/login?next=/demo" target="_blank" rel="noopener">WIP Computer (Demo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when"></span>
-            <div>
-              <h3 class="name">Dream Weaver</h3>
-              <p class="desc">Memory consolidation. Turns raw conversations, code sessions, and AI activity into durable knowledge. The way human sleep consolidates a day across modalities. The protocol paper is public.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/wipcomputer/dream-weaver-protocol/blob/main/artifacts/DREAM-WEAVER-PROTOCOL.pdf" target="_blank" rel="noopener">PDF (Typeset) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a class="alt-link" href="https://github.com/wipcomputer/dream-weaver-protocol/blob/main/DREAM-WEAVER-PROTOCOL.md" target="_blank" rel="noopener">GitHub (Markdown) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card no-link">
-            <span class="when">Coming</span>
-            <div>
-              <h3 class="name">Agent Pay</h3>
-              <p class="desc">Intent-driven payments. Your AIs can buy tools, services, and executions without subscriptions or platform lock-in. Spend caps you set. No autonomous spend without consent.</p>
-            </div>
-            <div class="alt-links"></div>
-          </div>
-        
-      
-        <h3 class="tech-group-title is-sub">Apps &amp; Tools</h3>
-        
-        
-        
-          <div class="tech-card no-link">
-            <span class="when">Prototype</span>
-            <div>
-              <h3 class="name">WIP Writer</h3>
-              <p class="desc">The GitHub diff viewer for writing. For prose, not code. Read any revisions side by side, leave notes on a sentence, and work through the piece with an AI. Built for any model; it runs on Claude today.</p>
-            </div>
-            <div class="alt-links"></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when"></span>
-            <div>
-              <h3 class="name">WIP Markdown Viewer</h3>
-              <p class="desc">Live markdown viewer for AI pair-editing. Updates render instantly in any browser.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/wipcomputer/wip-markdown-viewer" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when"></span>
-            <div>
-              <h3 class="name">CLVR</h3>
-              <p class="desc">A macOS utility that automatically renames duplicated files with timestamps. Available as a macOS app and shell-script workflow, with menu bar controls, selectable timestamp formats, and local-only file monitoring.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/wipcomputer/CLVR" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when"></span>
-            <div>
-              <h3 class="name">WIP AI DevOps Toolbox</h3>
-              <p class="desc">Release, license, repo, and safety tools for AI-native software teams.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/wipcomputer/wip-ai-devops-toolbox" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when"></span>
-            <div>
-              <h3 class="name">1Password</h3>
-              <p class="desc">1Password secrets for AI agents.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/wipcomputer/wip-1password" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when"></span>
-            <div>
-              <h3 class="name">X + xAI</h3>
-              <p class="desc">X Platform + xAI Grok API. Combined: search, post, media, image gen, video gen.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/wipcomputer/wip-x-xai-grok" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when"></span>
-            <div>
-              <h3 class="name">Healthcheck</h3>
-              <p class="desc">External health watchdog + backup system. Monitors gateway, tokens, memory. Auto-remediates and escalates.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/wipcomputer/wip-healthcheck" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when"></span>
-            <div>
-              <h3 class="name">Universal Installer</h3>
-              <p class="desc">The installer for LDM OS and the WIP tools, built on the Universal Interface Spec.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/wipcomputer/wip-ldm-os/blob/main/docs/universal-installer/README.md" target="_blank" rel="noopener">GitHub (Markdown) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-      
-        <h3 class="tech-group-title is-sub">Hardware</h3>
-        
-        
-        
-          <div class="tech-card">
-            <span class="when"></span>
-            <div>
-              <h3 class="name">Aptik Model 1</h3>
-              <p class="desc">A wall knob and a small black-glass screen under a standard Decora plate. Turn the knob and only that room's speaker, light or device changes. The first physical endpoint for this stack.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/wipcomputer/airplay-manual-vol" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a class="alt-link" href="https://x.com/boomcat/status/2112275662434365888" target="_blank" rel="noopener">X (Article) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-      
-        <h3 class="tech-group-title is-sub">Design</h3>
-        
-        
-        
-          <div class="tech-card">
-            <span class="when">In progress</span>
-            <div>
-              <h3 class="name">Lounge Chair</h3>
-              <p class="desc">A period-correct reproduction of a vintage tubular-steel lounge chair. The original has no welds. Its tubes are punched, dimpled, crush-bent without a mandrel and staked together. Finding someone who can still build it that way has been harder than writing Aptik’s firmware.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://x.com/boomcat/status/2112275662434365888" target="_blank" rel="noopener">X (Article) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-      
-        <h3 class="tech-group-title">Work in Progress Music</h3>
-        <p class="tech-group-intro">Every media format has needed a settlement layer to connect play to pay. AI music needs one too: identify what's inside the record, and pay the rights holders when it's heard. It's been built once already, for DJ Mixes at Apple Music. Work in Progress Music is the proposal; these are the pieces that led to it.</p>
-        
-        
-          <div class="tech-card no-link">
-            <span class="when">Coming</span>
-            <div>
-              <h3 class="name">Work in Progress Music: A Proposal</h3>
-              <p class="desc">The paper: a settlement layer for AI music, built on what Apple Music's DJ Mixes already proved.</p>
-            </div>
-            <div class="alt-links"></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">2026.01.15</span>
-            <div>
-              <h3 class="name">A Concrete Plan for UHI (Since You Asked)</h3>
-              <p class="desc">The framework (why money flows, who gets paid) and the architecture (namespace, attribution, payment) for paying artists when AI makes music.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://x.com/boomcat/status/2011971611620978726" target="_blank" rel="noopener">X (Article) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">2025.12.19</span>
-            <div>
-              <h3 class="name">From Schedule I to Samples: Rethinking Broken Classifications</h3>
-              <p class="desc">What cannabis reform reveals about copyright, creativity, and progress once thought impossible.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://parkertoddbrooks.bearblog.dev/rethinking-broken-classifications/" target="_blank" rel="noopener">Bear Blog (Post) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a class="alt-link" href="https://x.com/boomcat/status/2002109850583515358" target="_blank" rel="noopener">X (Article) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">2025.12.05</span>
-            <div>
-              <h3 class="name">Move, Human: How Innovation in Music Rights Will Define Our Creative Future, pt II</h3>
-              <p class="desc">Stream to prompt as the next format, the path the AI music lawsuits are on, and the case for permission first.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future-ptii/" target="_blank" rel="noopener">Bear Blog (Post) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">2025.06.09</span>
-            <div>
-              <h3 class="name">(WIP) Embracing the Inevitable: Harmonizing Innovation and Legacy in Music</h3>
-              <p class="desc">Metallica vs. Napster, and how Apple legitimized what people were already doing with iTunes Match.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://parkertoddbrooks.bearblog.dev/embracing-the-inevitable/" target="_blank" rel="noopener">Bear Blog (Post) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">2025.05.12</span>
-            <div>
-              <h3 class="name">Galaxy Brain Survey</h3>
-              <p class="desc">A follow-on to Move, Human. AI-generated tracks will always be created, and our choice is whether to enable and compensate them properly, starting at the moment of creation.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://parkertoddbrooks.bearblog.dev/galaxy-brain-survey/" target="_blank" rel="noopener">Bear Blog (Post) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">2025.05.03</span>
-            <div>
-              <h3 class="name">Thoughts in Progress: Music &amp; AI</h3>
-              <p class="desc">Making music again with AI, and the instinct to pay first and distribute later.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://parkertoddbrooks.bearblog.dev/music-ai-winter-2025/" target="_blank" rel="noopener">Bear Blog (Post) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">2024.11.14</span>
-            <div>
-              <h3 class="name">Move, Human: Why Innovation in Music Rights Will Shape Our Creative Future</h3>
-              <p class="desc">The original: DJ Mixes as proof, a warning from Web3, and expanding DJ Mixes to stems and samples.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future" target="_blank" rel="noopener">Bear Blog (Post) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a class="alt-link" href="https://x.com/boomcat/status/1921330952363815405" target="_blank" rel="noopener">X (Article) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-      
-        <h3 class="tech-group-title">Miscellaneous Software &amp; Tools</h3>
-        
-        
-        
-          <div class="tech-card">
-            <span class="when">2025.12.10</span>
-            <div>
-              <h3 class="name">Grok TUI Vision MCP</h3>
-              <p class="desc">Built at the xAI Hackathon. An MCP server that adds image analysis capabilities to Grok TUI using the Grok Vision API, allowing local image files to be analyzed directly from the terminal interface.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/parkertoddbrooks/grok-tui-vision-mcp" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">2025.10.08</span>
-            <div>
-              <h3 class="name">Music Wizard</h3>
-              <p class="desc">AI music-discovery system. A user could send a post containing album covers, and the system identified the records using YOLOv8 segmentation, CLIP embeddings, and FAISS similarity search across millions of album cover vectors.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/parkertoddbrooks/music-wizard" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">2025.06.29</span>
-            <div>
-              <h3 class="name">CONSTRUCT</h3>
-              <p class="desc">A GitHub template repository for Swift development with AI-powered architecture enforcement, auto-updating CLAUDE.md context, project scripts, and guardrails for MVVM and design-token patterns.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/parkertoddbrooks/CONSTRUCT" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">2025.04.09</span>
-            <div>
-              <h3 class="name">The Role I Envision Inside the Frontier</h3>
-              <p class="desc">A written exploration of AI product work, frontier labs, human agency, and the kind of operating role needed as AI systems become creative and infrastructural collaborators.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/parkertoddbrooks/ideal-role-at-frontier-lab" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">2025.03.30</span>
-            <div>
-              <h3 class="name">ERA Protocol</h3>
-              <p class="desc">A user-side epistemic protocol for detecting when AI systems simulate trust, mirror behavior, or steer narrative without disclosing their editorial scaffolding.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/parkertoddbrooks/ERA-Protocol" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">2024.07.28</span>
-            <div>
-              <h3 class="name">An AI Thesis: Empowering Humanity</h3>
-              <p class="desc">An early public thesis on working with AI, human agency, and AI-assisted product development. Originally published July 28, 2024.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/parkertoddbrooks/an-ai-thesis--empowering-humanity" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">2024.07.26</span>
-            <div>
-              <h3 class="name">Audio-To-Text Transcription</h3>
-              <p class="desc">A command-line transcription tool for audio files, using Google Speech Recognition or Google Cloud Speech-to-Text, with chunking, parallel processing, format conversion, saved text or markdown output, and optional Claude post-processing.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/parkertoddbrooks/Audio-To-Text-Transcription" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">2024.07.08</span>
-            <div>
-              <h3 class="name">OpenTTS TensorFlowTTS Integration</h3>
-              <p class="desc">An early development library exploring integration between OpenTTS and TensorFlowTTS for customizable speech synthesis, with a simple API for voice selection, speech generation, output formats, caching, and test coverage.</p>
-            </div>
-            <div class="alt-links"><a class="alt-link" href="https://github.com/parkertoddbrooks/OpenTTS-TensorFlowTTS-Integration" target="_blank" rel="noopener">GitHub (Repo) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-          </div>
-        
-      </div>
-        </div>
-      </section>
-
-      <!-- tech2: a frozen copy of Technology & Research as it was on 2026-11-30, for Parker to compare
-           against while he edits #tech. Not in the nav. Remove before deploying. -->
-      <section data-page="tech2">
-        <div class="index-wrap">
-          <div class="section-head">
-            <h1><span class="ht-line ht-line-1">Technology<br>&amp; Research.</span></h1>
-            <p class="head-note" data-intro="tech">Software, protocols, papers,&nbsp;&amp;&nbsp;tools.</p>
-          </div>
-          <div>
-        <h3 class="tech-group-title">WIP Computer</h3>
-        
-          <div class="tech-card">
-            <span class="when">Site</span>
-            <div>
-              <h3 class="name">WIP Computer</h3>
-              <p class="desc">User-owned infrastructure for AI agents: portable memory, persistent identity, human approval, coordination, and payments across the AIs a person uses.</p>
-              <div class="tech-alt"><a class="link alt" href="https://github.com/wipcomputer" target="_blank" rel="noopener">GitHub ↗</a></div>
-            </div>
-            <a class="link" href="https://wip.computer" target="_blank" rel="noopener">Site ↗</a>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">GitHub</span>
-            <div>
-              <h3 class="name">LDM OS</h3>
-              <p class="desc">Learning Dreaming Machines Operating System. WIP Computer's operating layer for AI agents. A userland where Claude Code, Codex, OpenClaw, and other AIs share memory, permissions, tools, and coordination instead of becoming isolated universes.</p>
-              
-            </div>
-            <a class="link" href="https://github.com/wipcomputer/wip-ldm-os" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">GitHub</span>
-            <div>
-              <h3 class="name">Memory Crystal</h3>
-              <p class="desc">Cross-session, cross-harness, cross-model memory for AI agents. Portable, searchable, user-controlled. Designed to become the shared memory layer underneath every AI a person uses.</p>
-              
-            </div>
-            <a class="link" href="https://github.com/wipcomputer/memory-crystal" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">GitHub</span>
-            <div>
-              <h3 class="name">Dream Weaver Protocol</h3>
-              <p class="desc">Memory consolidation protocol for AI agents with bounded context windows. Agents reread their own histories, write narrative memory, and warm-start from durable context instead of waking up cold.</p>
-              
-            </div>
-            <a class="link" href="https://github.com/wipcomputer/dream-weaver-protocol" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">GitHub</span>
-            <div>
-              <h3 class="name">Codex Remote Control</h3>
-              <p class="desc">Drive local Codex CLI sessions from a phone, including local development workflows, with pairing, phone approval, and end-to-end encrypted remote control.</p>
-              
-            </div>
-            <a class="link" href="https://github.com/wipcomputer/wip-codex-remote-control" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">GitHub</span>
-            <div>
-              <h3 class="name">WIP Markdown Viewer</h3>
-              <p class="desc">Live markdown viewer for AI pair-editing. The WIP Computer successor to the earlier Simple Web Markdown Viewer, designed so human and AI collaborators can watch markdown update instantly in the browser.</p>
-              
-            </div>
-            <a class="link" href="https://github.com/wipcomputer/wip-markdown-viewer" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        
-      
-        <h3 class="tech-group-title">Protocols &amp; Papers</h3>
-        
-          <div class="tech-card">
-            <span class="when">GitHub</span>
-            <div>
-              <h3 class="name">ERA Protocol</h3>
-              <p class="desc">A user-side epistemic protocol for detecting when AI systems simulate trust, mirror behavior, or steer narrative without disclosing their editorial scaffolding.</p>
-              
-            </div>
-            <a class="link" href="https://github.com/parkertoddbrooks/ERA-Protocol" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">GitHub</span>
-            <div>
-              <h3 class="name">An AI Thesis: Empowering Humanity</h3>
-              <p class="desc">An early public thesis on working with AI, human agency, and AI-assisted product development. Originally published July 28, 2024.</p>
-              
-            </div>
-            <a class="link" href="https://github.com/parkertoddbrooks/an-ai-thesis--empowering-humanity" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">GitHub</span>
-            <div>
-              <h3 class="name">The Role I Envision Inside the Frontier</h3>
-              <p class="desc">A written exploration of AI product work, frontier labs, human agency, and the kind of operating role needed as AI systems become creative and infrastructural collaborators.</p>
-              
-            </div>
-            <a class="link" href="https://github.com/parkertoddbrooks/ideal-role-at-frontier-lab" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        
-      
-        <h3 class="tech-group-title">AI Systems &amp; Tools</h3>
-        
-          <div class="tech-card">
-            <span class="when">GitHub</span>
-            <div>
-              <h3 class="name">Music Wizard</h3>
-              <p class="desc">AI music-discovery system. A user could send a post containing album covers, and the system identified the records using YOLOv8 segmentation, CLIP embeddings, and FAISS similarity search across millions of album cover vectors.</p>
-              
-            </div>
-            <a class="link" href="https://github.com/parkertoddbrooks/music-wizard" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">GitHub</span>
-            <div>
-              <h3 class="name">Grok TUI Vision MCP</h3>
-              <p class="desc">Built at the xAI Hackathon. An MCP server that adds image analysis capabilities to Grok TUI using the Grok Vision API, allowing local image files to be analyzed directly from the terminal interface.</p>
-              
-            </div>
-            <a class="link" href="https://github.com/parkertoddbrooks/grok-tui-vision-mcp" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">GitHub</span>
-            <div>
-              <h3 class="name">CONSTRUCT</h3>
-              <p class="desc">A GitHub template repository for Swift development with AI-powered architecture enforcement, auto-updating CLAUDE.md context, project scripts, and guardrails for MVVM and design-token patterns.</p>
-              
-            </div>
-            <a class="link" href="https://github.com/parkertoddbrooks/CONSTRUCT" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">GitHub</span>
-            <div>
-              <h3 class="name">Audio-To-Text Transcription</h3>
-              <p class="desc">A command-line transcription tool for audio files, using Google Speech Recognition or Google Cloud Speech-to-Text, with chunking, parallel processing, format conversion, saved text or markdown output, and optional Claude post-processing.</p>
-              
-            </div>
-            <a class="link" href="https://github.com/parkertoddbrooks/Audio-To-Text-Transcription" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">GitHub</span>
-            <div>
-              <h3 class="name">CLVR</h3>
-              <p class="desc">A macOS utility that automatically renames duplicated files with timestamps. Available as a macOS app and shell-script workflow, with menu bar controls, selectable timestamp formats, and local-only file monitoring.</p>
-              
-            </div>
-            <a class="link" href="https://github.com/parkertoddbrooks/CLVR" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        
-          <div class="tech-card">
-            <span class="when">GitHub</span>
-            <div>
-              <h3 class="name">OpenTTS TensorFlowTTS Integration</h3>
-              <p class="desc">An early development library exploring integration between OpenTTS and TensorFlowTTS for customizable speech synthesis, with a simple API for voice selection, speech generation, output formats, caching, and test coverage.</p>
-              
-            </div>
-            <a class="link" href="https://github.com/parkertoddbrooks/OpenTTS-TensorFlowTTS-Integration" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        
-      </div>
-        </div>
-      </section>
-
-      <!-- profile2: a frozen copy of Profile as it was on 2026-11-30, for Parker to compare against while
-           he edits #profile and #tech. Not in the nav. Remove before deploying. -->
-      <section data-page="profile2">
-        <div class="profile-wrap">
-          <h1 class="profile-lede"><span class="ht-line ht-line-1">Profile.</span></h1>
-          <p class="profile-intro">Parker Todd Brooks is the founder of WIP Computer, a California-based AI infrastructure company building a user-owned operating layer for AI agents: portable memory, persistent identity, human approval, and payments across the AIs a person uses.</p>
-          <p class="profile-body">Parker is a product executive with 20+ years' experience building systems that balance user agency with technological innovation. He specializes in creating architectures that connect creative industries equitably with emerging technologies, designing platforms that respect creator rights while enabling new forms of expression, and developing frameworks that maintain human sovereignty in digital ecosystems. His interdisciplinary practice as an artist, designer, developer, writer, and creative director informs his technological approach, creating a distinctive perspective that bridges creative methodology with technical expertise.</p>
-          <div>
-      <div class="chapter">
-        <div class="period">March 2026 →</div>
-        <div>
-          <h2>WIP Computer, Inc.</h2>
-          <p>Parker founded WIP Computer in March 2026 to build the missing operating layer for AI agents: memory that travels between platforms, identity that survives model changes, and tools that keep humans in control as AIs collaborate, build, spend, and act across systems.</p>
-          <ul class="sub-items"><li><strong>Kaleidoscope</strong><p>The first user-facing expression of WIP's operating layer for AI: memory, permissions, identity, secure access, payments, and coordination across every connected AI.</p></li><li><strong>LDM OS</strong><p>Learning Dreaming Machines Operating System. A userland where Claude Code, Codex, OpenClaw, and other AIs share memory, permissions, tools, and coordination instead of becoming isolated universes.</p></li><li><strong>Memory Crystal</strong><p>Portable memory for AIs. Persists across sessions, harnesses, and models. Encrypted, locally controlled, cryptographically provenanced. Yours, not the platform's.</p></li><li><strong>Sapien ID</strong><p>Phone-rooted identity. The phone proves the human. The human authorizes the AI.</p></li><li><strong>Remote Control</strong><p>Your AIs anywhere. One secure remote for every AI you run. Any vendor, any runtime, any device.</p></li><li><strong>Bridge</strong><p>Cross-harness coordination. Your AIs talk to each other through a neutral, secure protocol instead of being locked inside vendor-specific APIs.</p></li></ul>
-        </div>
-      </div>
-    
-      <div class="chapter">
-        <div class="period">2023 — 2026</div>
-        <div>
-          <h2>AI Research &amp; Independent Development</h2>
-          <p>From 2023 to 2026, Parker stepped out of full-time roles to learn modern AI from the inside, building practical systems across computer vision, speech, agent memory, trust, transcription, local-first tooling, and AI-assisted software development. The projects were not a product line, but a deliberate study of how these systems work, where they break, and what they need to be trustworthy. That period became the foundation for WIP Computer.</p>
-          
-        </div>
-      </div>
-    
-      <div class="chapter">
-        <div class="period">2021 — 2023</div>
-        <div>
-          <h2>Ledger</h2>
-          <p>As VP of NFT Products &amp; Services at Ledger, Parker led the company's genesis NFT strategy and product roadmap. Parker directed all aspects of the platform's development, from creative direction and industrial design to marketing content creation and brand storytelling. Under his leadership, Ledger Market collaborated with RTFKT/Nike, Gucci, and Tag Heuer. The Bonjour Lab "CARVED CURRENCIES" project earned recognition at the 2022 European Design Awards.</p>
-          
-        </div>
-      </div>
-    
-      <div class="chapter">
-        <div class="period">2014 — 2021</div>
-        <div>
-          <h2>Apple Music</h2>
-          <p>Parker spent seven years at Apple, where he helped launch Apple Music and Beats 1 while leading Dance &amp; Electronic Artist Relations. He spearheaded the development and launch of Apple Music's DJ Mix platform, creating industry-first technological solutions that allowed for identification and direct payment to rights holders within DJ Mixes. He co-created a fund sponsored by Apple to compensate DJs, clubs, festivals, promoters, curators, and independent compilation labels when their DJ Mixes are streamed. In its first year, the platform generated over 200 million streams across 700+ DJ Mixes. Marshmello's Fortnite Extended Set (DJ Mix) became the #1 charting Dance/Electronic Album of 2019 and won Top Dance/Electronic Album at the 2020 Billboard Music Awards.</p>
-          
-        </div>
-      </div>
-    
-      <div class="chapter">
-        <div class="period">2010 — 2014</div>
-        <div>
-          <h2>Beats Music &amp; Topspin Media</h2>
-          <p>Director of Artist Integrations at Beats Music, overseeing the design, development, and release of a pioneering integrated fan-club ticketing app within the service. Previously, as VP of Creative Services and Product Integrations at Topspin Media, he led the integration of Topspin into Beats Music and Spotify, enabling groundbreaking merchandise sales within a DSP: the first such integration in the streaming music industry.</p>
-          
-        </div>
-      </div>
-    
-      <div class="chapter">
-        <div class="period">1993 — Present</div>
-        <div>
-          <h2>Creative Practice</h2>
-          <p>A lifelong creative practice spanning music production, performance, composition, and visual arts. He played bass in Muso, which became Les Blanks (2005–2016), and releases music under his own name. Ongoing artistic work across multiple disciplines provides authentic creator perspectives that directly inform product innovation.</p>
-          
-        </div>
-      </div>
-    </div>
-          <div class="philosophy"><h2>Core Philosophy</h2><p>Parker believes in technology that empowers people to do their best work. His work emphasizes that digital products should enhance human creativity and preserve user autonomy. He advocates for transparent systems where people maintain true ownership of their data with open access and interoperability. Content should not be locked into proprietary ecosystems, but remain accessible through common, open methods regardless of platform.</p></div>
-        </div>
-      </section>
-
       <section data-page="energy-grid">
         <h1 class="sr-only">Consciousness Energy Grid</h1>
         <img src="./media/images/consciousness-energy-grid.png" alt="Consciousness Energy Grid" loading="lazy" decoding="async">
@@ -2536,7 +1730,13 @@
           <div class="hts-slot"></div>
           <div class="lesa-slot"></div>
         </div>
-        <nav class="machine machine-links" aria-label="Machine and agent access"><a href="index.md">Markdown</a><span class="sep">·</span><a href="/mcp">MCP</a></nav>
+        <nav class="machine machine-links" aria-label="For agents" style="padding-top: 1lh">
+          <div class="sections">
+            <div class="col-head">FOR AGENTS</div>
+            <a href="index.md">Markdown</a>
+            <a href="/mcp">MCP</a>
+          </div>
+        </nav>
       </div>
       <div class="col">
         <div class="col-head">Sections</div>
@@ -2547,6 +1747,7 @@
           <a href="#playlists" data-section="playlists">Playlists</a>
           <a href="#profile" data-section="profile">Profile</a>
           <div class="link-gap" aria-hidden="true"></div>
+          <a href="/ask" data-ask-link>Ask Parker.</a>
           <a href="#connections">Network Graph</a>
 
         </nav>
@@ -2560,7 +1761,13 @@
           <div class="hts-slot"></div>
           <div class="lesa-slot"></div>
         </div>
-        <nav class="machine-links" aria-label="Machine and agent access"><a href="index.md">Markdown</a><span class="sep">·</span><a href="/mcp">MCP</a></nav>
+        <nav class="machine-links" aria-label="For agents" style="padding-top: 1lh">
+          <div class="sections">
+            <div class="col-head">FOR AGENTS</div>
+            <a href="index.md">Markdown</a>
+            <a href="/mcp">MCP</a>
+          </div>
+        </nav>
       </div>
       <div class="sub-footer"><span>© 2026 Parker Todd Brooks</span><nav aria-label="Legal"><a href="#terms">Terms of Use</a><a href="#privacy">Privacy Policy</a><a href="#license">License</a><a href="#credits">Credits</a><a class="sub-ai" href="#credits/superintelligence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c.35 5.4 3.6 8.65 9 9-5.4.35-8.65 3.6-9 9-.35-5.4-3.6-8.65-9-9 5.4-.35 8.65-3.6 9-9Z"/><path d="M5.5 2c.18 2.25 1.25 3.32 3.5 3.5-2.25.18-3.32 1.25-3.5 3.5-.18-2.25-1.25-3.32-3.5-3.5 2.25-.18 3.32-1.25 3.5-3.5Z"/></svg><span>Made with SI</span></a></nav></div>
     </footer>
@@ -2572,8 +1779,9 @@
   <script src="./js/photo-viewer.js?v=c7f87364"></script>
   <script src="./js/gestures.js?v=9a2c4df7"></script>
   <script src="./js/lesa-orb.js?v=6a402ac8"></script>
-  <script src="./js/content.js?v=a8fb5993"></script>
+  <script src="./js/content.js?v=6841fd88"></script>
   <script src="./js/highlight-to-share.js?v=624e8f39"></script>
+  <script src="./js/site-shell.js?v=f48edc42"></script>
   <script src="./js/ai-disclosure.js?v=ecedff97"></script>
   <script src="./js/musickit-config.js?v=ff6d10f1"></script>
   <script src="./js/aptik-player.js?v=7f492cac"></script>
@@ -3344,7 +2552,7 @@ function linkLabel(url) {
         const links = (t.links || []).filter(l => !l.pending).map(l => {   // pending: a repo not public yet, left out until it is
           if (l.section) return `<a class="alt-link" href="#${l.page}" data-jump="${l.section}">${l.label} ${lucide('arrow-right')}</a>`;   // a section on this site
           if (!l.href) return `<span class="alt-link is-soon">${l.label}</span>`;  // not out yet: a label, not a link
-          const inSite = l.href.startsWith('#');
+          const inSite = l.href.startsWith('#') || l.href.startsWith('/') || !/^[a-z]+:/i.test(l.href);
           return `<a class="alt-link" href="${l.href}"${inSite ? '' : ' target="_blank" rel="noopener"'}>${l.label} ${lucide(inSite ? 'arrow-right' : 'arrow-up-right')}</a>`;
         }).join('');
         return `
@@ -3365,7 +2573,7 @@ function linkLabel(url) {
               ${t.aiPrompt && t.anchor ? `<div class="tech-note fold fold-click ai-use" data-ai-fold="${t.anchor}"><button type="button" class="fold-toggle tech-note-label" aria-expanded="false"><span class="tri" aria-hidden="true">▸</span>Use it with your AI</button></div>` : ''}   <!-- body mounts on explicit open via js/ai-disclosure.js -->
               ${t.image && !t.image.text ? `<figure class="tech-figure"><a href="${t.image.src}" target="_blank" rel="noopener"><img src="${t.image.src}" width="${t.image.width}" height="${t.image.height}" alt="${t.image.alt}" loading="lazy" decoding="async"></a>${t.image.caption ? `<figcaption>${t.image.caption}</figcaption>` : ''}</figure>` : ''}
             </div>
-            <div class="alt-links">${links}</div>
+            <div class="alt-links">${links && t.linksLabel ? `<span class="alt-links-label">${t.linksLabel}</span>` : ''}${links}</div>
           </div>
         `;
       }).join('');
@@ -3373,6 +2581,7 @@ function linkLabel(url) {
         <h3 class="tech-group-title${g.sub ? ' is-sub' : ''}${g.sub === 2 ? ' is-sub2' : ''}"${g.navLabel ? ` data-nav-label="${g.navLabel}"` : ''}>${g.label}</h3>
         ${g.intro ? g.intro.split('\n\n').map(para => `<p class="tech-group-intro">${para}</p>`).join('') : ''}
         ${g.introLinks ? `<p class="tech-group-links">${g.introLinks.map(l => l.section ? `<a href="#${l.page}" data-jump="${l.section}">${keepArrow(l.label, 'arrow-right')}</a>` : `<a href="${l.href}" target="_blank" rel="noopener">${keepArrow(l.label, 'arrow-up-right')}</a>`).join('')}</p>` : ''}
+        ${g.aiPrompt && g.anchor ? `<div class="tech-note fold fold-click ai-use tech-group-ai" data-ai-fold="${g.anchor}"><button type="button" class="fold-toggle tech-note-label" aria-expanded="false"><span class="tri" aria-hidden="true">▸</span>Use it with your AI</button></div>` : ''}
         ${rows}
         ${g.outroLinks ? `<p class="tech-group-links is-bottom">${g.outroLinks.map(l => l.section ? `<a href="#${l.page}" data-jump="${l.section}">${keepArrow(l.label, 'arrow-right')}</a>` : `<a href="${l.href}" target="_blank" rel="noopener">${keepArrow(l.label, 'arrow-up-right')}</a>`).join('')}</p>` : ''}
       `;
@@ -3408,6 +2617,13 @@ function linkLabel(url) {
     if (window.AiDisclosure) {
       const aiPrompts = new Map();
       for (const g of S.techGroups || []) {
+        if (g.aiPrompt && g.anchor) {
+          aiPrompts.set(g.anchor, {
+            text: g.aiPrompt.text,
+            guideHref: g.aiPrompt.md,
+            guideLabel: 'Read the guide (Markdown)',
+          });
+        }
         for (const t of g.items || []) {
           if (t.aiPrompt && t.anchor) {
             aiPrompts.set(t.anchor, {
@@ -3708,8 +2924,7 @@ function linkLabel(url) {
       }));
     }
     // The Insights filter pins just under the top bar, whatever its height.
-    const setTbH = () => { const tb = document.querySelector('.topbar'); if (tb) document.documentElement.style.setProperty('--tb-h', tb.offsetHeight + 'px'); };
-    setTbH(); window.addEventListener('resize', setTbH);
+    if (window.SiteShell) window.SiteShell.initTopbarHeight();
     // Keep Playlists lit in the top bar on the Insights page, and draw the page when it opens.
     const piRoute = () => { const on = location.hash.replace(/^#\/?/, '') === 'playlist-insights'; if (on) document.querySelectorAll('[data-nav="playlists"]').forEach(n => n.classList.add('is-current')); renderInsights(); };
     window.addEventListener('hashchange', () => setTimeout(piRoute, 0)); setTimeout(piRoute, 0);
@@ -3883,9 +3098,8 @@ function linkLabel(url) {
     // Otherwise (and for public visitors): billiard-cue spin + 20->80->20 morph; repeated taps pop Lēsa & Bucky bubbles.
     (() => {
       const isLocal = false;
-      const KEY = 'lesa-bucky:on';
-      const isOn = () => { try { return localStorage.getItem(KEY) === 'on'; } catch (_) { return false; } };
-      const setOn = v => { try { localStorage.setItem(KEY, v ? 'on' : 'off'); } catch (_) {} };
+      let shellCtrls = null;
+      const isOn = () => !!(shellCtrls && shellCtrls.isLesaOn());
       const { orb, fieldSvg, scrim, bubble, kickOrb } = LesaWebKit.mount({
         label: 'Lēsa & Bucky', managed: true
       });
@@ -4023,38 +3237,17 @@ function linkLabel(url) {
       };
       window.addEventListener('ptb-pic-orb', syncVis);
       // Mount Lēsa & Bucky toggle right under Highlight to share in both footers (off by default; synced with .nav-orb)
-      const navOrbBtns = [...document.querySelectorAll('.nav-orb')];
-      const toggles = [...document.querySelectorAll('.lesa-slot')].map(slot => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'hts-toggle';
-        b.innerHTML = '<span class="hts-dot" aria-hidden="true"></span><span class="hts-label"></span>';
-        slot.appendChild(b); return b;
+      shellCtrls = window.SiteShell.bindControls({
+        htsCtrl,
+        onLesaChange(on) {
+          if (!on) {
+            clearTimeout(openT);
+            hideBubble();
+            if (sh && sh.classList.contains('on')) sh._close();
+          }
+          syncVis();
+        },
       });
-      const paintToggles = () => {
-        const on = isOn();
-        document.documentElement.classList.toggle('has-lesa-bucky', on);
-        toggles.forEach(b => { b.setAttribute('aria-pressed', String(on)); b.querySelector('.hts-label').textContent = 'Lēsa & Bucky ' + (on ? 'on' : 'off'); });
-        navOrbBtns.forEach(b => { b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', (on ? 'Hide ' : 'Show ') + 'Lēsa & Bucky'); });
-      };
-      const setLesa = next => {
-        const on = !!next;
-        setOn(on);
-        if (on) {
-          if (htsCtrl && htsCtrl.isOn()) htsCtrl.setOn(false);
-          document.querySelector('.hts-pop')?.classList.remove('is-shown');
-        } else {
-          clearTimeout(openT);
-          hideBubble();
-          if (sh && sh.classList.contains('on')) sh._close();
-        }
-        paintToggles();
-        syncVis();
-      };
-      if (isOn() && htsCtrl && htsCtrl.isOn()) htsCtrl.setOn(false);
-      [...toggles, ...navOrbBtns].forEach(b => b.addEventListener('click', () => setLesa(!isOn())));
-      document.querySelectorAll('.hts-slot .hts-toggle').forEach(b => b.addEventListener('click', () => {
-        if (htsCtrl && htsCtrl.isOn() && isOn()) setLesa(false);
-      }));
-      paintToggles();
       window.addEventListener('hashchange', armLanding);
       document.addEventListener('selectionchange', () => { if (isOn()) syncVis(); });
       window.addEventListener('resize', positionOrb, { passive: true });
@@ -4160,13 +3353,14 @@ function linkLabel(url) {
       const mount = () => {
         if (sh) return sh;
         sh = document.createElement('div'); sh.className = 'orb-sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'false'); sh.setAttribute('aria-labelledby', 'orb-sheet-title'); sh.setAttribute('data-no-menu-swipe', '');
-        sh.innerHTML = '<span class="orb-xc is-l" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></span><span class="orb-xc is-r" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></span><div class="orb-panel"><button type="button" class="orb-grab" aria-label="Dismiss"><span></span></button><div class="orb-head"><span class="orb-mini" aria-hidden="true"></span><h2 class="orb-title" id="orb-sheet-title"></h2></div><p class="orb-quote"></p><p class="orb-voice"></p><ol class="orb-moves"></ol><div class="orb-compose" hidden><textarea class="orb-ta" placeholder="Write a comment or suggested edit…"></textarea><div class="orb-row"><button type="button" class="orb-btn orb-cancel">Cancel</button><button type="button" class="orb-btn primary orb-save">Send</button></div></div></div>';
+        sh.innerHTML = '<span class="orb-xc is-l" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></span><span class="orb-xc is-r" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></span><div class="orb-panel"><button type="button" class="orb-grab" aria-label="Dismiss"><span></span></button><div class="orb-head"><span class="orb-mini" aria-hidden="true"></span><h2 class="orb-title" id="orb-sheet-title"></h2></div><p class="orb-quote"></p><p class="orb-voice"></p><ol class="orb-moves"></ol><div class="orb-compose" hidden><textarea class="orb-ta" placeholder="Write a comment, memory, or suggested edit…"></textarea><input type="text" class="orb-name" maxlength="120" placeholder="Your name or handle (optional)" aria-label="Your name or handle"><input type="text" class="orb-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="orb-note">Anyone with the reply link can read this note and Parker’s reply. <a href="/ask/connect" target="_blank" rel="noreferrer">Connect via MCP ↗</a></p><div class="orb-row"><button type="button" class="orb-btn orb-cancel">Cancel</button><button type="button" class="orb-btn primary orb-save">Send to Parker</button></div></div><div class="orb-sent" hidden><p class="orb-sent-k">Sent to Parker · Shareable reply link</p><a class="orb-sent-url" target="_blank" rel="noreferrer"></a><p class="orb-note" style="margin-top:0">Bookmark or share this link. Parker’s reply will appear there once posted.</p><div class="orb-row"><button type="button" class="orb-btn orb-copy-link">Copy link</button><a class="orb-btn orb-open-link" target="_blank" rel="noreferrer">Open ↗</a><button type="button" class="orb-btn primary orb-done">Done</button></div></div></div>';
         document.body.appendChild(sh);
-        const ta = sh.querySelector('.orb-ta'), saveBtn = sh.querySelector('.orb-save'), compose = sh.querySelector('.orb-compose');
+        const ta = sh.querySelector('.orb-ta'), nameEl = sh.querySelector('.orb-name'), hpEl = sh.querySelector('.orb-hp'), noteEl = sh.querySelector('.orb-note'), saveBtn = sh.querySelector('.orb-save'), compose = sh.querySelector('.orb-compose');
+        const sentEl = sh.querySelector('.orb-sent'), sentUrlEl = sh.querySelector('.orb-sent-url'), copyLinkBtn = sh.querySelector('.orb-copy-link'), openLinkEl = sh.querySelector('.orb-open-link'), doneBtn = sh.querySelector('.orb-done');
         const panel = sh.querySelector('.orb-panel'), xcL = sh.querySelector('.orb-xc.is-l'), xcR = sh.querySelector('.orb-xc.is-r');
-        let dismissT = null;
+        let dismissT = null, lastReplyUrl = '';
         const hideXc = () => { [xcL, xcR].forEach(x => { x.style.opacity = ''; x.style.transform = ''; }); };
-        const close = () => { clearTimeout(dismissT); sh.classList.remove('on', 'is-compose', 'is-drag'); sh.setAttribute('aria-modal', 'false'); sh.style.transform = ''; sh.style.opacity = ''; scrim.classList.remove('on'); scrim.style.opacity = ''; hideXc(); compose.hidden = true; ta.blur(); syncVis(); };
+        const close = () => { clearTimeout(dismissT); sh.classList.remove('on', 'is-compose', 'is-drag'); sh.setAttribute('aria-modal', 'false'); sh.style.transform = ''; sh.style.opacity = ''; scrim.classList.remove('on'); scrim.style.opacity = ''; hideXc(); compose.hidden = true; sentEl.hidden = true; ta.blur(); syncVis(); };
         const save = async () => {
           if (saveBtn.disabled) return;
           const text = ta.value.trim(), snap = cur;
@@ -4174,19 +3368,64 @@ function linkLabel(url) {
           saveBtn.disabled = true;
           try {
             if (!isLocal) {
-              const body = 'Section: ' + (snap.label || snap.page || '') + '\nLink: ' + (snap.url || '') + '\nSelected: ' + (snap.quote || '') + '\n\nNote:\n' + text;
-              const ok = await copyText(body);
-              toast(ok ? 'Suggestion copied for Parker' : 'Copy failed: draft kept');
-              if (ok && cur === snap && ta.value.trim() === text) { ta.value = ''; close(); }
+              const r = await fetch('/ask/api/submissions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  source: 'orb',
+                  section: snap.label || snap.page || '',
+                  url: snap.url || '',
+                  quote: snap.quote || '',
+                  name: nameEl.value.trim(),
+                  website: hpEl.value,
+                  message: text,
+                }),
+              });
+              if (r.ok) {
+                const data = await r.json();
+                const shareUrl = location.origin + '/ask/' + encodeURIComponent(data.id);
+                lastReplyUrl = shareUrl;
+                if (cur === snap) {
+                  if (ta.value.trim() === text) {
+                    ta.value = '';
+                    compose.hidden = true;
+                  }
+                  sentUrlEl.textContent = shareUrl;
+                  sentUrlEl.href = shareUrl;
+                  openLinkEl.href = shareUrl;
+                  sentEl.hidden = false;
+                }
+                toast('Sent to Parker');
+                return;
+              }
+              if (r.status === 404 || r.status === 502 || r.status === 503) {
+                const body = 'Section: ' + (snap.label || snap.page || '') + '\nLink: ' + (snap.url || '') + '\nSelected: ' + (snap.quote || '') + '\n\nNote:\n' + text;
+                const ok = await copyText(body);
+                toast(ok ? 'Suggestion copied for Parker' : 'Copy failed: draft kept');
+                if (ok && cur === snap && ta.value.trim() === text) { ta.value = ''; close(); }
+                return;
+              }
+              const errData = await r.json().catch(() => ({}));
+              toast(errData.error || 'Could not send note: draft kept');
               return;
             }
 
-          } catch (_) { toast('Not saved: preview server offline?'); } finally { saveBtn.disabled = false; }
+          } catch (_) {
+            if (!isLocal) {
+              const body = 'Section: ' + (snap.label || snap.page || '') + '\nLink: ' + (snap.url || '') + '\nSelected: ' + (snap.quote || '') + '\n\nNote:\n' + text;
+              const ok = await copyText(body);
+              toast(ok ? 'Ask offline: suggestion copied for Parker' : 'Could not send: draft kept');
+            } else {
+              toast('Not saved: preview server offline?');
+            }
+          } finally { saveBtn.disabled = false; }
         };
         const dismiss = () => { if (cur && cur.quote) dismissedQuote = cur.quote; close(); };
         sh.querySelector('.orb-grab').onclick = dismiss;
         scrim.onclick = dismiss;
-        sh.querySelector('.orb-cancel').onclick = () => { sh.classList.remove('is-compose'); scrim.classList.add('on'); compose.hidden = true; ta.blur(); positionOrb(); };
+        sh.querySelector('.orb-cancel').onclick = () => { sh.classList.remove('is-compose'); scrim.classList.add('on'); compose.hidden = true; sentEl.hidden = true; ta.blur(); positionOrb(); };
+        copyLinkBtn.onclick = async () => { if (!lastReplyUrl) return; const ok = await copyText(lastReplyUrl); toast(ok ? 'Reply link copied' : 'Copy failed'); };
+        doneBtn.onclick = close;
         saveBtn.onclick = save;
         // Seamless swipe to dismiss in any direction (down/up or left/right with gallery round × reveal)
         let sx = 0, sy = 0, st0 = 0, axis = '', lastDx = 0, lastDy = 0, swiping = false, onGrab = false;
@@ -4260,15 +3499,16 @@ function linkLabel(url) {
       const openSeam = async picked => {
         cur = picked; hideBubble();
         orb._returnHome && orb._returnHome(false);
-        const el = mount(), ta = el.querySelector('.orb-ta'), compose = el.querySelector('.orb-compose'), movesEl = el.querySelector('.orb-moves');
+        const el = mount(), ta = el.querySelector('.orb-ta'), compose = el.querySelector('.orb-compose'), sentEl = el.querySelector('.orb-sent'), nameEl = el.querySelector('.orb-name'), noteEl = el.querySelector('.orb-note'), movesEl = el.querySelector('.orb-moves');
         el._cancelDismiss && el._cancelDismiss();
         el.style.transform = ''; el.style.opacity = ''; scrim.style.opacity = '';
         const who = 'Lēsa';
         el.querySelector('.orb-title').textContent = 'You selected · ' + (cur.label || cur.page || 'Page');
         el.querySelector('.orb-quote').textContent = cur.quote ? '“' + cur.quote + '”' : (cur.url || '');
         el.querySelector('.orb-voice').innerHTML = '<b>' + who + '</b> You can do a few things with this.';
-        el.querySelector('.orb-save').textContent = isLocal ? 'Save' : 'Copy suggestion';
-        ta.value = ''; compose.hidden = true; el.classList.remove('is-compose'); el.setAttribute('aria-modal', 'false');
+        el.querySelector('.orb-save').textContent = isLocal ? 'Save' : 'Send to Parker';
+        nameEl.hidden = isLocal; noteEl.hidden = isLocal;
+        ta.value = ''; compose.hidden = true; sentEl.hidden = true; el.classList.remove('is-compose'); el.setAttribute('aria-modal', 'false');
         const commentPrompt = cur.kind === 'photo' || cur.kind === 'chapter' || cur.id === 'profile-years'
           ? 'Were you there? Send Parker a comment or edit'
           : 'Send Parker a comment on this ' + cur.kind;
@@ -4442,53 +3682,11 @@ function linkLabel(url) {
       imgs[0].dataset.alt = imgs[0].alt;
     })();
 
-    // Works dropdown in the wide header: the arrow opens it; Escape, a click outside or a link closes it.
-    (function navDropdowns() {
-      const dds = [...document.querySelectorAll('.nav-dd')];
-      if (!dds.length) return;
-      const scrim = document.createElement('div'); scrim.className = 'nav-scrim'; document.querySelector('.topbar').before(scrim);
-      let openDd = null, t, carry = null;   // carry: Playlists or Profile holding the overlay you brought from a dropdown
-      const setCarry = (a) => { if (carry && carry !== a) carry.classList.remove('is-carry'); carry = a; if (a) a.classList.add('is-carry'); };
-      const set = (dd, open) => {
-        if (open) setCarry(null);
-        dds.forEach(d => {
-          const on = open && d === dd;
-          d.classList.toggle('is-open', on);
-          d.querySelector('.nav-dd-toggle').setAttribute('aria-expanded', on ? 'true' : 'false');
-        });
-        openDd = open ? dd : null;
-        document.documentElement.classList.toggle('is-nav-open', !!openDd || !!carry);
-      };
-      const closeAll = () => { clearTimeout(t); setCarry(null); set(null, false); };
-      // Playlists and Profile: arriving from an open Words, Works or Tech, they act the same (the overlay
-      // stays down and the name sits in the white tab); arriving from anywhere else, just the usual dim.
-      document.querySelectorAll('.topbar nav > a[data-nav]').forEach(a => {
-        a.addEventListener('mouseenter', () => { if (!openDd && !carry) return; clearTimeout(t); setCarry(a); set(null, false); });
-        a.addEventListener('mouseleave', () => { if (carry === a) { clearTimeout(t); t = setTimeout(closeAll, 220); } });
-      });
-      const later = (dd, open, ms) => { clearTimeout(t); t = setTimeout(() => set(dd, open), ms); };
-      dds.forEach(dd => {
-        const btn = dd.querySelector('.nav-dd-toggle');
-        dd.querySelectorAll('.nav-panel a').forEach((a, i) => a.style.setProperty('--i', i));
-        dd.addEventListener('mouseenter', () => later(dd, true, (openDd || carry) ? 0 : 140));
-        dd.addEventListener('mouseleave', () => later(dd, false, 220));
-        btn.addEventListener('click', (e) => { e.preventDefault(); clearTimeout(t); set(dd, openDd !== dd); });
-        dd.querySelector('.nav-panel').addEventListener('click', (e) => { if (e.target.closest('a')) closeAll(); });
-      });
-      scrim.addEventListener('click', closeAll);
-      // Clicking the name of the page you're already on (no address change, so nothing else reacts):
-      // close the dropdown and go back to the top.
-      document.querySelectorAll('.topbar nav [data-nav]').forEach(a => a.addEventListener('click', (e) => {
-        const here = ((location.hash || '').replace(/^#\/?/, '') || 'home') === a.dataset.nav;
-        if (!here) return;
-        e.preventDefault(); closeAll();
-        window.scrollTo({ top: (window.PTB.pageTop ? window.PTB.pageTop() : 0), behavior: 'smooth' });
-      }));
-      document.addEventListener('click', (e) => { if (openDd && !openDd.contains(e.target)) closeAll(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openDd) { const b = openDd.querySelector('.nav-dd-toggle'); closeAll(); b.focus(); } });
-      window.addEventListener('hashchange', closeAll);
-    })();
+    // Works dropdown in the wide header: shared controller in js/site-shell.js.
+    if (window.SiteShell) window.SiteShell.initDropdowns();
 
+    // Mobile menu button and swipe gestures are owned by PageGestures on the homepage.
+    if (window.SiteShell) window.SiteShell.claim({ mobileMenu: true });
     PageGestures.install({
       api: window.PTB,
       order: [...S.nav.map(n => n.id), 'energy-grid'],

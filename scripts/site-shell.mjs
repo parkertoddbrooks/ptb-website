@@ -1,4 +1,37 @@
 // Build shared markup before asset stamping. Nested pages link back to the site router.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const DEFAULT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const SHELL_ASSETS = {
+  css: [
+    'css/tokens.css',
+    'css/type-size.css',
+    'css/site-shell.css',
+    'css/lesa-orb.css',
+  ],
+  js: [
+    'js/highlight-to-share.js',
+    'js/lesa-orb.js',
+    'js/site-shell.js',
+  ],
+};
+
+export function shellAssets(root = DEFAULT_ROOT) {
+  const stamp = rel => {
+    const file = path.join(root, rel);
+    if (!fs.existsSync(file)) throw Error('Missing shell asset: ' + rel);
+    const v = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 8);
+    return `/${rel}?v=${v}`;
+  };
+  return {
+    css: SHELL_ASSETS.css.map(stamp),
+    js: SHELL_ASSETS.js.map(stamp),
+  };
+}
+
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
@@ -41,14 +74,20 @@ export function renderShell(site, { standalone = false, jumps = {} } = {}) {
       return '<a href="' + escape(l.href) + '" target="_blank" rel="noopener"><span class="link-mark" aria-hidden="true">' + MARK + '</span>' + escape(l.label) + (l.note ? ' <span class="link-note">(' + escape(l.note) + ')</span>' : '') + ' ' + arrow + '</a>';
     }).join('');
 
-  const tools = prefix => `${standalone ? "" : `        <div class="${prefix}machine-toggles">
+  const tools = prefix => `        <div class="${prefix}machine-toggles">
           <div class="hts-slot"></div>
           <div class="lesa-slot"></div>
         </div>
-`}        <nav class="${prefix}machine-links" aria-label="Machine and agent access"><a href="index.md">Markdown</a><span class="sep">·</span><a href="/mcp">MCP</a></nav>`;
+        <nav class="${prefix}machine-links" aria-label="For agents" style="padding-top: 1lh">
+          <div class="sections">
+            <div class="col-head">FOR AGENTS</div>
+            <a href="index.md">Markdown</a>
+            <a href="/mcp">MCP</a>
+          </div>
+        </nav>`;
   const localLinks = standalone ? "" : `
 `.trimEnd();
-  const orb = standalone ? "" : `          <button class="nav-orb" type="button" aria-pressed="false" aria-label="Show Lēsa &amp; Bucky" title="Lēsa &amp; Bucky"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2 20.66,7 20.66,17 12,22 3.34,17 3.34,7"/><polygon points="12,6.4 16.85,14.8 7.15,14.8"/><path d="M12 2v4.4M20.66 7 12 6.4M20.66 7l-3.81 7.8M20.66 17l-3.81-2.2M12 22l4.85-7.2M12 22l-4.85-7.2M3.34 17l3.81-2.2M3.34 7l3.81 7.8M3.34 7 12 6.4"/></svg></button>`;
+  const orb = `          <button class="nav-orb" type="button" aria-pressed="false" aria-label="Show Lēsa &amp; Bucky" title="Lēsa &amp; Bucky"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2 20.66,7 20.66,17 12,22 3.34,17 3.34,7"/><polygon points="12,6.4 16.85,14.8 7.15,14.8"/><path d="M12 2v4.4M20.66 7 12 6.4M20.66 7l-3.81 7.8M20.66 17l-3.81-2.2M12 22l4.85-7.2M12 22l-4.85-7.2M3.34 17l3.81-2.2M3.34 7l3.81 7.8M3.34 7 12 6.4"/></svg></button>`;
   const header = `    <header class="topbar">
       <div class="topbar-inner">
         <a href="#home" class="wordmark">IN†∑₲R∆†€ ¥ØUR$∑£ƒ</a>
@@ -81,6 +120,7 @@ ${tools("machine ")}
         <nav class="sections">
           ${lines(footerLinks)}
           <div class="link-gap" aria-hidden="true"></div>
+          <a href="/ask" data-ask-link>Ask Parker.</a>
           <a href="#connections">Network Graph</a>
 ${localLinks}
         </nav>
@@ -113,7 +153,7 @@ export function applyShell(html, site) {
 }
 
 // Match buildJumpsMenus in index.html, including short labels and the first link to page top.
-export function standaloneShell(html, site) {
+export function standaloneShell(html, site, root = DEFAULT_ROOT) {
   const jumps = {};
   for (const {id, dropdown} of site.nav) {
     if (!dropdown) continue;
@@ -128,5 +168,5 @@ export function standaloneShell(html, site) {
       return {label: navLabel || label, href: '/#' + id + (i ? '/sec-' + slug : ''), sub: !!sub};
     });
   }
-  return renderShell(site, {standalone: true, jumps});
+  return { ...renderShell(site, {standalone: true, jumps}), assets: shellAssets(root) };
 }
