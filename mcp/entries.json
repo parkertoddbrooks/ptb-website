@@ -2050,8 +2050,13 @@
       "kind": "Tech section",
       "date": null,
       "url": "https://parkertoddbrooks.com/#tech/sec-on-this-site",
-      "text": "I keep adding things I’ve always wanted a website to do. I wanted to put on a record and keep listening while I looked through the photos. I wanted to click someone’s name and see what else we’d worked on together. We build these tools at WIP Computer, and we’re sharing them here so you can use them on your own site.",
-      "links": [],
+      "text": "I keep adding things I’ve always wanted a website to do. I wanted to put on a record and keep listening while I looked through the photos. I wanted to click someone’s name and see what else we’d worked on together. We build these tools at WIP Computer, and we’re sharing them here so you can use them on your own site.\n\nUse any of these tools on your own site. Point your AI at the WIP Computer Dev Kit repo or copy the prompt below.",
+      "links": [
+        {
+          "label": "WIP Computer Dev Kit (Repo)",
+          "url": "https://github.com/wipcomputer/wip-dev-kit"
+        }
+      ],
       "page": "tech",
       "section": "On This Site"
     },
@@ -2066,23 +2071,15 @@
         "On This Site",
         "Live"
       ],
-      "text": "Plays the records, DJ mixes and playlists on this site: a track list with a play button on each track, a small player that stays with you as you browse, and a big one. Previews play for everyone; connect to Apple Music for the full tracks. It’s MIT licensed, so you can add it to your own site.\n\n- [Discography](https://parkertoddbrooks.com/#works/sec-discography)\n- [DJ Mixes (A&R)](https://parkertoddbrooks.com/#works/sec-dj-mixes-a-r)\n- [Playlists](https://parkertoddbrooks.com/#playlists)\n- [Aptik Player (Code)](https://github.com/wipcomputer/wip-dev-kit/tree/main/apple)",
+      "text": "Plays the records, DJ mixes and playlists on this site: a track list with a play button on each track, a small player that stays with you as you browse, and a big one. Previews play for everyone; connect to Apple Music for the full tracks. It’s MIT licensed, so you can add it to your own site.\n\n- [Discography](https://parkertoddbrooks.com/#works/sec-discography)\n- [Playlists](https://parkertoddbrooks.com/#playlists)",
       "links": [
         {
           "label": "Discography",
           "url": "https://parkertoddbrooks.com/#works/sec-discography"
         },
         {
-          "label": "DJ Mixes (A&R)",
-          "url": "https://parkertoddbrooks.com/#works/sec-dj-mixes-a-r"
-        },
-        {
           "label": "Playlists",
           "url": "https://parkertoddbrooks.com/#playlists"
-        },
-        {
-          "label": "Aptik Player (Code)",
-          "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/apple"
         }
       ],
       "page": "tech",
@@ -2100,15 +2097,11 @@
         "On This Site",
         "Live"
       ],
-      "text": "A map of everything on this site and how it connects: people, records, films, photos, places and playlists, each line with its source. Point at a dot to bring its connections forward, click to follow them, and scrub the timeline to see a year. It’s MIT licensed, so you can add it to your own site.\n\nQuestions is the other half. The graph only knows what’s written down, so each day the model asks about the gaps it finds: who is in a photo, how two people met, what a credit really was. You answer by voice or by typing, on the Mac or the iPhone. The answers stay on your own machine, and nothing goes on the map until you approve it. Questions runs locally and comes in the same repo, with Playlist Insights.\n\n- [Network Graph (Page)](https://parkertoddbrooks.com/#connections)\n- [Network Graph (Code)](https://github.com/wipcomputer/wip-dev-kit/tree/main/network-graph)",
+      "text": "A map of everything on this site and how it connects: people, records, films, photos, places and playlists, each line with its source. Point at a dot to bring its connections forward, click to follow them, and scrub the timeline to see a year. It’s MIT licensed, so you can add it to your own site.\n\nQuestions is the other half. The graph only knows what’s written down, so each day the model asks about the gaps it finds: who is in a photo, how two people met, what a credit really was. You answer by voice or by typing, on the Mac or the iPhone. The answers stay on your own machine, and nothing goes on the map until you approve it. Questions runs locally and comes in the same repo, with Playlist Insights.\n\n- [Network Graph (Page)](https://parkertoddbrooks.com/#connections)",
       "links": [
         {
           "label": "Network Graph (Page)",
           "url": "https://parkertoddbrooks.com/#connections"
-        },
-        {
-          "label": "Network Graph (Code)",
-          "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/network-graph"
         }
       ],
       "page": "tech",
@@ -2126,15 +2119,11 @@
         "On This Site",
         "Live"
       ],
-      "text": "Stats for every playlist on this site: top artists, labels and records, genres, eras, how new the music was, and what lasts year after year. My playlists (taste) and Apple Music Replay (listening) are always counted apart. Built from the public playlist pages and open music databases; no account needed. Part of WIP Network Graph, MIT licensed.\n\n- [Playlist Insights (Page)](https://parkertoddbrooks.com/#playlist-insights)\n- [Playlist Insights (Guide)](https://github.com/wipcomputer/wip-dev-kit/blob/main/network-graph/docs/use/playlist-insights.md)",
+      "text": "Stats for every playlist on this site: top artists, labels and records, genres, eras, how new the music was, and what lasts year after year. My playlists (taste) and Apple Music Replay (listening) are always counted apart. Built from the public playlist pages and open music databases; no account needed. Part of WIP Network Graph, MIT licensed.\n\n- [Playlist Insights (Page)](https://parkertoddbrooks.com/#playlist-insights)",
       "links": [
         {
           "label": "Playlist Insights (Page)",
           "url": "https://parkertoddbrooks.com/#playlist-insights"
-        },
-        {
-          "label": "Playlist Insights (Guide)",
-          "url": "https://github.com/wipcomputer/wip-dev-kit/blob/main/network-graph/docs/use/playlist-insights.md"
         }
       ],
       "page": "tech",
@@ -2169,19 +2158,72 @@
         "On This Site",
         "Live"
       ],
-      "text": "I wanted moving through this notebook to feel effortless, so you can put on a record and swipe through the photos while it plays.\n\n- [Infinite UI (Code)](https://github.com/wipcomputer/wip-dev-kit/tree/main/web/infinite-ui)\n- [Highlight to Share (Code)](https://github.com/wipcomputer/wip-dev-kit/tree/main/web/highlight-to-share)\n- [Lēsa (Code)](https://github.com/wipcomputer/wip-dev-kit/tree/main/lesa)",
+      "text": "I wanted moving through this notebook to feel effortless, so you can put on a record and swipe through the photos while it plays.",
+      "links": [],
+      "page": "tech",
+      "section": "On This Site",
+      "status": null
+    },
+    {
+      "id": "tech-site-ask-parker",
+      "title": "Ask Parker.",
+      "kind": "Project",
+      "date": null,
+      "url": "https://parkertoddbrooks.com/#tech/tech-site-ask-parker",
+      "people": [],
+      "tags": [
+        "On This Site",
+        "Live"
+      ],
+      "text": "Were you there? Chances are you remember something I’ve forgotten. Highlight a passage and send me a correction or your recollection of what happened. Or just ask me a question, leave a comment or connect your own AI agent if you prefer. I’ll write back personally, and you’ll have a link to the conversation you can share.\n\n- [Ask Parker.](https://parkertoddbrooks.com/ask)",
       "links": [
         {
-          "label": "Infinite UI (Code)",
-          "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/web/infinite-ui"
-        },
+          "label": "Ask Parker.",
+          "url": "https://parkertoddbrooks.com/ask"
+        }
+      ],
+      "page": "tech",
+      "section": "On This Site",
+      "status": null
+    },
+    {
+      "id": "tech-site-mcp-server",
+      "title": "MCP Server",
+      "kind": "Project",
+      "date": null,
+      "url": "https://parkertoddbrooks.com/#tech/tech-site-mcp-server",
+      "people": [],
+      "tags": [
+        "On This Site",
+        "Live"
+      ],
+      "text": "I wanted to be able to ask this website questions. Who have I worked with on more than one record? Where did we meet? Connect your AI to the notebook and explore the people, places, projects and relationships documented here. Every answer can point you back to the source.\n\n- [MCP](https://parkertoddbrooks.com/mcp)",
+      "links": [
         {
-          "label": "Highlight to Share (Code)",
-          "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/web/highlight-to-share"
-        },
+          "label": "MCP",
+          "url": "https://parkertoddbrooks.com/mcp"
+        }
+      ],
+      "page": "tech",
+      "section": "On This Site",
+      "status": null
+    },
+    {
+      "id": "tech-site-markdown",
+      "title": "Markdown",
+      "kind": "Project",
+      "date": null,
+      "url": "https://parkertoddbrooks.com/#tech/tech-site-markdown",
+      "people": [],
+      "tags": [
+        "On This Site",
+        "Live"
+      ],
+      "text": "This entire website in a single text file. This one’s for your AI. Give it the file and it can explain what everything on this site is, how it works and how to use it.\n\n- [Markdown](https://parkertoddbrooks.com/index.md)",
+      "links": [
         {
-          "label": "Lēsa (Code)",
-          "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/lesa"
+          "label": "Markdown",
+          "url": "https://parkertoddbrooks.com/index.md"
         }
       ],
       "page": "tech",

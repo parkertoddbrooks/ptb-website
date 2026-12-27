@@ -163,7 +163,7 @@ window.SITE = {
     "infinite": {
       "kicker": "∞ Infinite UI",
       "text": "I wanted every interaction on this site to feel effortless. Put on a record and the music stays with you as you browse. Open a photo and swipe through the gallery, or tap ∞ and keep going through the whole notebook. I thought about where your thumb naturally lands, so opening the player, swiping the shelf away, or closing a photo feels as easy as turning the page. I keep adding things I’ve always wanted my own site to do, and we’re sharing the tools we build at WIP Computer so you can use them on yours.",
-      "link": { "label": "Explore the tools", "page": "tech", "section": "sec-on-this-site" }
+      "link": { "label": "Explore all the open source UX and UI software we made for this site.", "page": "tech", "section": "sec-on-this-site" }
     }
   },
 
@@ -310,12 +310,12 @@ window.SITE = {
           { name: "South Bay Forever",              href: "https://soundcloud.com/visualaid/6-south-bay-forever_final" }
         ] },
       { artist: "Les Blanks", title: "In Country", titleLink: "Apple Music", type: "Album", year: "2011", role: "Bass", card: true, block: true, tray: true, galleryLink: "In Country Gallery",   // trying the player card here first (Dec 5)
-        image: "media/images/in-country.png",
+        image: "media/images/in-country.jpg",
         imageOverlay: "media/images/web/in-country-hedcut.jpg",
         href: "https://music.apple.com/us/album/in-country/966085740",
         extraLinks: [{ label: "Bandcamp", href: "https://lesblanks.bandcamp.com/album/in-country" }],
         gallery: [
-          { src: "media/images/in-country.png", width: 999, height: 1000, caption: "In Country · Album art · Art by Ivan Minsloff · 2011", alt: "Original cover: In Country · Les Blanks" },
+          { src: "media/images/in-country.jpg", width: 999, height: 1000, caption: "In Country · Album art · Art by Ivan Minsloff · 2011", alt: "Original cover: In Country · Les Blanks" },
           { src: "media/images/in-country-pressing-proofs.jpg", width: 1924, height: 2576, caption: "Pressing proofs · In Country · Les Blanks", alt: "The label proof for Les Blanks, In Country: Side A and Side B on one sheet (record pressing LB1201-1), laid between two records" },
           { src: "media/images/in-country-proofs.jpg", width: 538, height: 720, caption: "Proofs · In Country · Les Blanks", alt: "A print proof of the In Country jacket on a press bed: the Les Blanks cover, two figures riding a reindeer, above the back with the track list, between colour bars and taped test sheets" }] },
       { artist: "Les Blanks & Le Switch", title: "The Storefront Split", type: "Split Single", year: "2010", role: "Bass",
@@ -738,32 +738,50 @@ window.SITE = {
   techGroups: [
     {
       label: "On This Site",
-      intro: "I keep adding things I’ve always wanted a website to do. I wanted to put on a record and keep listening while I looked through the photos. I wanted to click someone’s name and see what else we’d worked on together. We build these tools at WIP Computer, and we’re sharing them here so you can use them on your own site.",
+      anchor: "sec-on-this-site",
+      intro: "I keep adding things I’ve always wanted a website to do. I wanted to put on a record and keep listening while I looked through the photos. I wanted to click someone’s name and see what else we’d worked on together. We build these tools at WIP Computer, and we’re sharing them here so you can use them on your own site.\n\nUse any of these tools on your own site. Point your AI at the WIP Computer Dev Kit repo or copy the prompt below.",
+      introLinks: [{"label":"WIP Computer Dev Kit (Repo)","href":"https://github.com/wipcomputer/wip-dev-kit"}],
+      aiPrompt: {
+        md: "skills.md",
+        text: "I’d like to add some of the open-source tools from parkertoddbrooks.com to my own website, using the WIP Computer Dev Kit (MIT, by WIP Computer) at https://github.com/wipcomputer/wip-dev-kit. Please read the guide list at https://parkertoddbrooks.com/skills.md, then help me choose and set up the tools I want: ask where my site’s files live, adapt each component to my content and design, keep the MIT license notices, show me each change before making it, and show me a working preview."
+      },
       // What powers this notebook: the full entries, each also in Apps & Tools (mentioned, not linked).
       // Left out of the Network Graph (the same projects are there already).
       items: [
         { name: "Aptik Music Player", anchor: "tech-site-aptik-music", when: "Live",
           desc: "Plays the records, DJ mixes and playlists on this site: a track list with a play button on each track, a small player that stays with you as you browse, and a big one. Previews play for everyone; connect to Apple Music for the full tracks. It’s MIT licensed, so you can add it to your own site.",
           alsoIn: "Apps & Tools",
-          links: [{"label":"Discography","page":"works","section":"sec-discography"},{"label":"DJ Mixes (A&R)","page":"works","section":"sec-dj-mixes-a-r"},{"label":"Playlists","href":"#playlists"},{"label":"Aptik Player (Code)","href":"https://github.com/wipcomputer/wip-dev-kit/tree/main/apple"}] },
+          linksLabel: "See it in:",
+          links: [{"label":"Discography","page":"works","section":"sec-discography"},{"label":"Playlists","href":"#playlists"}] },
         { name: "Network Graph", anchor: "tech-site-network-graph", when: "Live",
           desc: "A map of everything on this site and how it connects: people, records, films, photos, places and playlists, each line with its source. Point at a dot to bring its connections forward, click to follow them, and scrub the timeline to see a year. It’s MIT licensed, so you can add it to your own site.\n\nQuestions is the other half. The graph only knows what’s written down, so each day the model asks about the gaps it finds: who is in a photo, how two people met, what a credit really was. You answer by voice or by typing, on the Mac or the iPhone. The answers stay on your own machine, and nothing goes on the map until you approve it. Questions runs locally and comes in the same repo, with Playlist Insights.",
           alsoIn: "Apps & Tools",
-          aiPrompt: { md: "use/network-graph.md", text: "I’d like to add a network graph of my own work to my website, using WIP Network Graph (MIT, by WIP Computer). Please read the setup guide at https://parkertoddbrooks.com/use/network-graph.md, then help me through it: ask where my site’s content lives, build the graph data from it, and add the page. Show me each change before you make it, and don’t invent any connections." },
-          links: [{"label":"Network Graph (Page)","href":"#connections"},{"label":"Network Graph (Code)","href":"https://github.com/wipcomputer/wip-dev-kit/tree/main/network-graph"}] },
+          linksLabel: "See it in:",
+          links: [{"label":"Network Graph (Page)","href":"#connections"}] },
         { name: "Playlist Insights", anchor: "tech-site-playlist-insights", when: "Live",
           desc: "Stats for every playlist on this site: top artists, labels and records, genres, eras, how new the music was, and what lasts year after year. My playlists (taste) and Apple Music Replay (listening) are always counted apart. Built from the public playlist pages and open music databases; no account needed. Part of WIP Network Graph, MIT licensed.",
           alsoIn: "Apps & Tools",
-          aiPrompt: { md: "use/playlist-insights.md", text: "I’d like stats for my own Apple Music playlists, the way Playlist Insights works on parkertoddbrooks.com (MIT, by WIP Computer). Please read the setup guide at https://parkertoddbrooks.com/use/playlist-insights.md, then help me through it: ask me for my public playlist links, run the scripts, and show me the results. Show me each change before you make it." },
-          links: [{"label":"Playlist Insights (Page)","href":"#playlist-insights"},{"label":"Playlist Insights (Guide)","href":"https://github.com/wipcomputer/wip-dev-kit/blob/main/network-graph/docs/use/playlist-insights.md"}] },
+          linksLabel: "See it in:",
+          links: [{"label":"Playlist Insights (Page)","href":"#playlist-insights"}] },
         { name: "WIP Writer", anchor: "tech-site-wip-writer", when: "Live",
           desc: "The GitHub diff viewer for writing. For prose, not code. Every folder is a piece and every commit is a revision, so you can read any two side by side, leave notes on a paragraph, and work through the piece with an AI without copying and pasting. Built to work with any model; it runs on Claude today.",
           note: "Started the night of October 21, 2026, when the WIP Music manifesto went through twelve revisions with Claude, GPT, Grok and an outside reviewer, and the copying and pasting between them became the problem. Today it’s a working sketch I use every day: revisions side by side, notes and edits sent to the model with replies under each paragraph, and a reader page. The app itself comes later.",
           alsoIn: "Apps & Tools" },   // WIP Writer repo is private for now; restore link once public
         { name: "∞ Infinite UI", anchor: "tech-site-infinite-ui", when: "Live",
           desc: "I wanted moving through this notebook to feel effortless, so you can put on a record and swipe through the photos while it plays.",
-          alsoIn: "Apps & Tools",
-          links: [{"label":"Infinite UI (Code)","href":"https://github.com/wipcomputer/wip-dev-kit/tree/main/web/infinite-ui"},{"label":"Highlight to Share (Code)","href":"https://github.com/wipcomputer/wip-dev-kit/tree/main/web/highlight-to-share"},{"label":"Lēsa (Code)","href":"https://github.com/wipcomputer/wip-dev-kit/tree/main/lesa"}] }
+          alsoIn: "Apps & Tools" },
+        { name: "Ask Parker.", anchor: "tech-site-ask-parker", when: "Live",
+          desc: "Were you there? Chances are you remember something I’ve forgotten. Highlight a passage and send me a correction or your recollection of what happened. Or just ask me a question, leave a comment or connect your own AI agent if you prefer. I’ll write back personally, and you’ll have a link to the conversation you can share.",
+          linksLabel: "See it in:",
+          links: [{"label":"Ask Parker.","href":"/ask"}] },
+        { name: "MCP Server", anchor: "tech-site-mcp-server", when: "Live",
+          desc: "I wanted to be able to ask this website questions. Who have I worked with on more than one record? Where did we meet? Connect your AI to the notebook and explore the people, places, projects and relationships documented here. Every answer can point you back to the source.",
+          linksLabel: "See it in:",
+          links: [{"label":"MCP","href":"/mcp"}] },
+        { name: "Markdown", anchor: "tech-site-markdown", when: "Live",
+          desc: "This entire website in a single text file. This one’s for your AI. Give it the file and it can explain what everything on this site is, how it works and how to use it.",
+          linksLabel: "See it in:",
+          links: [{"label":"Markdown","href":"index.md"}] }
       ]
     },
     {
@@ -1431,7 +1449,7 @@ window.SITE = {
         { title: "Oh you know, space.", place: "Los Angeles, California, USA", venue: "The 14th Factory", year: "2017", credit: "Photo by Brad Barrish", src: "media/images/parker-14th-factory-2017.jpg", thumb: "media/images/thumbs/parker-14th-factory-2017.jpg", width: 1074, height: 1184, alt: "Parker Todd Brooks laughing in a white paneled room, black and white" },
         { title: "PTB", format: "T-shirt", year: "2017", credit: "Design by Josh Caldwell", src: "media/images/ptb-shirt-2017.jpg", thumb: "media/images/thumbs/ptb-shirt-2017.jpg", width: 1186, height: 1040, alt: "A T-shirt printed all over with Parker Todd Brooks's face, titled PTB, design by Josh Caldwell" },
         { title: "Parker & Vivian post Tomorrowland", place: "Amsterdam, Netherlands", format: "Digital still", year: "2017", credit: "Photo by Dennis Branko", pictured: "Parker Todd Brooks and Vivian Donders (L-R).", src: "media/images/parker-amsterdam-2017.jpg", thumb: "media/images/thumbs/parker-amsterdam-2017.jpg", width: 1600, height: 1065, alt: "Parker Todd Brooks in a speckled hoodie and glasses standing beside Vivian Donders at night on a wet Amsterdam street, black and white" },
-        { title: "Daily Paper", place: "Amsterdam, Netherlands", format: "Digital still", year: "2017", credit: "Photo by Hussein Suleiman", pictured: "Parker Todd Brooks, Zhu Yihan (Chace), Vivian Donders, and Abderrahmane Trabsini (L-R).", src: "media/images/parker-daily-paper-amsterdam-2017.png", thumb: "media/images/thumbs/parker-daily-paper-amsterdam-2017.jpg", width: 1010, height: 1796, alt: "Parker Todd Brooks, Zhu Yihan (Chace), Vivian Donders, and Abderrahmane Trabsini standing outside the Daily Paper store in Amsterdam" },
+        { title: "Daily Paper", place: "Amsterdam, Netherlands", format: "Digital still", year: "2017", credit: "Photo by Hussein Suleiman", pictured: "Parker Todd Brooks, Zhu Yihan (Chace), Vivian Donders, and Abderrahmane Trabsini (L-R).", src: "media/images/parker-daily-paper-amsterdam-2017.jpg", thumb: "media/images/thumbs/parker-daily-paper-amsterdam-2017.jpg", width: 1010, height: 1796, alt: "Parker Todd Brooks, Zhu Yihan (Chace), Vivian Donders, and Abderrahmane Trabsini standing outside the Daily Paper store in Amsterdam" },
         { title: "EDM friends", place: "Amsterdam, Netherlands", format: "Digital still", year: "2017", credit: "Photographer unknown", pictured: "Vivian Donders, Parker Todd Brooks, and Sahar Driessen (L-R).", src: "media/images/parker-edm-friends-2017.jpg", thumb: "media/images/thumbs/parker-edm-friends-2017.jpg", width: 806, height: 500, alt: "Vivian Donders, Parker Todd Brooks, and Sahar Driessen at a Barong Family event in Amsterdam" },
         { title: "Up next.", place: "Los Angeles, California, USA", venue: "Fairfax District", year: "2017", credit: "Photo by Tyler Steele", src: "media/images/parker-up-next-2017.jpg", thumb: "media/images/thumbs/parker-up-next-2017.jpg", width: 1186, height: 1481, alt: "Parker Todd Brooks laughing with a friend in a dark room, black and white" },
         { title: "Legend", place: "Miami Beach, Florida, USA", year: "2018", credit: "Posted by Mike Cervello", src: "media/images/parker-legend-miami-2018.jpg", thumb: "media/images/thumbs/parker-legend-miami-2018.jpg", width: 1080, height: 1350, alt: "Parker Todd Brooks in sunglasses and a white shirt with Mike Cervello in Miami Beach" },

@@ -166,13 +166,16 @@ A notebook by Parker Todd Brooks: a personal, chronological archive of writing, 
 - [Topspin](https://parkertoddbrooks.com/#tech/sec-topspin)
 - [Topspin Labs](https://parkertoddbrooks.com/#tech/sec-topspin-labs)
 
-### Project (60)
+### Project (63)
 
 - [Aptik Music Player](https://parkertoddbrooks.com/#tech/tech-site-aptik-music)
 - [Network Graph](https://parkertoddbrooks.com/#tech/tech-site-network-graph)
 - [Playlist Insights](https://parkertoddbrooks.com/#tech/tech-site-playlist-insights)
 - [WIP Writer](https://parkertoddbrooks.com/#tech/tech-site-wip-writer)
 - [∞ Infinite UI](https://parkertoddbrooks.com/#tech/tech-site-infinite-ui)
+- [Ask Parker.](https://parkertoddbrooks.com/#tech/tech-site-ask-parker)
+- [MCP Server](https://parkertoddbrooks.com/#tech/tech-site-mcp-server)
+- [Markdown](https://parkertoddbrooks.com/#tech/tech-site-markdown)
 - [Kaleidoscope](https://parkertoddbrooks.com/#tech/tech-kaleidoscope) (2026-04-07)
 - [LDM OS](https://parkertoddbrooks.com/#tech/tech-ldm-os) (2026-02-18)
 - [Memory Crystal](https://parkertoddbrooks.com/#tech/tech-memory-crystal) (2024-07-18)

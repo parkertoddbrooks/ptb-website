@@ -174,10 +174,11 @@ for (const g of S.techGroups) {
   line();
   if (g.intro) for (const para of g.intro.split('\n\n')) { line(esc(para)); line(); }
   if (g.introLinks) { line(links(g.introLinks)); line(); }
+  if (g.aiPrompt) { line(`Use it with your AI: ${link('setup guide', `${SITE_URL}/${g.aiPrompt.md}`)}`); line(); }
   for (const t of g.items) {
-    const shown = (t.links || []).filter(x => !x.pending);   // pending: a repo not public yet, left out until it is
+    const shown = (t.links || []).filter(x => !x.pending && !x.localOnly);   // pending: not public yet; localOnly: local preview only
     const soon = shown.filter(x => !x.href).map(x => x.label);
-    const l = shown.filter(x => x.href).map(x => ({ label: x.label, href: x.href.startsWith('#') ? `${SITE_URL}/${x.href}` : x.href }));
+    const l = shown.filter(x => x.href).map(x => ({ label: x.label, href: /^https?:\/\//i.test(x.href) ? x.href : `${SITE_URL}/${x.href.replace(/^\/+/, '')}` }));
     line(`- ${t.when ? t.when + (t.status ? ' (' + t.status + ')' : '') + ' — ' : ''}${esc(t.name)}${t.desc ? ' — ' + esc(t.desc) : ''}`);
     if (t.credit) line(`  - Credit: ${esc([t.company, ...[].concat(t.credit)].filter(Boolean).join(' · '))}`);
     if (t.aiPrompt) line(`  - Use it with your AI: ${link('setup guide', `${SITE_URL}/${t.aiPrompt.md}`)}`);

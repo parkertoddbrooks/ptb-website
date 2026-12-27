@@ -34,7 +34,7 @@ const rangeDate = (v) => {
   return m ? `${m[1]}-${m[2]}` : null;
 };
 const isoDate = (v) => { const range = rangeDate(v); if (range) return range; const m = String(v || '').match(/(\d{4})(?:[.\-/](\d{1,2})(?!\d)(?:[.\-/](\d{1,2})(?!\d))?)?/); if (!m) return null; if (!m[2] || +m[2] < 1 || +m[2] > 12) return m[1]; return [m[1], m[2].padStart(2, '0'), m[3] && m[3].padStart(2, '0')].filter(Boolean).join('-'); };
-const siteHref = (l) => (l.href ? (l.href.startsWith('#') ? SITE_URL + '/' + l.href : l.href) : l.page ? `${SITE_URL}/#${l.page}${l.section ? '/' + l.section : ''}` : null);
+const siteHref = (l) => (l.href ? (/^https?:\/\//i.test(l.href) ? l.href : `${SITE_URL}/${l.href.replace(/^\/+/, '')}`) : l.page ? `${SITE_URL}/#${l.page}${l.section ? '/' + l.section : ''}` : null);
 // Where a link goes, named the way build-md.mjs names it.
 const platform = (url) => {
   const u = String(url || '');
@@ -132,7 +132,7 @@ export function entries() {
     }
     for (const t of g.items) {
       const anchor = autoAnchor(t, 'tech-', t.name);
-      const shown = (t.links || []).filter((x) => !x.pending && (x.href || x.page));
+      const shown = (t.links || []).filter((x) => !x.pending && !x.localOnly && (x.href || x.page));
       const links = shown.map((x) => ({ label: x.label, url: siteHref(x) }));
       if (t.jumpLink) links.push({ label: t.jumpLink.label, url: siteHref(t.jumpLink) });
       const text = [
