@@ -19,7 +19,12 @@ export const SHELL_ASSETS = {
   ],
 };
 
-export function shellAssets(root = DEFAULT_ROOT) {
+export const CONNECT_ASSETS = {
+  css: ['css/connect-mcp.css'],
+  js: ['js/connect-mcp.js'],
+};
+
+function stampAssets(group, root = DEFAULT_ROOT) {
   const stamp = rel => {
     const file = path.join(root, rel);
     if (!fs.existsSync(file)) throw Error('Missing shell asset: ' + rel);
@@ -27,9 +32,103 @@ export function shellAssets(root = DEFAULT_ROOT) {
     return `/${rel}?v=${v}`;
   };
   return {
-    css: SHELL_ASSETS.css.map(stamp),
-    js: SHELL_ASSETS.js.map(stamp),
+    css: group.css.map(stamp),
+    js: group.js.map(stamp),
   };
+}
+
+export function shellAssets(root = DEFAULT_ROOT) {
+  return stampAssets(SHELL_ASSETS, root);
+}
+
+export function connectAssets(root = DEFAULT_ROOT) {
+  return stampAssets(CONNECT_ASSETS, root);
+}
+
+export function assetPathname(raw) {
+  const val = String(raw ?? '').trim();
+  if (!val || val.startsWith('#') || /^(?:mailto|tel|data|javascript):/i.test(val)) return null;
+  try {
+    const u = new URL(val, 'https://parkertoddbrooks.com/');
+    return u.origin === 'https://parkertoddbrooks.com' ? u.pathname : null;
+  } catch {
+    return null;
+  }
+}
+
+export function hasHtmlAssetRef(html, dest) {
+  const target = '/' + dest.replace(/^\/+/, '');
+  const len = html.length;
+  const isSpace = ch => ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r' || ch === '\f';
+  const tagStartRe = /<([a-z][a-z0-9:-]*)(?=[\s/>])/iy;
+  let i = 0;
+  while (i < len) {
+    const lt = html.indexOf('<', i);
+    if (lt < 0) break;
+    if (html.startsWith('<!--', lt)) {
+      const end = html.indexOf('-->', lt + 4);
+      if (end < 0) break;
+      i = end + 3;
+      continue;
+    }
+    tagStartRe.lastIndex = lt;
+    const nameMatch = tagStartRe.exec(html);
+    if (!nameMatch) {
+      i = lt + 1;
+      continue;
+    }
+    const tagName = nameMatch[1].toLowerCase();
+    i = lt + nameMatch[0].length;
+    while (i < len) {
+      while (i < len && isSpace(html[i])) i++;
+      if (i >= len || html[i] === '>') {
+        if (i < len) i++;
+        break;
+      }
+      if (html[i] === '/') {
+        i++;
+        continue;
+      }
+      const start = i;
+      while (i < len && !isSpace(html[i]) && html[i] !== '=' && html[i] !== '>' && html[i] !== '/') i++;
+      const attrName = html.slice(start, i).toLowerCase();
+      while (i < len && isSpace(html[i])) i++;
+      let value = '';
+      if (i < len && html[i] === '=') {
+        i++;
+        while (i < len && isSpace(html[i])) i++;
+        if (i < len && (html[i] === '"' || html[i] === "'")) {
+          const quote = html[i++];
+          const vStart = i;
+          const qEnd = html.indexOf(quote, i);
+          if (qEnd < 0) {
+            value = html.slice(vStart);
+            i = len;
+          } else {
+            value = html.slice(vStart, qEnd);
+            i = qEnd + 1;
+          }
+        } else {
+          const vStart = i;
+          while (i < len && !isSpace(html[i]) && html[i] !== '>') i++;
+          value = html.slice(vStart, i);
+        }
+      } else if (!attrName) {
+        i++;
+        continue;
+      }
+      if ((attrName === 'src' || attrName === 'href') && assetPathname(value) === target) return true;
+    }
+    if (tagName === 'script' || tagName === 'style') {
+      const closeRe = new RegExp(`</${tagName}(?=[\\s/>])`, 'gi');
+      closeRe.lastIndex = i;
+      const closeMatch = closeRe.exec(html);
+      if (!closeMatch) break;
+      const gt = html.indexOf('>', closeMatch.index + closeMatch[0].length);
+      i = gt < 0 ? len : gt + 1;
+    }
+  }
+  return false;
 }
 
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
@@ -168,5 +267,5 @@ export function standaloneShell(html, site, root = DEFAULT_ROOT) {
       return {label: navLabel || label, href: '/#' + id + (i ? '/sec-' + slug : ''), sub: !!sub};
     });
   }
-  return { ...renderShell(site, {standalone: true, jumps}), assets: shellAssets(root) };
+  return { ...renderShell(site, {standalone: true, jumps}), assets: shellAssets(root), connect: connectAssets(root) };
 }

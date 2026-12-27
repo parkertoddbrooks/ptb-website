@@ -17,6 +17,8 @@
     "web/infinite-ui/photo-viewer/photo-viewer.js": "c7f8736400d9490d4b72eeb75deead80e98211f0bfaae1d2e1ac9b5818aae80c",
     "web/infinite-ui/photo-viewer/photo-viewer.css": "3d815e2c621ed4b66bf08f046a2c70f72143a988c76e3680b225d78e9b5e12ce",
     "lesa/lesa-orb.js": "6a402ac87b463eb15f90a97a96dac9680fec955c053d6238d8d818cacae0f26f",
-    "lesa/lesa-orb.css": "c6f9fbb0f93ef48aa015b42f38d12b5e148321f1e7303c4181cf049cca6431c9"
+    "lesa/lesa-orb.css": "c6f9fbb0f93ef48aa015b42f38d12b5e148321f1e7303c4181cf049cca6431c9",
+    "web/connect-mcp/connect-mcp.js": "252733d7d9d590b97001a4eb834fc047d90a194d791591db260da558f5cb62f8",
+    "web/connect-mcp/connect-mcp.css": "7ceb9f1197eb3565e21d6a60efa5d9ae349bbcac97ba267062fcb8dc68176bc0"
   }
 }
