@@ -54,6 +54,18 @@
       geom = { Vflat, Vsph, F0, F80, sample };
       return geom;
     };
+    const syncSize = st => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const cssSize = Math.round(st.cv.getBoundingClientRect().width) || 18;
+      const px = Math.round(cssSize * dpr);
+      if (st.cv.width !== px || st.cv.height !== px || st.dpr !== dpr) {
+        st.cv.width = px;
+        st.cv.height = px;
+        st.dpr = dpr;
+        return true;
+      }
+      return false;
+    };
     const ensureState = btn => {
       let st = states.get(btn);
       if (st) return st;
@@ -64,12 +76,10 @@
         cv.setAttribute('aria-hidden', 'true');
         btn.appendChild(cv);
       }
-      const dpr = Math.min(window.devicePixelRatio || 1, 3);
-      cv.width = 18 * dpr;
-      cv.height = 18 * dpr;
       const ctx = cv.getContext('2d');
       if (!ctx) return null;
-      st = { btn, mode: 'off', ax: 0.42, ay: 0, vx: 0, vy: 0.36, morph: 0, push: 0, raf: 0, last: 0, start: 0, drainAt: 0, settleAt: 0, paneFade: 1, faces: 0, cv, ctx, dpr };
+      st = { btn, mode: 'off', ax: 0.42, ay: 0, vx: 0, vy: 0.36, morph: 0, push: 0, raf: 0, last: 0, start: 0, drainAt: 0, settleAt: 0, paneFade: 1, faces: 0, cv, ctx, dpr: 0 };
+      syncSize(st);
       states.set(btn, st);
       return st;
     };
@@ -255,10 +265,17 @@
       if (mq.addEventListener) mq.addEventListener('change', onReducedChange);
       else if (mq.addListener) mq.addListener(onReducedChange);
     }
+    window.addEventListener('resize', () => {
+      states.forEach(st => {
+        if (st.mode === 'off') return;
+        if (syncSize(st) && st.mode === 'on' && !st.raf) render(st, performance.now());
+      });
+    }, { passive: true });
     return {
       turnOn(btn) {
         const st = ensureState(btn);
         if (!st) return;
+        syncSize(st);
         st.mode = 'on';
         st.drainAt = 0;
         st.settleAt = 0;
@@ -282,6 +299,7 @@
       turnOff(btn) {
         const st = states.get(btn);
         if (!st || !btn.classList.contains('is-orb')) return;
+        syncSize(st);
         if (reduced()) { finishOff(btn, st); return; }
         st.mode = 'off-spin';
         st.start = performance.now();
