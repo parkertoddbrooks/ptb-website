@@ -1,0 +1,178 @@
+{
+  "about": "Relationships that are explicit only in the notebook's writing, not in its structured credits. Each one quotes the sentence it comes from and names the entry that holds it. scripts/build-graph-claude-opus-5-5.mjs reads this file with js/content.js and data/tracklists.json and writes graph.json beside it. Everything else in the graph is derived from the site's data.",
+  "kinds": {
+    "group": [
+      "Les Blanks",
+      "Muso",
+      "Le Switch",
+      "Plastiscines",
+      "Kruder & Dorfmeister",
+      "Drükenfit"
+    ],
+    "company": [
+      "Rich-in-Craft",
+      "Feral House",
+      "WIP Computer",
+      "the Associated Press",
+      "RTFX Management"
+    ],
+    "ai": [
+      "Claude Code",
+      "Claude Code (Opus 4.6)",
+      "Lēsa",
+      "Gemini 4 Neon"
+    ]
+  },
+  "aliases": {
+    "Ostgut": "Ostgut Ton",
+    "Lēsa (OpenClaw)": "Lēsa",
+    "Lēsa, Parker’s OpenClaw agent": "Lēsa",
+    "Claude Code (Opus 4.6)": "Claude Code",
+    "Gemini Neon": "Gemini 4 Neon"
+  },
+  "notPeople": [
+    "Unknown Artist",
+    "Photographer unknown",
+    "Parker Todd Brooks"
+  ],
+  "links": [
+    {
+      "from": "Tiffani Anne Williams",
+      "verb": "co-founded",
+      "to": "Rich-in-Craft",
+      "source": {
+        "entry": "Rich-in-Craft: Folie à Deux",
+        "section": "fashion",
+        "quote": "the company Tiffani Anne Williams and I started in Los Angeles to bring craftsmanship and art together"
+      }
+    },
+    {
+      "from": "Parker Todd Brooks",
+      "verb": "co-founded",
+      "to": "Rich-in-Craft",
+      "source": {
+        "entry": "Rich-in-Craft: Folie à Deux",
+        "section": "fashion",
+        "quote": "the company Tiffani Anne Williams and I started in Los Angeles"
+      }
+    },
+    {
+      "from": "Rich-in-Craft",
+      "verb": "first piece",
+      "to": "Rich-in-Craft: Folie à Deux",
+      "toSection": "fashion",
+      "source": {
+        "entry": "Rich-in-Craft: Folie à Deux",
+        "section": "fashion",
+        "quote": "The Folie à Deux was the first piece from Rich-in-Craft"
+      }
+    },
+    {
+      "from": "Rich-in-Craft",
+      "fromSection": "design",
+      "fromIsEntry": true,
+      "verb": "branding for",
+      "to": "Rich-in-Craft",
+      "source": {
+        "entry": "Rich-in-Craft",
+        "section": "design",
+        "quote": "Rich-in-Craft · Branding · Art direction, design, packaging"
+      }
+    },
+    {
+      "from": "Parker Todd Brooks",
+      "verb": "played bass in",
+      "to": "Muso",
+      "source": {
+        "entry": "Recording “Transmute”",
+        "section": "filmography",
+        "quote": "Self (Muso, bass)"
+      }
+    },
+    {
+      "from": "Parker Todd Brooks",
+      "verb": "played bass in",
+      "to": "Les Blanks",
+      "source": {
+        "entry": "Straw Man (Official Video)",
+        "section": "filmography",
+        "quote": "Self (Les Blanks, bass)"
+      }
+    },
+    {
+      "from": "Les Blanks",
+      "verb": "formerly",
+      "to": "Muso",
+      "source": {
+        "entry": "The Tonight Show with Jay Leno",
+        "section": "filmography",
+        "quote": "Self (Les Blanks, formerly Muso, bass)"
+      }
+    },
+    {
+      "from": "CLVR",
+      "verb": "handoff system became",
+      "to": "CONSTRUCT",
+      "source": {
+        "entry": "CLVR",
+        "page": "tech",
+        "quote": "That handoff system became CONSTRUCT."
+      }
+    },
+    {
+      "from": "CONSTRUCT",
+      "verb": "grew into",
+      "to": "Memory Crystal",
+      "source": {
+        "entry": "CLVR",
+        "page": "tech",
+        "quote": "That work grew into Memory Crystal, so I could carry my history from one AI tool to another"
+      }
+    },
+    {
+      "from": "CONSTRUCT",
+      "verb": "grew into",
+      "to": "LDM OS",
+      "source": {
+        "entry": "CLVR",
+        "page": "tech",
+        "quote": "and LDM OS, so those tools could share memory and work together"
+      }
+    },
+    {
+      "from": "RUN",
+      "verb": "practice became",
+      "to": "CONSTRUCT",
+      "source": {
+        "entry": "CONSTRUCT",
+        "page": "tech",
+        "quote": "When I built RUN, I turned that practice into a set of tools I could use across my Swift projects. That became CONSTRUCT."
+      }
+    },
+    {
+      "from": "LDM OS",
+      "verb": "runs underneath",
+      "to": "Kaleidoscope",
+      "source": {
+        "entry": "WIP Computer",
+        "page": "tech",
+        "quote": "LDM OS runs underneath both Kaleidoscope, our app, and Aptik, our first hardware device."
+      }
+    },
+    {
+      "from": "Lēsa",
+      "verb": "the AI inside",
+      "to": "Kaleidoscope",
+      "source": {
+        "entry": "Kaleidoscope",
+        "page": "tech",
+        "quote": "Lēsa is the AI inside it."
+      }
+    }
+  ],
+  "mentionStop": [
+    "unknown",
+    "Between",
+    "Adam"
+  ]
+}

@@ -1,0 +1,40 @@
+# Parker Todd Brooks
+
+> A notebook by Parker Todd Brooks: a personal, chronological archive of writing, music, film, technology and research.
+
+## What you can do here
+
+- Read it: [index.md](https://parkertoddbrooks.com/index.md), the whole site as Markdown.
+- Discover it: [api](https://parkertoddbrooks.com/api) (JSON), [sitemap.md](https://parkertoddbrooks.com/sitemap.md), [skills.md](https://parkertoddbrooks.com/skills.md), and [rss.xml](https://parkertoddbrooks.com/rss.xml).
+- Talk to it: connect to the read-only Streamable HTTP MCP endpoint at [https://parkertoddbrooks.com/mcp](https://parkertoddbrooks.com/mcp), or inspect the JSON datasets in [/data](https://parkertoddbrooks.com/data/tracklists.json).
+- Rebuild any part of it: [colophon.md](https://parkertoddbrooks.com/colophon.md) says what each feature does, how it works and where the code is. The website itself is MIT ([LICENSE](https://github.com/parkertoddbrooks/ptb-website/blob/main/LICENSE); see [License](https://parkertoddbrooks.com/#license) for the full license structure); Parker's work on it (imagery, art, writing, music) is copyright, all rights reserved.
+
+## Archive
+
+- [Full archive in Markdown](https://parkertoddbrooks.com/index.md): every piece on the site, with dates, types and links
+- [MCP server](https://parkertoddbrooks.com/mcp): read-only Streamable HTTP endpoint to search and read the archive and Network Graph
+- [JSON discovery document](https://parkertoddbrooks.com/api): formats, discovery URLs, MCP metadata, sections, datasets, and skills
+- [Markdown discovery index](https://parkertoddbrooks.com/sitemap.md): compact index of every section and entry
+- [Skills and guides](https://parkertoddbrooks.com/skills.md): reusable MIT-licensed Dev Kit components and site setup guides
+- [RSS feed](https://parkertoddbrooks.com/rss.xml): chronological RSS 2.0 feed of dated writing, podcasts, playlists, and projects
+- [Colophon](https://parkertoddbrooks.com/colophon.md): every feature of the site, what it does and how it's built
+- [Playlist tracklists](https://parkertoddbrooks.com/data/tracklists.json): every track of every playlist on the site (JSON), made by [fetch-tracklists.mjs](https://github.com/wipcomputer/wip-dev-kit/blob/main/network-graph/reference/example-site/scripts/fetch-tracklists.mjs)
+- [Notes on the playlists](https://parkertoddbrooks.com/data/tracklists-notes.md): what the tracklists show, read across all of them
+- [Playlist stats](https://parkertoddbrooks.com/data/playlist-stats.json): top artists, labels, songs, genres, eras, year by year, and each playlist's own numbers (JSON; page at https://parkertoddbrooks.com/#playlist-insights)
+
+## How to access this site via MCP
+
+- Endpoint: https://parkertoddbrooks.com/mcp (read-only, no authentication, Streamable HTTP)
+- Protocol versions: 2026-07-28, 2025-11-25, 2025-06-18, 2025-03-26
+- Required HTTP headers: `Content-Type: application/json` and `Accept: application/json, text/event-stream`
+- Discover capabilities with `server/discover` (2026-07-28) or `initialize` (2025-11-25), then `tools/list` or `resources/list`.
+- Tools: search, get_entry, list_entries, related, connection
+- Resource template: `entry://parkertoddbrooks.com/{id}` (Markdown)
+
+## Sections
+
+- [Written & Spoken Words](https://parkertoddbrooks.com/#blog)
+- [Selected Works](https://parkertoddbrooks.com/#works)
+- [Technology & Research](https://parkertoddbrooks.com/#tech)
+- [Playlists](https://parkertoddbrooks.com/#playlists)
+- [Profile](https://parkertoddbrooks.com/#profile)

@@ -1,0 +1,143 @@
+/* =========================================================
+ * parkertoddbrooks.com — B&W tokens
+ * Forked from WIP Design System, desaturated for an artist site.
+ * Chrome stays monochrome. Photographs may carry color.
+ * ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* ---------- Color (B&W) ---------- */
+  --bg:            #ffffff;
+  --surface:       #fafafa;
+  --surface-2:     #f4f4f3;
+  --fg:            #111111;
+  --fg-heading:    #000000;
+  --fg-muted:      #777777;
+  --fg-faint:      #aaaaaa;
+  --border:        #e6e6e6;
+  --border-strong: #cccccc;
+  --accent:        #000000;
+  --accent-fg:     #ffffff;
+  --scrim:         rgba(0, 0, 0, 0.92);
+
+  /* ---------- Spacing ---------- */
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3:  12px;
+  --s-4:  16px;
+  --s-5:  20px;
+  --s-6:  32px;
+  --s-7:  48px;
+  --s-8:  64px;
+  --s-9:  96px;
+  --s-10: 128px;
+
+  /* ---------- Radii ---------- */
+  --radius-sm:   0px;
+  --radius-md:   0px;
+  --radius-lg:   0px;
+  --radius-pill: 999px;
+
+  /* ---------- Fonts ---------- */
+  --font-sans:    "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-serif:   "Instrument Serif", "Libre Baskerville", Georgia, serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+  /* ---------- Type ramp ---------- */
+  --type-display:  clamp(3rem, 7vw, 6.5rem);
+  --type-h1:       clamp(2rem, 3.5vw, 3rem);
+  --type-h2:       1.5rem;
+  --type-h3:       1.125rem;
+  --type-body:     1.1rem;
+  --type-small:    0.9625rem;
+  --type-mono:     0.9rem;
+  --type-caption:  0.75rem;
+
+  --lh-display:  1.0;
+  --lh-heading:  1.15;
+  --lh-body:     1.65;
+  --lh-tight:    1.3;
+
+  --track-display: -0.04em;
+  --track-h1:      -0.025em;
+  --track-h2:      -0.02em;
+  --track-h3:      -0.01em;
+  --track-caption:  0.08em;
+  --track-mono:     0.02em;
+
+  /* ---------- Layout ---------- */
+  --content-max:   1280px;
+  --reading-max:    640px;
+
+  /* ---------- Motion ---------- */
+  --t-fast:  150ms;
+  --t-base:  220ms;
+  --t-slow:  320ms;
+  --ease:    cubic-bezier(.77, 0, .175, 1);
+}
+
+[data-theme="dark"] {
+  --bg:            #0a0a0a;
+  --surface:       #111111;
+  --surface-2:     #161616;
+  --fg:            #e8e8e8;
+  --fg-heading:    #ffffff;
+  --fg-muted:      #888888;
+  --fg-faint:      #555555;
+  --border:        #1f1f1f;
+  --border-strong: #333333;
+  --accent:        #ffffff;
+  --accent-fg:     #000000;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+/* Never fake a bold. Instrument Serif has one weight, regular; headings default to bold, and Safari fakes it by drawing
+   each letter several times, slightly apart. On a Retina screen that blends; on a standard monitor it shows as doubled,
+   striped letters. Every other weight the site uses (Inter Tight, JetBrains Mono, 400–800) is real, so nothing else changes. */
+html { font-synthesis-weight: none; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity var(--t-base) var(--ease);
+}
+a:hover { opacity: 0.55; }
+
+img, svg { display: block; max-width: 100%; }
+.plate-frame img.plate-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+::selection { background: #000; color: #fff; }
+[data-theme="dark"] ::selection { background: #fff; color: #000; }
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono);
+  letter-spacing: var(--track-mono);
+}
+.serif { font-family: var(--font-serif); font-weight: 400; }
+.caption {
+  font-family: var(--font-mono);
+  font-size: var(--type-caption);
+  letter-spacing: var(--track-caption);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

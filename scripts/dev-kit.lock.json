@@ -1,0 +1,20 @@
+{
+  "revision": "snapshot",
+  "files": {
+    "web/generated-files/check-generated.mjs": "a7be206c303e88edbb0bb8fc093077196f149bef2b3b5030f91a6ca48574d625",
+    "web-mcp/server/agent-surfaces.mjs": "dec4b1ee4f151576cf48ca29b58626345b937e7912e4384cd0240d2f6dd5ab82",
+    "web/type-size/type-size.css": "81f919b73e63a424fe5cf2de5a7506b382aad0246d56b8d25e24da0159efe0e1",
+    "web/highlight-to-share/highlight-to-share.js": "624e8f3960c565278daaa4bfab7ea67bf65f371e871121b87d77f7dc3a3ef9f6",
+    "network-graph/network-graph.js": "c304eebe788f53ef657066b98ccb24614993e305f3cbed3559fbe8463ecaf70f",
+    "apple/tools/web-player/player/aptik-player.js": "7f492cac3be81cd5a76d43beea25ac4b3ff88cc3782610521bd741b2068bdd2e",
+    "apple/tools/web-player/player/aptik-player.css": "910a9568549cca82595dda159d134015b4ab4681ef75d069ac1507570fc51bce",
+    "web/gallery-badge/gallery-badge.js": "d72923c335424a68b2a06abc9410ab7fd71ba08f8a2ca1fde3fbfc1b6ddaf732",
+    "web/gallery-badge/gallery-badge.css": "172180516b79930ccbe0658615c4ab3ec3f0bc4043b82752b5dc465ddf48ecc5",
+    "web/infinite-ui/gestures/gestures.js": "9a2c4df7e108566174aab8e4debe03df29cc79450cec1ab1aecccdad1ef92638",
+    "web/infinite-ui/gestures/gestures.css": "c79e30b5f894404d17c770c820902a454c72834ba3a643ce28c26f8302d42bd6",
+    "web/infinite-ui/photo-viewer/photo-viewer.js": "c7f8736400d9490d4b72eeb75deead80e98211f0bfaae1d2e1ac9b5818aae80c",
+    "web/infinite-ui/photo-viewer/photo-viewer.css": "3d815e2c621ed4b66bf08f046a2c70f72143a988c76e3680b225d78e9b5e12ce",
+    "lesa/lesa-orb.js": "6a402ac87b463eb15f90a97a96dac9680fec955c053d6238d8d818cacae0f26f",
+    "lesa/lesa-orb.css": "c6f9fbb0f93ef48aa015b42f38d12b5e148321f1e7303c4181cf049cca6431c9"
+  }
+}
