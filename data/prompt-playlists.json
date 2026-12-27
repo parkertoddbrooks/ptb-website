@@ -1,0 +1,1074 @@
+{
+ "about": "Prompt playlists on the site, resolved against Apple's public catalog by scripts/resolve-prompt-playlists.mjs.",
+ "resolved": "2026-12-03",
+ "playlists": {
+  "every-record": {
+   "prompt": "Every record by Kelly Lee Owens, sorted by single, EP, LP and live album, ending with any of her tracks from DJ mixes, but not the whole DJ mixes.",
+   "version": 2,
+   "since": "2026-12-03",
+   "read": {
+    "artists": [
+     {
+      "name": "Kelly Lee Owens",
+      "id": "684211177"
+     }
+    ],
+    "groups": [
+     "Single",
+     "EP",
+     "LP",
+     "Live"
+    ],
+    "mixTracks": true,
+    "skip": [
+     "whole DJ mixes",
+     "guest appearances"
+    ],
+    "sort": "newest"
+   },
+   "considered": 44,
+   "items": [
+    {
+     "id": 1841947493,
+     "group": "Single",
+     "title": "132 TECHNO",
+     "artist": "Kelly Lee Owens",
+     "released": "2025-10-30",
+     "tracks": 2,
+     "url": "https://music.apple.com/us/album/132-techno-single/1841947493",
+     "songs": [
+      {
+       "title": "132 TECHNO",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/132-techno/1841947493"
+      },
+      {
+       "title": "ASCEND",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/ascend/1841947493"
+      }
+     ]
+    },
+    {
+     "id": 1801825424,
+     "group": "Single",
+     "title": "Sunshine (Miso Extra remix)",
+     "artist": "Kelly Lee Owens",
+     "released": "2025-04-17",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/sunshine-miso-extra-remix-single/1801825424",
+     "songs": [
+      {
+       "title": "Sunshine (Miso Extra remix)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/sunshine-miso-extra-remix/1801825424"
+      }
+     ]
+    },
+    {
+     "id": 1802659014,
+     "group": "Single",
+     "title": "Rise (Or:la remix)",
+     "artist": "Kelly Lee Owens",
+     "released": "2025-03-28",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/rise-or-la-remix-single/1802659014",
+     "songs": [
+      {
+       "title": "Rise (Or:la remix)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/rise-or-la-remix/1802659014"
+      }
+     ]
+    },
+    {
+     "id": 1799230296,
+     "group": "Single",
+     "title": "Dreamstate (yunè pinku remix)",
+     "artist": "Kelly Lee Owens",
+     "released": "2025-03-13",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/dreamstate-yun%C3%A8-pinku-remix-single/1799230296",
+     "songs": [
+      {
+       "title": "Dreamstate (yunè pinku remix)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/dreamstate-yun%C3%A8-pinku-remix/1799230296"
+      }
+     ]
+    },
+    {
+     "id": 1775750046,
+     "group": "Single",
+     "title": "Higher (dh2 remixes)",
+     "artist": "Kelly Lee Owens",
+     "released": "2024-11-15",
+     "tracks": 3,
+     "url": "https://music.apple.com/us/album/higher-dh2-remixes-single/1775750046",
+     "songs": [
+      {
+       "title": "Higher (Oscar Farrell Remix)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/higher-oscar-farrell-remix/1775750046"
+      },
+      {
+       "title": "Higher (George Daniel Remix)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/higher-george-daniel-remix/1775750046"
+      },
+      {
+       "title": "Higher",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/higher/1775750046"
+      }
+     ]
+    },
+    {
+     "id": 1680074946,
+     "group": "Single",
+     "title": "Richter: SLEEP: Tranquility Base (Kelly Lee Owens Remix)",
+     "artist": "Kelly Lee Owens, Max Richter, Ben Russell, Yuki Numata Resnick, Caleb Burhans, Clarice Jensen & Brian Snow",
+     "released": "2023-04-14",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/richter-sleep-tranquility-base-kelly-lee-owens-remix/1680074946",
+     "songs": [
+      {
+       "title": "SLEEP: Tranquility Base (Kelly Lee Owens Remix)",
+       "artist": "Kelly Lee Owens, Max Richter, Ben Russell, Yuki Numata Resnick, Caleb Burhans, Clarice Jensen & Brian Snow",
+       "url": "https://music.apple.com/us/album/sleep-tranquility-base-kelly-lee-owens-remix/1680074946"
+      }
+     ]
+    },
+    {
+     "id": 1642752688,
+     "group": "Single",
+     "title": "To Feel Again / Trois",
+     "artist": "Jon Hopkins, Kelly Lee Owens, Sultan + Shepard & Jerro",
+     "released": "2022-09-29",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/to-feel-again-trois-single/1642752688",
+     "songs": [
+      {
+       "title": "To Feel Again / Trois",
+       "artist": "Jon Hopkins, Kelly Lee Owens, Sultan + Shepard & Jerro",
+       "url": "https://music.apple.com/us/album/to-feel-again-trois/1642752688"
+      }
+     ]
+    },
+    {
+     "id": 1637376396,
+     "group": "Single",
+     "title": "Spirographs",
+     "artist": "Fyfe, Iskra Strings & Kelly Lee Owens",
+     "released": "2022-08-18",
+     "tracks": 2,
+     "url": "https://music.apple.com/us/album/spirographs-single/1637376396",
+     "songs": [
+      {
+       "title": "Spirographs (Beatless Mix)",
+       "artist": "Fyfe, Iskra Strings & Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/spirographs-beatless-mix/1637376396"
+      },
+      {
+       "title": "Spirographs (Radio Edit)",
+       "artist": "Fyfe, Iskra Strings & Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/spirographs-radio-edit/1637376396"
+      }
+     ]
+    },
+    {
+     "id": 1841969625,
+     "group": "Single",
+     "title": "One",
+     "artist": "Kelly Lee Owens",
+     "released": "2022-04-26",
+     "tracks": 3,
+     "url": "https://music.apple.com/us/album/one-single/1841969625",
+     "songs": [
+      {
+       "title": "One",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/one/1841969625"
+      },
+      {
+       "title": "Sonic 8",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/sonic-8/1841969625"
+      },
+      {
+       "title": "Olga",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/olga/1841969625"
+      }
+     ]
+    },
+    {
+     "id": 1841968975,
+     "group": "Single",
+     "title": "Sonic 8 / Olga",
+     "artist": "Kelly Lee Owens",
+     "released": "2022-03-30",
+     "tracks": 2,
+     "url": "https://music.apple.com/us/album/sonic-8-olga-single/1841968975",
+     "songs": [
+      {
+       "title": "Sonic 8",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/sonic-8/1841968975"
+      },
+      {
+       "title": "Olga",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/olga/1841968975"
+      }
+     ]
+    },
+    {
+     "id": 1592096941,
+     "group": "Single",
+     "title": "Unity – The Official FIFA Women’s World Cup 2023™",
+     "artist": "Kelly Lee Owens",
+     "released": "2021-10-28",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/unity-the-official-fifa-womens-world-cup-2023-single/1592096941",
+     "songs": [
+      {
+       "title": "Unity – The Official FIFA Women’s World Cup 2023™",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/unity-the-official-fifa-womens-world-cup-2023/1592096941"
+      }
+     ]
+    },
+    {
+     "id": 1841966739,
+     "group": "Single",
+     "title": "Re-Wild (Breaka Remix)",
+     "artist": "Kelly Lee Owens",
+     "released": "2021-05-18",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/re-wild-breaka-remix-single/1841966739",
+     "songs": [
+      {
+       "title": "Re-Wild (Breaka Remix)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/re-wild-breaka-remix/1841966739"
+      }
+     ]
+    },
+    {
+     "id": 1841966573,
+     "group": "Single",
+     "title": "Wake-Up (Loraine James Remix)",
+     "artist": "Kelly Lee Owens",
+     "released": "2021-05-05",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/wake-up-loraine-james-remix-single/1841966573",
+     "songs": [
+      {
+       "title": "Wake-Up (Loraine James Remix)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/wake-up-loraine-james-remix/1841966573"
+      }
+     ]
+    },
+    {
+     "id": 1539647946,
+     "group": "Single",
+     "title": "Jeanette (Edit)",
+     "artist": "Kelly Lee Owens",
+     "released": "2020-12-04",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/jeanette-edit-single/1539647946",
+     "songs": [
+      {
+       "title": "Jeanette (Edit)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/jeanette-edit/1539647946"
+      }
+     ]
+    },
+    {
+     "id": 1523013434,
+     "group": "Single",
+     "title": "Melt! (Coby Sey Rework)",
+     "artist": "Kelly Lee Owens",
+     "released": "2020-07-22",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/melt-coby-sey-rework-single/1523013434",
+     "songs": [
+      {
+       "title": "Melt! (Coby Sey Rework)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/melt-coby-sey-rework/1523013434"
+      }
+     ]
+    },
+    {
+     "id": 1841952751,
+     "group": "Single",
+     "title": "Night",
+     "artist": "Kelly Lee Owens",
+     "released": "2020-04-22",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/night-single/1841952751",
+     "songs": [
+      {
+       "title": "Night",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/night/1841952751"
+      }
+     ]
+    },
+    {
+     "id": 1841951852,
+     "group": "Single",
+     "title": "Melt!",
+     "artist": "Kelly Lee Owens",
+     "released": "2020-02-25",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/melt-single/1841951852",
+     "songs": [
+      {
+       "title": "Melt!",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/melt/1841951852"
+      }
+     ]
+    },
+    {
+     "id": 1485554579,
+     "group": "Single",
+     "title": "Luminous Spaces",
+     "artist": "Jon Hopkins & Kelly Lee Owens",
+     "released": "2019-11-29",
+     "tracks": 2,
+     "url": "https://music.apple.com/us/album/luminous-spaces-single/1485554579",
+     "songs": [
+      {
+       "title": "Luminous Spaces",
+       "artist": "Jon Hopkins & Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/luminous-spaces/1485554579"
+      },
+      {
+       "title": "Luminous Spaces (Edit)",
+       "artist": "Jon Hopkins & Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/luminous-spaces-edit/1485554579"
+      }
+     ]
+    },
+    {
+     "id": 1499171841,
+     "group": "Single",
+     "title": "Let It Go / Omen",
+     "artist": "Kelly Lee Owens",
+     "released": "2019-05-09",
+     "tracks": 2,
+     "url": "https://music.apple.com/us/album/let-it-go-omen-single/1499171841",
+     "songs": [
+      {
+       "title": "Let It Go",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/let-it-go/1499171841"
+      },
+      {
+       "title": "Omen",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/omen/1499171841"
+      }
+     ]
+    },
+    {
+     "id": 1499110188,
+     "group": "Single",
+     "title": "More Than a Woman",
+     "artist": "Kelly Lee Owens",
+     "released": "2017-11-08",
+     "tracks": 2,
+     "url": "https://music.apple.com/us/album/more-than-a-woman-single/1499110188",
+     "songs": [
+      {
+       "title": "More Than a Woman",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/more-than-a-woman/1499110188"
+      },
+      {
+       "title": "More Than a Woman (KLO Remix)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/more-than-a-woman-klo-remix/1499110188"
+      }
+     ]
+    },
+    {
+     "id": 1499185349,
+     "group": "Single",
+     "title": "Lucid",
+     "artist": "Kelly Lee Owens",
+     "released": "2017-02-09",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/lucid-single/1499185349",
+     "songs": [
+      {
+       "title": "Lucid",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/lucid/1499185349"
+      }
+     ]
+    },
+    {
+     "id": 1499158285,
+     "group": "Single",
+     "title": "Anxi.",
+     "artist": "Kelly Lee Owens",
+     "released": "2017-01-20",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/anxi-single/1499158285",
+     "songs": [
+      {
+       "title": "Anxi.",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/anxi/1499158285"
+      }
+     ]
+    },
+    {
+     "id": 1499157578,
+     "group": "Single",
+     "title": "Cbm",
+     "artist": "Kelly Lee Owens",
+     "released": "2016-09-08",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/cbm-single/1499157578",
+     "songs": [
+      {
+       "title": "Cbm",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/cbm/1499157578"
+      }
+     ]
+    },
+    {
+     "id": 1840270978,
+     "group": "EP",
+     "title": "KELLY",
+     "artist": "Kelly Lee Owens",
+     "released": "2025-11-21",
+     "tracks": 4,
+     "url": "https://music.apple.com/us/album/kelly-ep/1840270978",
+     "songs": [
+      {
+       "title": "ASCEND",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/ascend/1840270978"
+      },
+      {
+       "title": "132 TECHNO",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/132-techno/1840270978"
+      },
+      {
+       "title": "DESCEND",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/descend/1840270978"
+      },
+      {
+       "title": "LOSE YOUR HEAD",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/lose-your-head/1840270978"
+      }
+     ]
+    },
+    {
+     "id": 1652509922,
+     "group": "EP",
+     "title": "LP.8.2",
+     "artist": "Kelly Lee Owens",
+     "released": "2023-02-10",
+     "tracks": 4,
+     "url": "https://music.apple.com/us/album/lp-8-2-ep/1652509922",
+     "songs": [
+      {
+       "title": "Rituals",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/rituals/1652509922"
+      },
+      {
+       "title": "Moebius",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/moebius/1652509922"
+      },
+      {
+       "title": "The First Song",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/the-first-song/1652509922"
+      },
+      {
+       "title": "Find Our Way",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/find-our-way/1652509922"
+      }
+     ]
+    },
+    {
+     "id": 1516028205,
+     "group": "EP",
+     "title": "On",
+     "artist": "Kelly Lee Owens",
+     "released": "2020-06-24",
+     "tracks": 4,
+     "url": "https://music.apple.com/us/album/on-ep/1516028205",
+     "songs": [
+      {
+       "title": "On",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/on/1516028205"
+      },
+      {
+       "title": "On (Edit)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/on-edit/1516028205"
+      },
+      {
+       "title": "Night",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/night/1516028205"
+      },
+      {
+       "title": "Melt!",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/melt/1516028205"
+      }
+     ]
+    },
+    {
+     "id": 1499185677,
+     "group": "EP",
+     "title": "Bird",
+     "artist": "Kelly Lee Owens",
+     "released": "2018-06-29",
+     "tracks": 3,
+     "url": "https://music.apple.com/us/album/bird/1499185677",
+     "songs": [
+      {
+       "title": "Bird (Prins Thomas Diskomiks DJ Edit)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/bird-prins-thomas-diskomiks-dj-edit/1499185677"
+      },
+      {
+       "title": "Bird",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/bird/1499185677"
+      },
+      {
+       "title": "Bird (Prins Thomas Diskomiks)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/bird-prins-thomas-diskomiks/1499185677"
+      }
+     ]
+    },
+    {
+     "id": 1499185320,
+     "group": "EP",
+     "title": "Bird (Prins Thomas Diskomiks)",
+     "artist": "Kelly Lee Owens",
+     "released": "2018-06-29",
+     "tracks": 1,
+     "url": "https://music.apple.com/us/album/bird-prins-thomas-diskomiks-ep/1499185320",
+     "songs": [
+      {
+       "title": "Bird (Prins Thomas Diskomiks)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/bird-prins-thomas-diskomiks/1499185320"
+      }
+     ]
+    },
+    {
+     "id": 1499159930,
+     "group": "EP",
+     "title": "Oleic",
+     "artist": "Kelly Lee Owens",
+     "released": "2016-10-21",
+     "tracks": 4,
+     "url": "https://music.apple.com/us/album/oleic-ep/1499159930",
+     "songs": [
+      {
+       "title": "Cbm",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/cbm/1499159930"
+      },
+      {
+       "title": "Oleic",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/oleic/1499159930"
+      },
+      {
+       "title": "Kingsize (Kelly Lee Owens Rework)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/kingsize-kelly-lee-owens-rework/1499159930"
+      },
+      {
+       "title": "Elliptic",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/elliptic/1499159930"
+      }
+     ]
+    },
+    {
+     "id": 1756465867,
+     "group": "LP",
+     "title": "Dreamstate",
+     "artist": "Kelly Lee Owens",
+     "released": "2024-10-18",
+     "tracks": 10,
+     "url": "https://music.apple.com/us/album/dreamstate/1756465867",
+     "songs": [
+      {
+       "title": "Dark Angel",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/dark-angel/1756465867"
+      },
+      {
+       "title": "Dreamstate",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/dreamstate/1756465867"
+      },
+      {
+       "title": "Love You Got",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/love-you-got/1756465867"
+      },
+      {
+       "title": "Higher",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/higher/1756465867"
+      },
+      {
+       "title": "Rise",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/rise/1756465867"
+      },
+      {
+       "title": "Ballad (In The End)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/ballad-in-the-end/1756465867"
+      },
+      {
+       "title": "Sunshine",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/sunshine/1756465867"
+      },
+      {
+       "title": "Air",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/air/1756465867"
+      },
+      {
+       "title": "Time To",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/time-to/1756465867"
+      },
+      {
+       "title": "Trust and Desire",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/trust-and-desire/1756465867"
+      }
+     ]
+    },
+    {
+     "id": 1612051864,
+     "group": "LP",
+     "title": "LP.8",
+     "artist": "Kelly Lee Owens",
+     "released": "2022-04-29",
+     "tracks": 9,
+     "url": "https://music.apple.com/us/album/lp-8/1612051864",
+     "songs": [
+      {
+       "title": "Release",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/release/1612051864"
+      },
+      {
+       "title": "Voice",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/voice/1612051864"
+      },
+      {
+       "title": "Anadlu",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/anadlu/1612051864"
+      },
+      {
+       "title": "S.O (2)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/s-o-2/1612051864"
+      },
+      {
+       "title": "Olga",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/olga/1612051864"
+      },
+      {
+       "title": "Nana Piano",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/nana-piano/1612051864"
+      },
+      {
+       "title": "Quickening",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/quickening/1612051864"
+      },
+      {
+       "title": "One",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/one/1612051864"
+      },
+      {
+       "title": "Sonic 8",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/sonic-8/1612051864"
+      }
+     ]
+    },
+    {
+     "id": 1562412530,
+     "group": "LP",
+     "title": "Inner Song Remix Series",
+     "artist": "Kelly Lee Owens",
+     "released": "2021-05-28",
+     "tracks": 7,
+     "url": "https://music.apple.com/us/album/inner-song-remix-series/1562412530",
+     "songs": [
+      {
+       "title": "Re-Wild (Breaka Remix)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/re-wild-breaka-remix/1562412530"
+      },
+      {
+       "title": "Wake-Up (Loraine James Remix)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/wake-up-loraine-james-remix/1562412530"
+      },
+      {
+       "title": "On (Elkka Remix)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/on-elkka-remix/1562412530"
+      },
+      {
+       "title": "Night (Roza Terenzi Remix)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/night-roza-terenzi-remix/1562412530"
+      },
+      {
+       "title": "L.I.N.E. (Yazzus Remix)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/l-i-n-e-yazzus-remix/1562412530"
+      },
+      {
+       "title": "Corner of My Sky (Coby Sey Remix) [feat. John Cale]",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/corner-of-my-sky-coby-sey-remix-feat-john-cale/1562412530"
+      },
+      {
+       "title": "Jeanette (Haider Remix)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/jeanette-haider-remix/1562412530"
+      }
+     ]
+    },
+    {
+     "id": 1497732972,
+     "group": "LP",
+     "title": "Inner Song",
+     "artist": "Kelly Lee Owens",
+     "released": "2020-08-28",
+     "tracks": 10,
+     "url": "https://music.apple.com/us/album/inner-song/1497732972",
+     "songs": [
+      {
+       "title": "Arpeggi",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/arpeggi/1497732972"
+      },
+      {
+       "title": "On",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/on/1497732972"
+      },
+      {
+       "title": "Melt!",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/melt/1497732972"
+      },
+      {
+       "title": "Re-Wild",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/re-wild/1497732972"
+      },
+      {
+       "title": "Jeanette",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/jeanette/1497732972"
+      },
+      {
+       "title": "L.I.N.E.",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/l-i-n-e/1497732972"
+      },
+      {
+       "title": "Corner of My Sky (feat. John Cale)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/corner-of-my-sky-feat-john-cale/1497732972"
+      },
+      {
+       "title": "Night",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/night/1497732972"
+      },
+      {
+       "title": "Flow",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/flow/1497732972"
+      },
+      {
+       "title": "Wake-Up",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/wake-up/1497732972"
+      }
+     ]
+    },
+    {
+     "id": 1499173580,
+     "group": "LP",
+     "title": "Kelly Lee Owens (Extended Version)",
+     "artist": "Kelly Lee Owens",
+     "released": "2017-11-24",
+     "tracks": 13,
+     "url": "https://music.apple.com/us/album/kelly-lee-owens-extended-version/1499173580",
+     "songs": [
+      {
+       "title": "S.O",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/s-o/1499173580"
+      },
+      {
+       "title": "Arthur",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/arthur/1499173580"
+      },
+      {
+       "title": "Anxi. (feat. Jenny Hval)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/anxi-feat-jenny-hval/1499173580"
+      },
+      {
+       "title": "Lucid",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/lucid/1499173580"
+      },
+      {
+       "title": "Evolution",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/evolution/1499173580"
+      },
+      {
+       "title": "Bird",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/bird/1499173580"
+      },
+      {
+       "title": "Throwing Lines",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/throwing-lines/1499173580"
+      },
+      {
+       "title": "CBM",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/cbm/1499173580"
+      },
+      {
+       "title": "Keep Walking",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/keep-walking/1499173580"
+      },
+      {
+       "title": "8",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/8/1499173580"
+      },
+      {
+       "title": "Spaces",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/spaces/1499173580"
+      },
+      {
+       "title": "Pull",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/pull/1499173580"
+      },
+      {
+       "title": "1 of 3",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/1-of-3/1499173580"
+      }
+     ]
+    },
+    {
+     "id": 1499159807,
+     "group": "LP",
+     "title": "Kelly Lee Owens",
+     "artist": "Kelly Lee Owens",
+     "released": "2017-03-24",
+     "tracks": 10,
+     "url": "https://music.apple.com/us/album/kelly-lee-owens/1499159807",
+     "songs": [
+      {
+       "title": "S.O",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/s-o/1499159807"
+      },
+      {
+       "title": "Arthur",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/arthur/1499159807"
+      },
+      {
+       "title": "Anxi. (feat. Jenny Hval)",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/anxi-feat-jenny-hval/1499159807"
+      },
+      {
+       "title": "Lucid",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/lucid/1499159807"
+      },
+      {
+       "title": "Evolution",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/evolution/1499159807"
+      },
+      {
+       "title": "Bird",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/bird/1499159807"
+      },
+      {
+       "title": "Throwing Lines",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/throwing-lines/1499159807"
+      },
+      {
+       "title": "CBM",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/cbm/1499159807"
+      },
+      {
+       "title": "Keep Walking",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/keep-walking/1499159807"
+      },
+      {
+       "title": "8",
+       "artist": "Kelly Lee Owens",
+       "url": "https://music.apple.com/us/album/8/1499159807"
+      }
+     ]
+    },
+    {
+     "group": "From DJ mixes",
+     "title": "Love You Got (Club Edit) [Mixed]",
+     "artist": "Kelly Lee Owens",
+     "released": "2025-08-13",
+     "mix": "Chemistry Radio with Kelly Lee Owens, Ep. 4",
+     "url": "https://music.apple.com/us/album/chemistry-radio-with-kelly-lee-owens-ep-4-dj-mix/1828511015"
+    },
+    {
+     "group": "From DJ mixes",
+     "title": "Melt! (Mixed)",
+     "artist": "Kelly Lee Owens",
+     "released": "2025-08-13",
+     "mix": "Chemistry Radio with Kelly Lee Owens, Ep. 4",
+     "url": "https://music.apple.com/us/album/chemistry-radio-with-kelly-lee-owens-ep-4-dj-mix/1828511015"
+    },
+    {
+     "group": "From DJ mixes",
+     "title": "Sunshine (Club Edit) [Mixed]",
+     "artist": "Kelly Lee Owens",
+     "released": "2025-08-13",
+     "mix": "Chemistry Radio with Kelly Lee Owens, Ep. 4",
+     "url": "https://music.apple.com/us/album/chemistry-radio-with-kelly-lee-owens-ep-4-dj-mix/1828511015"
+    },
+    {
+     "group": "From DJ mixes",
+     "title": "Higher (Oscar Farrell Remix) [Mixed]",
+     "artist": "Kelly Lee Owens",
+     "released": "2025-08-13",
+     "mix": "Chemistry Radio with Kelly Lee Owens, Ep. 4",
+     "url": "https://music.apple.com/us/album/chemistry-radio-with-kelly-lee-owens-ep-4-dj-mix/1828511015"
+    },
+    {
+     "group": "From DJ mixes",
+     "title": "Rise (Or:la remix) [Mixed]",
+     "artist": "Kelly Lee Owens",
+     "released": "2025-08-13",
+     "mix": "Chemistry Radio with Kelly Lee Owens, Ep. 4",
+     "url": "https://music.apple.com/us/album/chemistry-radio-with-kelly-lee-owens-ep-4-dj-mix/1828511015"
+    },
+    {
+     "group": "From DJ mixes",
+     "title": "Love You Got (Mixed)",
+     "artist": "Kelly Lee Owens",
+     "released": "2024-10-11",
+     "mix": "Beats In Space 134: Kelly Lee Owens",
+     "url": "https://music.apple.com/us/album/beats-in-space-134-kelly-lee-owens-dj-mix/1769471097"
+    },
+    {
+     "group": "From DJ mixes",
+     "title": "Sunshine (Mixed)",
+     "artist": "Kelly Lee Owens",
+     "released": "2024-10-11",
+     "mix": "Beats In Space 134: Kelly Lee Owens",
+     "url": "https://music.apple.com/us/album/beats-in-space-134-kelly-lee-owens-dj-mix/1769471097"
+    },
+    {
+     "group": "From DJ mixes",
+     "title": "Melt! (Mixed)",
+     "artist": "Kelly Lee Owens",
+     "released": "2024-10-11",
+     "mix": "Beats In Space 134: Kelly Lee Owens",
+     "url": "https://music.apple.com/us/album/beats-in-space-134-kelly-lee-owens-dj-mix/1769471097"
+    },
+    {
+     "group": "From DJ mixes",
+     "title": "Love You Got (Mixed)",
+     "artist": "Kelly Lee Owens",
+     "released": "2024-05-25",
+     "mix": "The Warehouse Project: Kelly Lee Owens, Melbourne, May 25, 2024",
+     "url": "https://music.apple.com/us/album/the-warehouse-project-kelly-lee-owens-melbourne-may/1769296511"
+    },
+    {
+     "group": "From DJ mixes",
+     "title": "Melt! (Mixed)",
+     "artist": "Kelly Lee Owens",
+     "released": "2024-05-25",
+     "mix": "The Warehouse Project: Kelly Lee Owens, Melbourne, May 25, 2024",
+     "url": "https://music.apple.com/us/album/the-warehouse-project-kelly-lee-owens-melbourne-may/1769296511"
+    },
+    {
+     "group": "From DJ mixes",
+     "title": "To Feel Again / Trois (Mixed)",
+     "artist": "Jon Hopkins, Sultan + Shepard, Kelly Lee Owens & Jerro",
+     "released": "2024-05-25",
+     "mix": "The Warehouse Project: Kelly Lee Owens, Melbourne, May 25, 2024",
+     "url": "https://music.apple.com/us/album/the-warehouse-project-kelly-lee-owens-melbourne-may/1769296511"
+    }
+   ],
+   "counts": {
+    "Single": 23,
+    "EP": 6,
+    "LP": 6,
+    "Live": 0,
+    "From DJ mixes": 11
+   }
+  }
+ }
+}

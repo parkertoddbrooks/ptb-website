@@ -1,0 +1,137 @@
+{
+  "name": "Parker Todd Brooks",
+  "description": "A notebook by Parker Todd Brooks: a personal, chronological archive of writing, music, film, technology and research.",
+  "baseUrl": "https://parkertoddbrooks.com/",
+  "entries": {
+    "module": "build-index.mjs"
+  },
+  "graph": {
+    "file": "../data/connections/claude-opus-5-5/graph.json",
+    "archive": [
+      "../data/connections/claude-opus-5-5/graph.json"
+    ]
+  },
+  "agents": {
+    "colophonUrl": "/colophon.md",
+    "rssKinds": [
+      "Essay",
+      "Field Note",
+      "Paper",
+      "Fiction",
+      "Podcast",
+      "Playlist",
+      "Project"
+    ],
+    "sections": [
+      {
+        "label": "Written & Spoken Words",
+        "url": "/#blog",
+        "description": "Essays, field notes, papers, fiction, and podcasts."
+      },
+      {
+        "label": "Selected Works",
+        "url": "/#works",
+        "description": "Discography, DJ mixes, soundtracks, filmography, art, design, photography, and fashion."
+      },
+      {
+        "label": "Technology & Research",
+        "url": "/#tech",
+        "description": "Software platforms, tools, papers, protocols, and explorations."
+      },
+      {
+        "label": "Playlists",
+        "url": "/#playlists",
+        "description": "Curated playlists and liner notes."
+      },
+      {
+        "label": "Profile",
+        "url": "/#profile",
+        "description": "Career chapters, philosophy, and timeline."
+      },
+      {
+        "label": "Network Graph",
+        "url": "/#connections",
+        "description": "Interactive map of people, works, and sources."
+      },
+      {
+        "label": "Playlist Insights",
+        "url": "/#playlist-insights",
+        "description": "Artists, labels, genres, and eras across the playlists."
+      }
+    ],
+    "data": [
+      {
+        "label": "Playlist tracklists",
+        "url": "/data/tracklists.json",
+        "format": "application/json"
+      },
+      {
+        "label": "Playlist stats",
+        "url": "/data/playlist-stats.json",
+        "format": "application/json"
+      },
+      {
+        "label": "Playlist notes",
+        "url": "/data/tracklists-notes.md",
+        "format": "text/markdown"
+      },
+      {
+        "label": "Network graph",
+        "url": "/data/connections/claude-opus-5-5/graph.json",
+        "format": "application/json"
+      }
+    ],
+    "skillsTitle": "Parker Todd Brooks: Skills and Guides",
+    "skillsDescription": "Reusable MIT-licensed web components, MCP tools, and setup guides demonstrated on parkertoddbrooks.com.",
+    "skills": [
+      {
+        "name": "WIP Computer Dev Kit",
+        "url": "https://github.com/wipcomputer/wip-dev-kit",
+        "description": "The shared MIT-licensed web components, audio player, graph viewer, freshness checker, and Web MCP server used on this site.",
+        "license": "MIT"
+      },
+      {
+        "name": "WIP Computer Web MCP Kit",
+        "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/web-mcp",
+        "description": "Zero-dependency MCP server (stdio and read-only Streamable HTTP) plus deterministic agent-surface generator.",
+        "license": "MIT"
+      },
+      {
+        "name": "WIP Network Graph",
+        "url": "/use/network-graph.md",
+        "description": "Setup guide for adding a sourced network map to any static site.",
+        "license": "MIT"
+      },
+      {
+        "name": "Playlist Insights",
+        "url": "/use/playlist-insights.md",
+        "description": "Guide and scripts for building honest, sourced playlist statistics.",
+        "license": "MIT"
+      },
+      {
+        "name": "Aptik Music Player",
+        "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/apple/tools/web-player",
+        "description": "In-page audio player and mini/full sheet UI used across Works and Playlists.",
+        "license": "MIT"
+      },
+      {
+        "name": "Infinite UI and Highlight to Share",
+        "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/web",
+        "description": "Photo viewer, swipe navigation, gallery badge, responsive type scale, and passage sharing.",
+        "license": "MIT"
+      },
+      {
+        "name": "Lesa Web Orb",
+        "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/lesa",
+        "description": "Interactive floating orb and selection guide component.",
+        "license": "MIT"
+      },
+      {
+        "name": "Site Colophon (Full Recipe)",
+        "url": "/colophon.md",
+        "description": "Feature-by-feature breakdown of how this site is built so people and agents can reuse any piece.",
+        "license": "MIT"
+      }
+    ]
+  }
+}

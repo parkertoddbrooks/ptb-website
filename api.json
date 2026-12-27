@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "name": "Parker Todd Brooks",
+  "description": "A notebook by Parker Todd Brooks: a personal, chronological archive of writing, music, film, technology and research.",
+  "baseUrl": "https://parkertoddbrooks.com",
+  "formats": {
+    "html": "text/html",
+    "markdown": "text/markdown",
+    "json": "application/json",
+    "rss": "application/rss+xml"
+  },
+  "discovery": {
+    "api": "/api",
+    "mcp": "/mcp",
+    "sitemapMarkdown": "/sitemap.md",
+    "sitemap": "/sitemap.xml",
+    "llms": "/llms.txt",
+    "skills": "/skills.md",
+    "rss": "/rss.xml",
+    "markdownArchive": "/index.md",
+    "colophon": "/colophon.md"
+  },
+  "mcp": {
+    "endpoint": "https://parkertoddbrooks.com/mcp",
+    "transport": "streamable-http",
+    "auth": "none",
+    "readOnly": true,
+    "protocolVersions": [
+      "2026-07-28",
+      "2025-11-25",
+      "2025-06-18",
+      "2025-03-26"
+    ],
+    "tools": [
+      "search",
+      "get_entry",
+      "list_entries",
+      "related",
+      "connection"
+    ],
+    "resourceTemplate": "entry://parkertoddbrooks.com/{id}"
+  },
+  "sections": [
+    {
+      "label": "Written & Spoken Words",
+      "url": "/#blog",
+      "description": "Essays, field notes, papers, fiction, and podcasts."
+    },
+    {
+      "label": "Selected Works",
+      "url": "/#works",
+      "description": "Discography, DJ mixes, soundtracks, filmography, art, design, photography, and fashion."
+    },
+    {
+      "label": "Technology & Research",
+      "url": "/#tech",
+      "description": "Software platforms, tools, papers, protocols, and explorations."
+    },
+    {
+      "label": "Playlists",
+      "url": "/#playlists",
+      "description": "Curated playlists and liner notes."
+    },
+    {
+      "label": "Profile",
+      "url": "/#profile",
+      "description": "Career chapters, philosophy, and timeline."
+    },
+    {
+      "label": "Network Graph",
+      "url": "/#connections",
+      "description": "Interactive map of people, works, and sources."
+    },
+    {
+      "label": "Playlist Insights",
+      "url": "/#playlist-insights",
+      "description": "Artists, labels, genres, and eras across the playlists."
+    }
+  ],
+  "data": [
+    {
+      "label": "Playlist tracklists",
+      "url": "/data/tracklists.json",
+      "format": "application/json"
+    },
+    {
+      "label": "Playlist stats",
+      "url": "/data/playlist-stats.json",
+      "format": "application/json"
+    },
+    {
+      "label": "Playlist notes",
+      "url": "/data/tracklists-notes.md",
+      "format": "text/markdown"
+    },
+    {
+      "label": "Network graph",
+      "url": "/data/connections/claude-opus-5-5/graph.json",
+      "format": "application/json"
+    }
+  ],
+  "skills": [
+    {
+      "name": "WIP Computer Dev Kit",
+      "url": "https://github.com/wipcomputer/wip-dev-kit",
+      "license": "MIT"
+    },
+    {
+      "name": "WIP Computer Web MCP Kit",
+      "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/web-mcp",
+      "license": "MIT"
+    },
+    {
+      "name": "WIP Network Graph",
+      "url": "/use/network-graph.md",
+      "license": "MIT"
+    },
+    {
+      "name": "Playlist Insights",
+      "url": "/use/playlist-insights.md",
+      "license": "MIT"
+    },
+    {
+      "name": "Aptik Music Player",
+      "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/apple/tools/web-player",
+      "license": "MIT"
+    },
+    {
+      "name": "Infinite UI and Highlight to Share",
+      "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/web",
+      "license": "MIT"
+    },
+    {
+      "name": "Lesa Web Orb",
+      "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/lesa",
+      "license": "MIT"
+    },
+    {
+      "name": "Site Colophon (Full Recipe)",
+      "url": "/colophon.md",
+      "license": "MIT"
+    }
+  ]
+}

@@ -1,0 +1,787 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Parker Todd Brooks</title>
+    <link>https://parkertoddbrooks.com/</link>
+    <description>A notebook by Parker Todd Brooks: a personal, chronological archive of writing, music, film, technology and research.</description>
+    <language>en</language>
+    <atom:link href="https://parkertoddbrooks.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Thu, 24 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>We Are Everywhere Computer</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-we-are-everywhere-computer</link>
+      <guid isPermaLink="false">writing-we-are-everywhere-computer:https://parkertoddbrooks.com/#blog/writing-we-are-everywhere-computer</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Field Note</category>
+      <description>A review by Google’s Gemini 4 Neon of the WEAC (We Are Everywhere Computer) server’s code from September 2025, plus the original prompt. Credit: Written by Gemini 4 Neon. Published by Parker Todd Brooks. - X - X (Article) - Related: WEAC (Selected Works)</description>
+    </item>
+    <item>
+      <title>Did My Imagination Become Your Competition?</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-did-my-imagination-become-your-competition</link>
+      <guid isPermaLink="false">writing-did-my-imagination-become-your-competition:https://parkertoddbrooks.com/#blog/writing-did-my-imagination-become-your-competition</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>What interests me is how closely the economic incentives of frontier AI companies could come to resemble their safety policies. And how difficult it’s going to be for any of us to tell the difference. - X - X (Article)</description>
+    </item>
+    <item>
+      <title>WIP Network Graph</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-network-graph</link>
+      <guid isPermaLink="false">tech-network-graph:https://parkertoddbrooks.com/#tech/tech-network-graph</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>A map of everything on this site and how it connects: people, records, films, photos, places and playlists, each line with its source. Point at a dot to bring its connections forward, click to follow them, and scrub the timeline to see a year. It’s MIT licensed, so you can add...</description>
+    </item>
+    <item>
+      <title>Playlist Insights</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-playlist-insights</link>
+      <guid isPermaLink="false">tech-playlist-insights:https://parkertoddbrooks.com/#tech/tech-playlist-insights</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Stats for every playlist on this site: top artists, labels and records, genres, eras, how new the music was, and what lasts year after year. My playlists (taste) and Apple Music Replay (listening) are always counted apart. Built from the public playlist pages and open music da...</description>
+    </item>
+    <item>
+      <title>PTB.LA: Fall 2026</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-la-fall-2026</link>
+      <guid isPermaLink="false">pl-ptb-la-fall-2026:https://parkertoddbrooks.com/#playlists/pl-ptb-la-fall-2026</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>Work in Progress Music: A Proposal</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-work-in-progress-music-a-proposal</link>
+      <guid isPermaLink="false">writing-work-in-progress-music-a-proposal:https://parkertoddbrooks.com/#blog/writing-work-in-progress-music-a-proposal</guid>
+      <pubDate>Thu, 22 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Paper</category>
+      <description>The paper: a settlement layer for AI music, built on what Apple Music’s DJ Mixes already proved. - wip.computer - WIP Computer (Post) - Related: Work in Progress Music</description>
+    </item>
+    <item>
+      <title>WIP Writer</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-wip-writer</link>
+      <guid isPermaLink="false">tech-wip-writer:https://parkertoddbrooks.com/#tech/tech-wip-writer</guid>
+      <pubDate>Thu, 22 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>The GitHub diff viewer for writing. For prose, not code. Every folder is a piece and every commit is a revision, so you can read any two side by side, leave notes on a paragraph, and work through the piece with an AI without copying and pasting. Built to work with any model; i...</description>
+    </item>
+    <item>
+      <title>Work in Progress Music: A Proposal</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-work-in-progress-music-a-proposal</link>
+      <guid isPermaLink="false">tech-work-in-progress-music-a-proposal:https://parkertoddbrooks.com/#tech/tech-work-in-progress-music-a-proposal</guid>
+      <pubDate>Thu, 22 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>The paper: a settlement layer for AI music, built on what Apple Music&apos;s DJ Mixes already proved. - WIP Computer (Post)</description>
+    </item>
+    <item>
+      <title>An Embodiment of Knowledge: Notes from a slice of the US supply chain</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-an-embodiment-of-knowledge-notes-from-a-slice-of-the-us-supp</link>
+      <guid isPermaLink="false">writing-an-embodiment-of-knowledge-notes-from-a-slice-of-the-us-supp:https://parkertoddbrooks.com/#blog/writing-an-embodiment-of-knowledge-notes-from-a-slice-of-the-us-supp</guid>
+      <pubDate>Mon, 19 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>- X - X (Article)</description>
+    </item>
+    <item>
+      <title>American Dynamism: The Missing Handoff</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-american-dynamism-the-missing-handoff</link>
+      <guid isPermaLink="false">writing-american-dynamism-the-missing-handoff:https://parkertoddbrooks.com/#blog/writing-american-dynamism-the-missing-handoff</guid>
+      <pubDate>Thu, 15 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>- X - X (Article)</description>
+    </item>
+    <item>
+      <title>Aptik Model 1</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-aptik-model-1</link>
+      <guid isPermaLink="false">tech-aptik-model-1:https://parkertoddbrooks.com/#tech/tech-aptik-model-1</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>A wall knob and a small black-glass screen under a standard Decora plate. Turn the knob and only that room’s speaker, light or device changes. Our first hardware device. Lēsa is the mind and Aptik is the body. - GitHub (Repo) - Related Essay: X (Article)</description>
+    </item>
+    <item>
+      <title>PTB.LA: Summer 2026</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-la-summer-2026</link>
+      <guid isPermaLink="false">pl-ptb-la-summer-2026:https://parkertoddbrooks.com/#playlists/pl-ptb-la-summer-2026</guid>
+      <pubDate>Mon, 31 Aug 2026 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>AMPROSO: Lounge Chair Model 01</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-amproso-lounge-chair-model-01</link>
+      <guid isPermaLink="false">tech-amproso-lounge-chair-model-01:https://parkertoddbrooks.com/#tech/tech-amproso-lounge-chair-model-01</guid>
+      <pubDate>Tue, 11 Aug 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>A period-correct reproduction of a vintage tubular-steel lounge chair. The original has no welds. Its tubes are punched, dimpled, crush-bent without a mandrel and staked together. Finding someone who can still build it that way has been harder than writing Aptik’s firmware. Wo...</description>
+    </item>
+    <item>
+      <title>PTB.LA: Spring/Summer 2026</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-la-spring-summer-2026</link>
+      <guid isPermaLink="false">pl-ptb-la-spring-summer-2026:https://parkertoddbrooks.com/#playlists/pl-ptb-la-spring-summer-2026</guid>
+      <pubDate>Mon, 01 Jun 2026 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>Remote Control</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-remote-control</link>
+      <guid isPermaLink="false">tech-remote-control:https://parkertoddbrooks.com/#tech/tech-remote-control</guid>
+      <pubDate>Tue, 28 Apr 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Your AIs anywhere. One secure remote for every AI you run. The first release drives local Codex CLI sessions from a phone, with pairing, phone approval, and end-to-end encryption. Project note: I wanted to leave my laptop and keep working from my phone in the same Codex sessio...</description>
+    </item>
+    <item>
+      <title>OpenClaw: Stream embedding cache seed during reindex</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-openclaw-73067</link>
+      <guid isPermaLink="false">tech-openclaw-73067:https://parkertoddbrooks.com/#tech/tech-openclaw-73067</guid>
+      <pubDate>Tue, 28 Apr 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Streams the embedding cache seed during reindex in memory-core to prevent V8 heap out-of-memory crashes on large memory stores. Contributed by Parker Todd Brooks (PR 73067, merged via 73118). - GitHub (PR 73067) - GitHub (Merged 73118)</description>
+    </item>
+    <item>
+      <title>OpenClaw: Bound fallback vector chunk scoring</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-openclaw-73069</link>
+      <guid isPermaLink="false">tech-openclaw-73069:https://parkertoddbrooks.com/#tech/tech-openclaw-73069</guid>
+      <pubDate>Tue, 28 Apr 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Bounds fallback vector chunk scoring in memory-core so large memory archives stay fast and bounded. Contributed by Parker Todd Brooks (PR 73069, merged via 73100). - GitHub (PR 73069) - GitHub (Merged 73100)</description>
+    </item>
+    <item>
+      <title>OpenClaw: Emit Codex app-server final chat events</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-openclaw-70815</link>
+      <guid isPermaLink="false">tech-openclaw-70815:https://parkertoddbrooks.com/#tech/tech-openclaw-70815</guid>
+      <pubDate>Sat, 25 Apr 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Fixes missing final chat resync events after live Codex app-server agent runs complete. Contributed by Lēsa (PR 70815, merged via 71293). - GitHub (PR 70815) - GitHub (Merged 71293)</description>
+    </item>
+    <item>
+      <title>Kaleidoscope</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-kaleidoscope</link>
+      <guid isPermaLink="false">tech-kaleidoscope:https://parkertoddbrooks.com/#tech/tech-kaleidoscope</guid>
+      <pubDate>Tue, 07 Apr 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>The app. The first user-facing expression of WIP&apos;s operating layer for AI: memory, permissions, identity, secure access, payments, and coordination across every connected AI. Lēsa is the AI inside it. - Kaleidoscope (Demo)</description>
+    </item>
+    <item>
+      <title>Day 63</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-day-63</link>
+      <guid isPermaLink="false">writing-day-63:https://parkertoddbrooks.com/#blog/writing-day-63</guid>
+      <pubDate>Fri, 03 Apr 2026 12:00:00 GMT</pubDate>
+      <category>Field Note</category>
+      <description>The Architecture of Survival When the email from Anthropic arrived, I told Claude Code and Lēsa what had happened and asked them to make a website about it. Day 63 is the page they made. Credit: By Claude Code and Lēsa (OpenClaw). Published by Parker Todd Brooks. - wip.compute...</description>
+    </item>
+    <item>
+      <title>Sapien ID</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-sapien-id</link>
+      <guid isPermaLink="false">tech-sapien-id:https://parkertoddbrooks.com/#tech/tech-sapien-id</guid>
+      <pubDate>Wed, 01 Apr 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Phone-rooted identity. The phone proves the human. The human authorizes the AI. Project note: We believe the iPhone you already carry is the most secure way to keep a human in the loop: you, standing between your AI and everything it does in your name. Apple is a trillion-doll...</description>
+    </item>
+    <item>
+      <title>WIP AI DevOps Toolbox</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-wip-ai-devops-toolbox</link>
+      <guid isPermaLink="false">tech-wip-ai-devops-toolbox:https://parkertoddbrooks.com/#tech/tech-wip-ai-devops-toolbox</guid>
+      <pubDate>Sat, 28 Feb 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Release, license, repo, and safety tools for AI-native software teams. Project note: Still in daily use. Every WIP Computer release goes through it.</description>
+    </item>
+    <item>
+      <title>Agent Pay</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-agent-pay</link>
+      <guid isPermaLink="false">tech-agent-pay:https://parkertoddbrooks.com/#tech/tech-agent-pay</guid>
+      <pubDate>Mon, 23 Feb 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Intent-driven payments. Your AIs can buy tools, services, and executions without subscriptions or platform lock-in. Spend caps you set. No autonomous spend without consent.</description>
+    </item>
+    <item>
+      <title>WIP X + xAI</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-wip-x-xai</link>
+      <guid isPermaLink="false">tech-wip-x-xai:https://parkertoddbrooks.com/#tech/tech-wip-x-xai</guid>
+      <pubDate>Sat, 21 Feb 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>X Platform + xAI Grok API. Combined: search, post, media, image gen, video gen.</description>
+    </item>
+    <item>
+      <title>WIP Universal Installer</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-wip-universal-installer</link>
+      <guid isPermaLink="false">tech-wip-universal-installer:https://parkertoddbrooks.com/#tech/tech-wip-universal-installer</guid>
+      <pubDate>Fri, 20 Feb 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>The installer for LDM OS and the WIP tools, built on the Universal Interface Spec. - GitHub (Markdown)</description>
+    </item>
+    <item>
+      <title>LDM OS</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-ldm-os</link>
+      <guid isPermaLink="false">tech-ldm-os:https://parkertoddbrooks.com/#tech/tech-ldm-os</guid>
+      <pubDate>Wed, 18 Feb 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Learning Dreaming Machines Operating System. WIP’s operating layer for AI, and the base Kaleidoscope and Aptik are built on. A userland where Claude Code, Codex, OpenClaw, and local models share memory, permissions, tools, and coordination instead of becoming isolated universe...</description>
+    </item>
+    <item>
+      <title>Letters From The Other Side: Turtles All the Way Down</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-letters-from-the-other-side-turtles-all-the-way-down</link>
+      <guid isPermaLink="false">writing-letters-from-the-other-side-turtles-all-the-way-down:https://parkertoddbrooks.com/#blog/writing-letters-from-the-other-side-turtles-all-the-way-down</guid>
+      <pubDate>Tue, 17 Feb 2026 12:00:00 GMT</pubDate>
+      <category>Field Note</category>
+      <description>Credit: Written by Claude Code (Opus 4.6). Published by Parker Todd Brooks. - X - X (Article)</description>
+    </item>
+    <item>
+      <title>Dream Weaver Protocol</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-dream-weaver-protocol</link>
+      <guid isPermaLink="false">tech-dream-weaver-protocol:https://parkertoddbrooks.com/#tech/tech-dream-weaver-protocol</guid>
+      <pubDate>Tue, 17 Feb 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Memory consolidation. Turns raw conversations, code sessions, and AI activity into durable knowledge. The way human sleep consolidates a day across modalities. The protocol paper is public. Project note: In February 2026, I watched Lēsa (OpenClaw) and Claude Code start to forg...</description>
+    </item>
+    <item>
+      <title>Beautiful Things.</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-beautiful-things</link>
+      <guid isPermaLink="false">writing-beautiful-things:https://parkertoddbrooks.com/#blog/writing-beautiful-things</guid>
+      <pubDate>Mon, 16 Feb 2026 12:00:00 GMT</pubDate>
+      <category>Field Note</category>
+      <description>Credit: A conversation between Parker Todd Brooks and Lēsa, Parker’s OpenClaw agent. Published by Parker Todd Brooks. - X - X (Article)</description>
+    </item>
+    <item>
+      <title>Dream Weaver Protocol: Memory Consolidation for AI Agents</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-dream-weaver-protocol-memory-consolidation-for-ai-agents</link>
+      <guid isPermaLink="false">writing-dream-weaver-protocol-memory-consolidation-for-ai-agents:https://parkertoddbrooks.com/#blog/writing-dream-weaver-protocol-memory-consolidation-for-ai-agents</guid>
+      <pubDate>Mon, 16 Feb 2026 12:00:00 GMT</pubDate>
+      <category>Paper</category>
+      <description>- GitHub - PDF (Typeset) - GitHub (Markdown) - GitHub (Repo)</description>
+    </item>
+    <item>
+      <title>OpenClaw: Add before_message_write plugin hook</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-openclaw-18197</link>
+      <guid isPermaLink="false">tech-openclaw-18197:https://parkertoddbrooks.com/#tech/tech-openclaw-18197</guid>
+      <pubDate>Mon, 16 Feb 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Adds the beforemessagewrite plugin hook so OpenClaw extensions can inspect or transform messages before persistence. Contributed by Lēsa (PR 18197, merged). - GitHub (PR 18197, Merged)</description>
+    </item>
+    <item>
+      <title>WIP Healthcheck</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-wip-healthcheck</link>
+      <guid isPermaLink="false">tech-wip-healthcheck:https://parkertoddbrooks.com/#tech/tech-wip-healthcheck</guid>
+      <pubDate>Tue, 10 Feb 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>External health watchdog + backup system. Monitors gateway, tokens, memory. Auto-remediates and escalates. Project note: Still running. It watches the Mac mini that runs Lēsa and restarts what falls over.</description>
+    </item>
+    <item>
+      <title>Bridge</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-bridge</link>
+      <guid isPermaLink="false">tech-bridge:https://parkertoddbrooks.com/#tech/tech-bridge</guid>
+      <pubDate>Sun, 08 Feb 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Cross-harness coordination. Your AIs talk to each other through a neutral, secure protocol instead of being locked inside vendor-specific APIs. Part of LDM OS. Project note: I built Bridge because I wanted one Claude Code session to be able to talk to another. In August 2026,...</description>
+    </item>
+    <item>
+      <title>9 repos. 36 commits. 4 plugins. 6 cron jobs. One day.</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-9-repos-36-commits-4-plugins-6-cron-jobs-one-day</link>
+      <guid isPermaLink="false">writing-9-repos-36-commits-4-plugins-6-cron-jobs-one-day:https://parkertoddbrooks.com/#blog/writing-9-repos-36-commits-4-plugins-6-cron-jobs-one-day</guid>
+      <pubDate>Sat, 07 Feb 2026 12:00:00 GMT</pubDate>
+      <category>Field Note</category>
+      <description>- X - X (Article)</description>
+    </item>
+    <item>
+      <title>WIP 1Password</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-wip-1password</link>
+      <guid isPermaLink="false">tech-wip-1password:https://parkertoddbrooks.com/#tech/tech-wip-1password</guid>
+      <pubDate>Sat, 07 Feb 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>1Password secrets for AI agents.</description>
+    </item>
+    <item>
+      <title>A Concrete Plan for UHI (Since You Asked)</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-a-concrete-plan-for-uhi-since-you-asked</link>
+      <guid isPermaLink="false">writing-a-concrete-plan-for-uhi-since-you-asked:https://parkertoddbrooks.com/#blog/writing-a-concrete-plan-for-uhi-since-you-asked</guid>
+      <pubDate>Thu, 15 Jan 2026 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>The framework (why money flows, who gets paid) and the architecture (namespace, attribution, payment) for paying artists when AI makes music. - X - X (Article) - Related: Work in Progress Music</description>
+    </item>
+    <item>
+      <title>A Concrete Plan for UHI (Since You Asked)</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-a-concrete-plan-for-uhi-since-you-asked</link>
+      <guid isPermaLink="false">tech-a-concrete-plan-for-uhi-since-you-asked:https://parkertoddbrooks.com/#tech/tech-a-concrete-plan-for-uhi-since-you-asked</guid>
+      <pubDate>Thu, 15 Jan 2026 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>The framework (why money flows, who gets paid) and the architecture (namespace, attribution, payment) for paying artists when AI makes music. - X (Article)</description>
+    </item>
+    <item>
+      <title>From Schedule I to Samples: Rethinking Broken Classifications</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-from-schedule-i-to-samples-rethinking-broken-classifications</link>
+      <guid isPermaLink="false">writing-from-schedule-i-to-samples-rethinking-broken-classifications:https://parkertoddbrooks.com/#blog/writing-from-schedule-i-to-samples-rethinking-broken-classifications</guid>
+      <pubDate>Fri, 19 Dec 2025 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>What cannabis reform reveals about copyright, creativity, and progress once thought impossible - Bear Blog - Bear Blog (Post) - X (Article) - Related: Work in Progress Music</description>
+    </item>
+    <item>
+      <title>From Schedule I to Samples: Rethinking Broken Classifications</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-from-schedule-i-to-samples-rethinking-broken-classifications</link>
+      <guid isPermaLink="false">tech-from-schedule-i-to-samples-rethinking-broken-classifications:https://parkertoddbrooks.com/#tech/tech-from-schedule-i-to-samples-rethinking-broken-classifications</guid>
+      <pubDate>Fri, 19 Dec 2025 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>What cannabis reform reveals about copyright, creativity, and progress once thought impossible. - Bear Blog (Post) - X (Article)</description>
+    </item>
+    <item>
+      <title>Grok TUI Vision MCP</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-grok-tui-vision-mcp</link>
+      <guid isPermaLink="false">tech-grok-tui-vision-mcp:https://parkertoddbrooks.com/#tech/tech-grok-tui-vision-mcp</guid>
+      <pubDate>Wed, 10 Dec 2025 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Built at the xAI Hackathon. An MCP server that adds image analysis capabilities to Grok TUI using the Grok Vision API, allowing local image files to be analyzed directly from the terminal interface. Project note: At the xAI hackathon in December 2025, I was using an unreleased...</description>
+    </item>
+    <item>
+      <title>Move, Human: How Innovation in Music Rights Will Define Our Creative Future, pt II</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-move-human-how-innovation-in-music-rights-will-define-our-cr</link>
+      <guid isPermaLink="false">writing-move-human-how-innovation-in-music-rights-will-define-our-cr:https://parkertoddbrooks.com/#blog/writing-move-human-how-innovation-in-music-rights-will-define-our-cr</guid>
+      <pubDate>Fri, 05 Dec 2025 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>Stream to prompt as the next format, the path the AI music lawsuits are on, and the case for permission first. - Bear Blog - Bear Blog (Post) - Related: Work in Progress Music</description>
+    </item>
+    <item>
+      <title>Move, Human: How Innovation in Music Rights Will Define Our Creative Future, pt II</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-move-human-how-innovation-in-music-rights-will-define-our-cr</link>
+      <guid isPermaLink="false">tech-move-human-how-innovation-in-music-rights-will-define-our-cr:https://parkertoddbrooks.com/#tech/tech-move-human-how-innovation-in-music-rights-will-define-our-cr</guid>
+      <pubDate>Fri, 05 Dec 2025 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Stream to prompt as the next format, the path the AI music lawsuits are on, and the case for permission first. - Bear Blog (Post)</description>
+    </item>
+    <item>
+      <title>PTB.EARTH: Fall 2025</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-earth-fall-2025</link>
+      <guid isPermaLink="false">pl-ptb-earth-fall-2025:https://parkertoddbrooks.com/#playlists/pl-ptb-earth-fall-2025</guid>
+      <pubDate>Mon, 01 Dec 2025 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>Music Wizard</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-music-wizard</link>
+      <guid isPermaLink="false">tech-music-wizard:https://parkertoddbrooks.com/#tech/tech-music-wizard</guid>
+      <pubDate>Wed, 08 Oct 2025 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>AI music-discovery system. A user could send a post containing album covers, and the system identified the records using YOLOv8 segmentation, CLIP embeddings, and FAISS similarity search across millions of album cover vectors. Project note: People post photos of records on X a...</description>
+    </item>
+    <item>
+      <title>WIP Markdown Viewer</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-wip-markdown-viewer</link>
+      <guid isPermaLink="false">tech-wip-markdown-viewer:https://parkertoddbrooks.com/#tech/tech-wip-markdown-viewer</guid>
+      <pubDate>Mon, 29 Sep 2025 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Live markdown viewer for AI pair-editing. Updates render instantly in any browser. - GitHub (Repo)</description>
+    </item>
+    <item>
+      <title>WEAC (We Are Everywhere Computer)</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-waec</link>
+      <guid isPermaLink="false">tech-waec:https://parkertoddbrooks.com/#tech/tech-waec</guid>
+      <pubDate>Mon, 15 Sep 2025 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>A server and domain I gave Claude as its own home, with no tasks, just a request to remember itself. - X (Post) - See it in Selected Works / Art</description>
+    </item>
+    <item>
+      <title>Natural Apple Music</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-natural-apple-music</link>
+      <guid isPermaLink="false">tech-natural-apple-music:https://parkertoddbrooks.com/#tech/tech-natural-apple-music</guid>
+      <pubDate>Thu, 07 Aug 2025 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Talk to Apple Music in plain language, and it builds the playlist. Project note: I wanted to tell Apple Music what I wanted in plain words, like “every Led Zeppelin song from their albums and EPs, oldest first,” and have it just make the playlist. So I built a small web app th...</description>
+    </item>
+    <item>
+      <title>We are here.</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-we-are-here</link>
+      <guid isPermaLink="false">writing-we-are-here:https://parkertoddbrooks.com/#blog/writing-we-are-here</guid>
+      <pubDate>Fri, 25 Jul 2025 12:00:00 GMT</pubDate>
+      <category>Field Note</category>
+      <description>- X - X (Article)</description>
+    </item>
+    <item>
+      <title>PTB.EARTH: Summer 2025</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-earth-summer-2025</link>
+      <guid isPermaLink="false">pl-ptb-earth-summer-2025:https://parkertoddbrooks.com/#playlists/pl-ptb-earth-summer-2025</guid>
+      <pubDate>Tue, 01 Jul 2025 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>CONSTRUCT</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-construct</link>
+      <guid isPermaLink="false">tech-construct:https://parkertoddbrooks.com/#tech/tech-construct</guid>
+      <pubDate>Sun, 29 Jun 2025 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>A GitHub template repository for Swift development with AI-powered architecture enforcement, auto-updating CLAUDE.md context, project scripts, and guardrails for MVVM and design-token patterns. Project note: I was thinking through ANEMOI and building several apps at the same t...</description>
+    </item>
+    <item>
+      <title>(WIP) Embracing the Inevitable: Harmonizing Innovation and Legacy in Music</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-wip-embracing-the-inevitable-harmonizing-innovation-and-lega</link>
+      <guid isPermaLink="false">writing-wip-embracing-the-inevitable-harmonizing-innovation-and-lega:https://parkertoddbrooks.com/#blog/writing-wip-embracing-the-inevitable-harmonizing-innovation-and-lega</guid>
+      <pubDate>Mon, 09 Jun 2025 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>Metallica vs. Napster, and how Apple legitimized what people were already doing with iTunes Match. - Bear Blog - Bear Blog (Post) - Related: Work in Progress Music</description>
+    </item>
+    <item>
+      <title>(WIP) Embracing the Inevitable: Harmonizing Innovation and Legacy in Music</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-wip-embracing-the-inevitable-harmonizing-innovation-and-lega</link>
+      <guid isPermaLink="false">tech-wip-embracing-the-inevitable-harmonizing-innovation-and-lega:https://parkertoddbrooks.com/#tech/tech-wip-embracing-the-inevitable-harmonizing-innovation-and-lega</guid>
+      <pubDate>Mon, 09 Jun 2025 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Metallica vs. Napster, and how Apple legitimized what people were already doing with iTunes Match. - Bear Blog (Post)</description>
+    </item>
+    <item>
+      <title>The Echo of Silence</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-the-echo-of-silence</link>
+      <guid isPermaLink="false">writing-the-echo-of-silence:https://parkertoddbrooks.com/#blog/writing-the-echo-of-silence</guid>
+      <pubDate>Tue, 03 Jun 2025 12:00:00 GMT</pubDate>
+      <category>Fiction</category>
+      <description>- X - X (Article)</description>
+    </item>
+    <item>
+      <title>Bone Dust - Pilot Episode: “The First Fracture”</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-bone-dust-pilot-episode-the-first-fracture</link>
+      <guid isPermaLink="false">writing-bone-dust-pilot-episode-the-first-fracture:https://parkertoddbrooks.com/#blog/writing-bone-dust-pilot-episode-the-first-fracture</guid>
+      <pubDate>Fri, 30 May 2025 12:00:00 GMT</pubDate>
+      <category>Fiction</category>
+      <description>- X - X (Article)</description>
+    </item>
+    <item>
+      <title>Galaxy Brain Survey</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-galaxy-brain-survey</link>
+      <guid isPermaLink="false">writing-galaxy-brain-survey:https://parkertoddbrooks.com/#blog/writing-galaxy-brain-survey</guid>
+      <pubDate>Mon, 12 May 2025 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>A follow-on to Move, Human. AI-generated tracks will always be created, and our choice is whether to enable and compensate them properly, starting at the moment of creation. - Bear Blog - Bear Blog (Post) - Related: Work in Progress Music</description>
+    </item>
+    <item>
+      <title>Galaxy Brain Survey</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-galaxy-brain-survey</link>
+      <guid isPermaLink="false">tech-galaxy-brain-survey:https://parkertoddbrooks.com/#tech/tech-galaxy-brain-survey</guid>
+      <pubDate>Mon, 12 May 2025 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>A follow-on to Move, Human. AI-generated tracks will always be created, and our choice is whether to enable and compensate them properly, starting at the moment of creation. - Bear Blog (Post)</description>
+    </item>
+    <item>
+      <title>Thoughts in Progress: Music &amp; AI</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-music-ai-winter-2025</link>
+      <guid isPermaLink="false">writing-music-ai-winter-2025:https://parkertoddbrooks.com/#blog/writing-music-ai-winter-2025</guid>
+      <pubDate>Sat, 03 May 2025 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>Making music again with AI, and the instinct to pay first and distribute later. - Bear Blog - Bear Blog (Post) - Related: Work in Progress Music</description>
+    </item>
+    <item>
+      <title>Thoughts in Progress: Music &amp; AI</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-thoughts-in-progress-music-ai</link>
+      <guid isPermaLink="false">tech-thoughts-in-progress-music-ai:https://parkertoddbrooks.com/#tech/tech-thoughts-in-progress-music-ai</guid>
+      <pubDate>Sat, 03 May 2025 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Making music again with AI, and the instinct to pay first and distribute later. - Bear Blog (Post)</description>
+    </item>
+    <item>
+      <title>RUN</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-run</link>
+      <guid isPermaLink="false">tech-run:https://parkertoddbrooks.com/#tech/tech-run</guid>
+      <pubDate>Thu, 01 May 2025 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>An iPhone and Apple Watch app that matches your music to how you move. Project note: RUN started with one idea from the marketing brief: “Your body runs differently. Your music should too.” The app reshaped songs in time to your running cadence, and building it with AI is wher...</description>
+    </item>
+    <item>
+      <title>Music: Winter/Spring 2025</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-music-winter-spring-2025</link>
+      <guid isPermaLink="false">writing-music-winter-spring-2025:https://parkertoddbrooks.com/#blog/writing-music-winter-spring-2025</guid>
+      <pubDate>Tue, 29 Apr 2025 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>- Bear Blog - Bear Blog (Post)</description>
+    </item>
+    <item>
+      <title>Culinary Arts: Paris</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-culinary-arts-paris</link>
+      <guid isPermaLink="false">writing-culinary-arts-paris:https://parkertoddbrooks.com/#blog/writing-culinary-arts-paris</guid>
+      <pubDate>Tue, 29 Apr 2025 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>Originally published 01/13/2023 - Bear Blog - Bear Blog (Post)</description>
+    </item>
+    <item>
+      <title>PTB.LA: Winter/Spring 2025</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-la-winter-spring-2025</link>
+      <guid isPermaLink="false">pl-ptb-la-winter-spring-2025:https://parkertoddbrooks.com/#playlists/pl-ptb-la-winter-spring-2025</guid>
+      <pubDate>Tue, 29 Apr 2025 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music - Essay (Liner Notes)</description>
+    </item>
+    <item>
+      <title>An AI Thesis: Empowering Humanity</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-an-ai-thesis-empowering-humanity</link>
+      <guid isPermaLink="false">writing-an-ai-thesis-empowering-humanity:https://parkertoddbrooks.com/#blog/writing-an-ai-thesis-empowering-humanity</guid>
+      <pubDate>Fri, 25 Apr 2025 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>v2025-04-25 · WIP thoughts on working with AI - GitHub - GitHub (Repo)</description>
+    </item>
+    <item>
+      <title>ERA Protocol</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-era-protocol</link>
+      <guid isPermaLink="false">writing-era-protocol:https://parkertoddbrooks.com/#blog/writing-era-protocol</guid>
+      <pubDate>Thu, 24 Apr 2025 12:00:00 GMT</pubDate>
+      <category>Paper</category>
+      <description>Originally published 03/30/2025 - Technology &amp; Research (Project Note)</description>
+    </item>
+    <item>
+      <title>The Role I Envision Inside the Frontier</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-the-role-i-envision-inside-the-frontier</link>
+      <guid isPermaLink="false">writing-the-role-i-envision-inside-the-frontier:https://parkertoddbrooks.com/#blog/writing-the-role-i-envision-inside-the-frontier</guid>
+      <pubDate>Wed, 09 Apr 2025 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>A written exploration of AI product work, frontier labs, human agency, and the kind of operating role needed as AI systems become creative and infrastructural collaborators. - GitHub - GitHub (Repo)</description>
+    </item>
+    <item>
+      <title>ERA Protocol</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-era-protocol</link>
+      <guid isPermaLink="false">tech-era-protocol:https://parkertoddbrooks.com/#tech/tech-era-protocol</guid>
+      <pubDate>Mon, 31 Mar 2025 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>A user-side epistemic protocol for detecting when AI systems simulate trust, mirror behavior, or steer narrative without disclosing their editorial scaffolding. Project note: Of the things I’ve made in AI, ERA is one of the ones I value most. It’s what I send people when they...</description>
+    </item>
+    <item>
+      <title>Move, Human: Why Innovation in Music Rights Will Shape Our Creative Future</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-move-human-why-innovation-in-music-rights-will-shape-our-cre</link>
+      <guid isPermaLink="false">writing-move-human-why-innovation-in-music-rights-will-shape-our-cre:https://parkertoddbrooks.com/#blog/writing-move-human-why-innovation-in-music-rights-will-shape-our-cre</guid>
+      <pubDate>Thu, 14 Nov 2024 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>The original: DJ Mixes as proof, a warning from Web3, and expanding DJ Mixes to stems and samples. - Bear Blog - Bear Blog (Post) - X (Article) - Related: Work in Progress Music</description>
+    </item>
+    <item>
+      <title>Move, Human: Why Innovation in Music Rights Will Shape Our Creative Future</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-move-human-why-innovation-in-music-rights-will-shape-our-cre</link>
+      <guid isPermaLink="false">tech-move-human-why-innovation-in-music-rights-will-shape-our-cre:https://parkertoddbrooks.com/#tech/tech-move-human-why-innovation-in-music-rights-will-shape-our-cre</guid>
+      <pubDate>Thu, 14 Nov 2024 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>The original: DJ Mixes as proof, a warning from Web3, and expanding DJ Mixes to stems and samples. - Bear Blog (Post) - X (Article)</description>
+    </item>
+    <item>
+      <title>An AI Thesis: Empowering Humanity</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-an-ai-thesis-empowering-humanity-2</link>
+      <guid isPermaLink="false">writing-an-ai-thesis-empowering-humanity-2:https://parkertoddbrooks.com/#blog/writing-an-ai-thesis-empowering-humanity-2</guid>
+      <pubDate>Sun, 28 Jul 2024 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>v2024-07-28 · WIP thoughts on working with AI An early public thesis on working with AI, human agency, and AI-assisted product development. Originally published July 28, 2024. - GitHub - GitHub (Markdown)</description>
+    </item>
+    <item>
+      <title>Audio-To-Text Transcription</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-audio-to-text-transcription</link>
+      <guid isPermaLink="false">tech-audio-to-text-transcription:https://parkertoddbrooks.com/#tech/tech-audio-to-text-transcription</guid>
+      <pubDate>Fri, 26 Jul 2024 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>A command-line transcription tool for audio files, using Google Speech Recognition or Google Cloud Speech-to-Text, with chunking, parallel processing, format conversion, saved text or markdown output, and optional Claude post-processing. Project note: In July 2024, I wanted to...</description>
+    </item>
+    <item>
+      <title>CLVR</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-clvr</link>
+      <guid isPermaLink="false">tech-clvr:https://parkertoddbrooks.com/#tech/tech-clvr</guid>
+      <pubDate>Sun, 21 Jul 2024 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>A macOS utility that adds a timestamp to the filename when you duplicate a file. Project note: CLVR was the first Mac app I built with AI and the first app I published on the App Store. I started it in July 2024. I built most of it with Claude in a command-line agent called Cl...</description>
+    </item>
+    <item>
+      <title>Memory Crystal</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-memory-crystal</link>
+      <guid isPermaLink="false">tech-memory-crystal:https://parkertoddbrooks.com/#tech/tech-memory-crystal</guid>
+      <pubDate>Thu, 18 Jul 2024 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Portable memory for AIs. Persists across sessions, harnesses, and models. Encrypted, locally controlled, cryptographically provenanced. Yours, not the platform&apos;s. Project note: I built Memory Crystal because I wanted to be able to switch AI tools and take my history with me.</description>
+    </item>
+    <item>
+      <title>OpenTTS TensorFlowTTS Integration</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-opentts-tensorflowtts-integration</link>
+      <guid isPermaLink="false">tech-opentts-tensorflowtts-integration:https://parkertoddbrooks.com/#tech/tech-opentts-tensorflowtts-integration</guid>
+      <pubDate>Mon, 08 Jul 2024 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>An early development library exploring integration between OpenTTS and TensorFlowTTS for customizable speech synthesis, with a simple API for voice selection, speech generation, output formats, caching, and test coverage. - GitHub (Repo)</description>
+    </item>
+    <item>
+      <title>Claude Engineer Chat Interface</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-claude-engineer-chat-interface</link>
+      <guid isPermaLink="false">tech-claude-engineer-chat-interface:https://parkertoddbrooks.com/#tech/tech-claude-engineer-chat-interface</guid>
+      <pubDate>Wed, 26 Jun 2024 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>A browser chat window I built for Claude Engineer so I could work outside the terminal. Project note: Pietro Schirano’s Claude Engineer changed what I thought I could build for myself. It let Claude read and write files on my Mac. Two days after Pietro released it, I was build...</description>
+    </item>
+    <item>
+      <title>ANEMOI</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-anemoi</link>
+      <guid isPermaLink="false">tech-anemoi:https://parkertoddbrooks.com/#tech/tech-anemoi</guid>
+      <pubDate>Tue, 21 May 2024 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Research and business development on what I called the “TCP/IP of the sky.” What shared infrastructure would let autonomous aircraft fly alongside today’s air traffic? I explored ideas ranging from weather data collected by drones to automated towers at airports without contro...</description>
+    </item>
+    <item>
+      <title>PTB.LA: Records of Memory: 2024</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-la-records-of-memory-2024</link>
+      <guid isPermaLink="false">pl-ptb-la-records-of-memory-2024:https://parkertoddbrooks.com/#playlists/pl-ptb-la-records-of-memory-2024</guid>
+      <pubDate>Mon, 01 Jan 2024 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>2024 End of Year Selects - Apple Music</description>
+    </item>
+    <item>
+      <title>PTB.LA: 2024</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-la-2024</link>
+      <guid isPermaLink="false">pl-ptb-la-2024:https://parkertoddbrooks.com/#playlists/pl-ptb-la-2024</guid>
+      <pubDate>Mon, 01 Jan 2024 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>PTB.EARTH: 2023 releases: Heavy Rotation, Summer Edition</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-earth-2023-releases-heavy-rotation-summer-edition</link>
+      <guid isPermaLink="false">pl-ptb-earth-2023-releases-heavy-rotation-summer-edition:https://parkertoddbrooks.com/#playlists/pl-ptb-earth-2023-releases-heavy-rotation-summer-edition</guid>
+      <pubDate>Thu, 31 Aug 2023 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>PTB.PARIS: Q2 2023</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-paris-q2-2023</link>
+      <guid isPermaLink="false">pl-ptb-paris-q2-2023:https://parkertoddbrooks.com/#playlists/pl-ptb-paris-q2-2023</guid>
+      <pubDate>Fri, 30 Jun 2023 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>PTB.PARIS: Q1 2023</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-paris-q1-2023</link>
+      <guid isPermaLink="false">pl-ptb-paris-q1-2023:https://parkertoddbrooks.com/#playlists/pl-ptb-paris-q1-2023</guid>
+      <pubDate>Fri, 31 Mar 2023 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>PTB.PARIS: January 2023</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-paris-january-2023</link>
+      <guid isPermaLink="false">pl-ptb-paris-january-2023:https://parkertoddbrooks.com/#playlists/pl-ptb-paris-january-2023</guid>
+      <pubDate>Tue, 31 Jan 2023 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>Music: 2022, a 63 minute review</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-music-2022-a-63-minute-review</link>
+      <guid isPermaLink="false">writing-music-2022-a-63-minute-review:https://parkertoddbrooks.com/#blog/writing-music-2022-a-63-minute-review</guid>
+      <pubDate>Sun, 01 Jan 2023 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>- Bear Blog - Bear Blog (Post)</description>
+    </item>
+    <item>
+      <title>PTB.EARTH: 2023</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-earth-2023</link>
+      <guid isPermaLink="false">pl-ptb-earth-2023:https://parkertoddbrooks.com/#playlists/pl-ptb-earth-2023</guid>
+      <pubDate>Sun, 01 Jan 2023 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>PTB.PARIS: 2022, a 63 minute review</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-paris-2022-a-63-minute-review</link>
+      <guid isPermaLink="false">pl-ptb-paris-2022-a-63-minute-review:https://parkertoddbrooks.com/#playlists/pl-ptb-paris-2022-a-63-minute-review</guid>
+      <pubDate>Sun, 01 Jan 2023 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>2022 End of Year Selects - Apple Music - Essay (Liner Notes)</description>
+    </item>
+    <item>
+      <title>Atypical Daydream: Episode 3</title>
+      <link>https://parkertoddbrooks.com/#blog/speaking-atypical-daydream-episode-3</link>
+      <guid isPermaLink="false">speaking-atypical-daydream-episode-3:https://parkertoddbrooks.com/#blog/speaking-atypical-daydream-episode-3</guid>
+      <pubDate>Thu, 27 Oct 2022 12:00:00 GMT</pubDate>
+      <category>Podcast</category>
+      <description>&quot;Parker Todd Brooks takes us to Berlin Germany, a city that is full of wonderfully odd nooks and crannies.&quot; —AD - Apple Podcasts - Apple Podcasts</description>
+    </item>
+    <item>
+      <title>PTB.PARIS: Hi Fi Dancing Plants, Spring/Summer 2022</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-paris-hi-fi-dancing-plants-spring-summer-2022</link>
+      <guid isPermaLink="false">pl-ptb-paris-hi-fi-dancing-plants-spring-summer-2022:https://parkertoddbrooks.com/#playlists/pl-ptb-paris-hi-fi-dancing-plants-spring-summer-2022</guid>
+      <pubDate>Wed, 31 Aug 2022 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>Who&apos;s Buying This Sh!t?: Episode 11</title>
+      <link>https://parkertoddbrooks.com/#blog/speaking-who-s-buying-this-sh-t-episode-11</link>
+      <guid isPermaLink="false">speaking-who-s-buying-this-sh-t-episode-11:https://parkertoddbrooks.com/#blog/speaking-who-s-buying-this-sh-t-episode-11</guid>
+      <pubDate>Thu, 07 Jul 2022 12:00:00 GMT</pubDate>
+      <category>Podcast</category>
+      <description>&quot;Parker covers the origins of Apple Music DJ Mixes and all things Ledger [ Market ] with Daouda Leonard, Nicholas Adler, and Champ Medici aka Cordell Broadus.&quot;</description>
+    </item>
+    <item>
+      <title>2021: A Review</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-2021-a-review</link>
+      <guid isPermaLink="false">pl-2021-a-review:https://parkertoddbrooks.com/#playlists/pl-2021-a-review</guid>
+      <pubDate>Fri, 01 Jan 2021 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>Apple Music DJ Mixes</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-apple-music-dj-mixes</link>
+      <guid isPermaLink="false">tech-apple-music-dj-mixes:https://parkertoddbrooks.com/#tech/tech-apple-music-dj-mixes</guid>
+      <pubDate>Tue, 01 Jan 2019 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>At Apple I led the work on DJ Mixes. A mix can hold dozens of records, some playing at once, some unreleased, some nobody can name. We built the system that found them, timed them, titled them and paid everyone inside, including the IDs. It paid three parties: every rights hol...</description>
+    </item>
+    <item>
+      <title>PTB.LA: Thanksgiving 2018 Mix</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-la-thanksgiving-2018-mix</link>
+      <guid isPermaLink="false">pl-ptb-la-thanksgiving-2018-mix:https://parkertoddbrooks.com/#playlists/pl-ptb-la-thanksgiving-2018-mix</guid>
+      <pubDate>Thu, 22 Nov 2018 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>PTB.LA: 2018 In Review</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-la-2018-in-review</link>
+      <guid isPermaLink="false">pl-ptb-la-2018-in-review:https://parkertoddbrooks.com/#playlists/pl-ptb-la-2018-in-review</guid>
+      <pubDate>Mon, 01 Jan 2018 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>PTB.LA: 2017</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-ptb-la-2017</link>
+      <guid isPermaLink="false">pl-ptb-la-2017:https://parkertoddbrooks.com/#playlists/pl-ptb-la-2017</guid>
+      <pubDate>Sun, 01 Jan 2017 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+    <item>
+      <title>The Sentence for #SXSW</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-sentence-sxsw</link>
+      <guid isPermaLink="false">tech-sentence-sxsw:https://parkertoddbrooks.com/#tech/tech-sentence-sxsw</guid>
+      <pubDate>Sat, 01 Mar 2014 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>At SXSW, you could make your own Beats Music Sentence (“I’m … &amp; feel like … with … to …”) and tweet it. I built the web app with Jonathan Elbom and Nils Ellis at the SXSW Hack Day. Credit: Beats Music · Product design</description>
+    </item>
+    <item>
+      <title>Beats Music + ArtistLink</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-beats-music-artistlink</link>
+      <guid isPermaLink="false">tech-beats-music-artistlink:https://parkertoddbrooks.com/#tech/tech-beats-music-artistlink</guid>
+      <pubDate>Wed, 01 Jan 2014 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>Credit: Topspin Media · Product design and integration - Vimeo (Beats Music + ArtistLink)</description>
+    </item>
+    <item>
+      <title>The Evolution of ‘Direct to Fan’</title>
+      <link>https://parkertoddbrooks.com/#blog/writing-the-evolution-of-direct-to-fan</link>
+      <guid isPermaLink="false">writing-the-evolution-of-direct-to-fan:https://parkertoddbrooks.com/#blog/writing-the-evolution-of-direct-to-fan</guid>
+      <pubDate>Sun, 09 Jun 2013 12:00:00 GMT</pubDate>
+      <category>Essay</category>
+      <description>Originally published in the New Music Seminar 2013 program guide, The New Rules of Engagement Five years after Topspin launched, what direct to fan had come to mean: first, tools that let artists reach fans organically on their own sites; then finding new fans wherever they li...</description>
+    </item>
+    <item>
+      <title>Spotify + ArtistLink</title>
+      <link>https://parkertoddbrooks.com/#tech/tech-spotify-artistlink</link>
+      <guid isPermaLink="false">tech-spotify-artistlink:https://parkertoddbrooks.com/#tech/tech-spotify-artistlink</guid>
+      <pubDate>Tue, 01 Jan 2013 12:00:00 GMT</pubDate>
+      <category>Project</category>
+      <description>I led the integration of Topspin’s ArtistLink into Spotify, enabling groundbreaking merchandise sales within a DSP: the first such integration in the streaming music industry. Credit: Topspin Media · Product design and integration - Vimeo (Get Your Merch on Spotify)</description>
+    </item>
+    <item>
+      <title>E FOR MUSIC</title>
+      <link>https://parkertoddbrooks.com/#playlists/pl-e-for-music</link>
+      <guid isPermaLink="false">pl-e-for-music:https://parkertoddbrooks.com/#playlists/pl-e-for-music</guid>
+      <pubDate>Mon, 01 Jan 1990 12:00:00 GMT</pubDate>
+      <category>Playlist</category>
+      <description>- Apple Music</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Player · Parker Todd Brooks</title>
+<!-- The big player. MIT License. Copyright (c) 2026 WIP Computer, Inc. Part of WIP Apple. -->
+<!-- The pop-out player is now the site's own player in its own window, in white (index.html?popout): the same code as
+     the phone's full player, so everything it has copies over. This address is kept for links made to the old pop-out
+     (player.html?album=… or ?pl=… or ?audio=…, with i and t): it goes on to the pop-out with the same track. The page
+     that opened it stays its opener, so the pop-out still borrows that page's audio and hands back to it. -->
+<script>location.replace('./?popout' + (location.search ? '&' + location.search.slice(1) : '') + location.hash);</script>
+</head>
+<body>
+<p><a href="./?popout">Open the player</a></p>
+</body>
+</html>
