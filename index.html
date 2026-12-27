@@ -1779,7 +1779,7 @@
   <script src="./js/photo-viewer.js?v=c7f87364"></script>
   <script src="./js/gestures.js?v=9a2c4df7"></script>
   <script src="./js/lesa-orb.js?v=6a402ac8"></script>
-  <script src="./js/content.js?v=6841fd88"></script>
+  <script src="./js/content.js?v=e2fd0d3d"></script>
   <script src="./js/highlight-to-share.js?v=624e8f39"></script>
   <script src="./js/site-shell.js?v=eb19519d"></script>
   <script src="./js/ai-disclosure.js?v=ecedff97"></script>
@@ -2597,10 +2597,15 @@ function linkLabel(url) {
       button.className = 'alt-link kit-copy';
       button.textContent = 'Copy prompt for your agent';
       button.setAttribute('aria-live', 'polite');
+      const rawGuide = sources[0].href.startsWith('https://github.com/wipcomputer/wip-dev-kit/tree/main/')
+        ? 'https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/' + sources[0].href.slice('https://github.com/wipcomputer/wip-dev-kit/tree/main/'.length).replace(/\/+$/, '') + '/SKILL.md'
+        : sources[0].href.startsWith('https://github.com/wipcomputer/wip-dev-kit/blob/main/')
+          ? 'https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/' + sources[0].href.slice('https://github.com/wipcomputer/wip-dev-kit/blob/main/'.length)
+          : 'https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/SKILL.md';
       const promptText = [
         'Add ' + heading.textContent + ' to my site, like https://parkertoddbrooks.com/#tech/' + heading.id + '.',
-        'Use the WIP Computer Dev Kit at ' + sources[0].href,
-        'Read SKILL.md. Adapt the example to my content and design, keep the MIT notice and show me a working preview.'
+        'Read ' + rawGuide + ' first (master guide: https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/SKILL.md; repo: https://github.com/wipcomputer/wip-dev-kit).',
+        'Adapt the example to my content and design, keep the MIT notice and show me a working preview.'
       ].join('\n');
       let reset;
       button.addEventListener('click', async () => {

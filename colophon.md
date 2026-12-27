@@ -8,7 +8,7 @@ How every piece of this site works, so you, or your agent, can read it, talk to 
 2. Replace js/content.js with your own words, dates, links and images (same shape: it sets window.SITE).
 3. Run `node scripts/build-md.mjs` to write index.md, llms.txt, colophon.md and the search data.
 4. Serve the folder from any static host. For playlists: `node scripts/fetch-tracklists.mjs`, then `enrich-tracklists.mjs`, `enrich-open-data.mjs` and `build-playlist-stats.mjs`.
-5. Or ask your agent: "Read https://parkertoddbrooks.com/colophon.md and build me the <feature> from it."
+5. Or ask your agent: "Read https://parkertoddbrooks.com/colophon.md and build me the `<feature>` from it."
 
 ## How the Site Is Built
 
@@ -16,7 +16,7 @@ How every piece of this site works, so you, or your agent, can read it, talk to 
 
 The whole site is one static HTML file; pages are addresses after the # (#home, #blog, #works, #tech, #playlists, #profile, #playlist-insights, #connections, #energy-grid, #terms, #privacy, #license, #credits).
 
-How: Each page is a <section data-page="...">; a small router shows the one that matches location.hash.
+How: Each page is a `<section data-page="...">`; a small router shows the one that matches location.hash.
 
 Where: index.html (sections), js/shared.js → installRouter()
 
@@ -468,7 +468,7 @@ Where: js/content.js (works.art: lead, image, gallery), index.html (entry, .is-l
 
 The foot of a page is a Technical note: one or two sentences on what's here, a direct link to the data, and an expandable "Use this with your AI" line (a question to try with the published data, then how to rebuild it for yourself, with the MIT license beside the scripts). The link to the next page sits below the note. The expandable text is mounted only when a visitor clicks to open it, and unmounts on close or route change, so no AI instructions sit hidden in the page HTML.
 
-How: <details data-ai-disclosure> empty in HTML until explicitly opened; "Calculated" dates come from playlist-stats.json → built, written in by the build.
+How: `<details data-ai-disclosure>` empty in HTML until explicitly opened; "Calculated" dates come from playlist-stats.json → built, written in by the build.
 
 Where: index.html (styles: .footnote, .footnote-ai, .footnote-nav); js/content.js (aiDisclosures); js/ai-disclosure.js
 

@@ -251,7 +251,7 @@ line();
     line();
   }
 }
-line(`Every track of every playlist above: ${link('tracklists.json', SITE_URL + '/data/tracklists.json')}, made by ${link('fetch-tracklists.mjs', 'https://github.com/wipcomputer/wip-dev-kit/blob/main/network-graph/reference/example-site/scripts/fetch-tracklists.mjs')}. Point your AI at the script to get the tracklists of your own Apple Music playlists.`);
+line(`Every track of every playlist above: ${link('tracklists.json', SITE_URL + '/data/tracklists.json')}, made by ${link('fetch-tracklists.mjs', 'https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/network-graph/reference/example-site/scripts/fetch-tracklists.mjs')}. Point your AI at the script to get the tracklists of your own Apple Music playlists.`);
 line(`What they show, read across all of them: ${link('notes on the playlists', SITE_URL + '/data/tracklists-notes.md')}.`);
 {
   const st = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/playlist-stats.json'), 'utf8'));
@@ -322,7 +322,7 @@ fs.writeFileSync(path.join(ROOT, 'index.md'), cleanPlain(out.join('\n')));
     '2. Replace js/content.js with your own words, dates, links and images (same shape: it sets window.SITE).',
     '3. Run `node scripts/build-md.mjs` to write index.md, llms.txt, colophon.md and the search data.',
     '4. Serve the folder from any static host. For playlists: `node scripts/fetch-tracklists.mjs`, then `enrich-tracklists.mjs`, `enrich-open-data.mjs` and `build-playlist-stats.mjs`.',
-    '5. Or ask your agent: "Read ' + SITE_URL + '/colophon.md and build me the <feature> from it."', ''];
+    '5. Or ask your agent: "Read ' + SITE_URL + '/colophon.md and build me the `<feature>` from it."', ''];
   for (const sec of S.colophon || []) {
     col.push('## ' + sec.title, '');
     for (const [name, what, how, where] of sec.items) {
@@ -354,10 +354,10 @@ const llms = [
   `- [MCP server](${SITE_URL}/mcp): read-only Streamable HTTP endpoint to search and read the archive and Network Graph`,
   `- [JSON discovery document](${SITE_URL}/api): formats, discovery URLs, MCP metadata, sections, datasets, and skills`,
   `- [Markdown discovery index](${SITE_URL}/sitemap.md): compact index of every section and entry`,
-  `- [Skills and guides](${SITE_URL}/skills.md): reusable MIT-licensed Dev Kit components and site setup guides`,
+  `- [Skills and guides](${SITE_URL}/skills.md): reusable MIT-licensed Dev Kit components and site setup guides (raw Dev Kit guide: https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/SKILL.md)`,
   `- [RSS feed](${SITE_URL}/rss.xml): chronological RSS 2.0 feed of dated writing, podcasts, playlists, and projects`,
   `- [Colophon](${SITE_URL}/colophon.md): every feature of the site, what it does and how it's built`,
-  `- [Playlist tracklists](${SITE_URL}/data/tracklists.json): every track of every playlist on the site (JSON), made by [fetch-tracklists.mjs](https://github.com/wipcomputer/wip-dev-kit/blob/main/network-graph/reference/example-site/scripts/fetch-tracklists.mjs)`,
+  `- [Playlist tracklists](${SITE_URL}/data/tracklists.json): every track of every playlist on the site (JSON), made by [fetch-tracklists.mjs](https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/network-graph/reference/example-site/scripts/fetch-tracklists.mjs)`,
   `- [Notes on the playlists](${SITE_URL}/data/tracklists-notes.md): what the tracklists show, read across all of them`,
   `- [Playlist stats](${SITE_URL}/data/playlist-stats.json): top artists, labels, songs, genres, eras, year by year, and each playlist's own numbers (JSON; page at ${SITE_URL}/#playlist-insights)`,
   '',
