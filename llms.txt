@@ -15,10 +15,10 @@
 - [MCP server](https://parkertoddbrooks.com/mcp): read-only Streamable HTTP endpoint to search and read the archive and Network Graph
 - [JSON discovery document](https://parkertoddbrooks.com/api): formats, discovery URLs, MCP metadata, sections, datasets, and skills
 - [Markdown discovery index](https://parkertoddbrooks.com/sitemap.md): compact index of every section and entry
-- [Skills and guides](https://parkertoddbrooks.com/skills.md): reusable MIT-licensed Dev Kit components and site setup guides
+- [Skills and guides](https://parkertoddbrooks.com/skills.md): reusable MIT-licensed Dev Kit components and site setup guides (raw Dev Kit guide: https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/SKILL.md)
 - [RSS feed](https://parkertoddbrooks.com/rss.xml): chronological RSS 2.0 feed of dated writing, podcasts, playlists, and projects
 - [Colophon](https://parkertoddbrooks.com/colophon.md): every feature of the site, what it does and how it's built
-- [Playlist tracklists](https://parkertoddbrooks.com/data/tracklists.json): every track of every playlist on the site (JSON), made by [fetch-tracklists.mjs](https://github.com/wipcomputer/wip-dev-kit/blob/main/network-graph/reference/example-site/scripts/fetch-tracklists.mjs)
+- [Playlist tracklists](https://parkertoddbrooks.com/data/tracklists.json): every track of every playlist on the site (JSON), made by [fetch-tracklists.mjs](https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/network-graph/reference/example-site/scripts/fetch-tracklists.mjs)
 - [Notes on the playlists](https://parkertoddbrooks.com/data/tracklists-notes.md): what the tracklists show, read across all of them
 - [Playlist stats](https://parkertoddbrooks.com/data/playlist-stats.json): top artists, labels, songs, genres, eras, year by year, and each playlist's own numbers (JSON; page at https://parkertoddbrooks.com/#playlist-insights)
 

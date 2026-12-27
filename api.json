@@ -102,12 +102,67 @@
   "skills": [
     {
       "name": "WIP Computer Dev Kit",
-      "url": "https://github.com/wipcomputer/wip-dev-kit",
+      "url": "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/SKILL.md",
       "license": "MIT"
     },
     {
       "name": "WIP Computer Web MCP Kit",
-      "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/web-mcp",
+      "url": "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web-mcp/SKILL.md",
+      "license": "MIT"
+    },
+    {
+      "name": "Ask (WIP Computer Ask Kit)",
+      "url": "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/ask/SKILL.md",
+      "license": "MIT"
+    },
+    {
+      "name": "Connect MCP",
+      "url": "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/connect-mcp/SKILL.md",
+      "license": "MIT"
+    },
+    {
+      "name": "AI Disclosure",
+      "url": "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/ai-disclosure/SKILL.md",
+      "license": "MIT"
+    },
+    {
+      "name": "Generated Files Freshness Checker",
+      "url": "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/generated-files/README.md",
+      "license": "MIT"
+    },
+    {
+      "name": "Highlight to Share",
+      "url": "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/highlight-to-share/SKILL.md",
+      "license": "MIT"
+    },
+    {
+      "name": "Infinite UI: Photo Viewer",
+      "url": "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/infinite-ui/photo-viewer/SKILL.md",
+      "license": "MIT"
+    },
+    {
+      "name": "Infinite UI: Page Gestures",
+      "url": "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/infinite-ui/gestures/SKILL.md",
+      "license": "MIT"
+    },
+    {
+      "name": "Infinite UI: Player Handoff (Design Reference)",
+      "url": "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/infinite-ui/player-handoff/SKILL.md",
+      "license": "MIT"
+    },
+    {
+      "name": "Gallery Badge",
+      "url": "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/gallery-badge/SKILL.md",
+      "license": "MIT"
+    },
+    {
+      "name": "Type Size",
+      "url": "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/type-size/SKILL.md",
+      "license": "MIT"
+    },
+    {
+      "name": "Page Dictate (Owner Reference)",
+      "url": "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/page-dictate/SKILL.md",
       "license": "MIT"
     },
     {
@@ -122,17 +177,12 @@
     },
     {
       "name": "Aptik Music Player",
-      "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/apple/tools/web-player",
-      "license": "MIT"
-    },
-    {
-      "name": "Infinite UI and Highlight to Share",
-      "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/web",
+      "url": "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/apple/tools/web-player/SKILL.md",
       "license": "MIT"
     },
     {
       "name": "Lesa Web Orb",
-      "url": "https://github.com/wipcomputer/wip-dev-kit/tree/main/lesa",
+      "url": "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/lesa/SKILL.md",
       "license": "MIT"
     },
     {

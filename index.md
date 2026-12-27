@@ -720,7 +720,7 @@ Some years ago, all my Apple Music playlists in subfolders got scrambled and mos
 - 2015 - [Apple Music Replay: 2015](https://music.apple.com/us/playlist/replay-2015/pl.rp-ZkkpiBend0)
   - [Apple Music](https://music.apple.com/us/playlist/replay-2015/pl.rp-ZkkpiBend0)
 
-Every track of every playlist above: [tracklists.json](https://parkertoddbrooks.com/data/tracklists.json), made by [fetch-tracklists.mjs](https://github.com/wipcomputer/wip-dev-kit/blob/main/network-graph/reference/example-site/scripts/fetch-tracklists.mjs). Point your AI at the script to get the tracklists of your own Apple Music playlists.
+Every track of every playlist above: [tracklists.json](https://parkertoddbrooks.com/data/tracklists.json), made by [fetch-tracklists.mjs](https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/network-graph/reference/example-site/scripts/fetch-tracklists.mjs). Point your AI at the script to get the tracklists of your own Apple Music playlists.
 What they show, read across all of them: [notes on the playlists](https://parkertoddbrooks.com/data/tracklists-notes.md).
 
 ### Playlist Insights
