@@ -232,6 +232,7 @@
       let hash = (location.hash || '').replace(/^#\//, '').replace(/^#/, '');
       // A link into a page, #page/anchor (Highlight to share makes these): show the page, keep the address
       // as #page (other code reads it), then scroll to the anchor once it exists.
+      if (window.PTB.unmountAiDisclosures) window.PTB.unmountAiDisclosures();
       let anchor = ''; const slash = hash.indexOf('/');
       if (slash > 0) { anchor = decodeURIComponent(hash.slice(slash + 1)); hash = hash.slice(0, slash); history.replaceState(null, '', '#' + hash); }
       const target = hash || defaultPage || 'home';

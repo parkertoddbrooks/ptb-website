@@ -2,9 +2,11 @@
 import './dev-kit.mjs';
 import { fileURLToPath } from 'node:url';
 import { checkGenerated } from './check-generated.mjs';
+import { checkAiDisclosures } from './check-ai-disclosures.mjs';
 
+const root = fileURLToPath(new URL('../', import.meta.url));
 const count = checkGenerated({
-  root: fileURLToPath(new URL('../', import.meta.url)),
+  root,
   script: 'scripts/build-md.mjs',
   inputs: ['scripts', 'js', 'css', 'media', 'data', 'use', 'mcp/build-index.mjs', 'mcp/site.config.json', 'index.html'],
   outputs: [
@@ -23,4 +25,11 @@ const count = checkGenerated({
   ],
   inPlace: ['index.html'],
 });
-console.log(count, 'generated files match the source');
+const ai = checkAiDisclosures({
+  root,
+  html: 'index.html',
+  expectedDisclosures: ['playlists', 'playlist-insights', 'connections'],
+  guidePaths: ['use/network-graph.md', 'use/playlist-insights.md'],
+  scanFiles: ['js/content.js', 'js/ai-disclosure.js', 'colophon.md', 'index.md', 'llms.txt', 'skills.md', 'api.json', 'sitemap.md'],
+});
+console.log(count, 'generated files match the source;', ai.disclosures, 'AI disclosures and', ai.guides, 'guides verified');

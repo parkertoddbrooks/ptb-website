@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const files = [
   'web/generated-files/check-generated.mjs',
+  'web/ai-disclosure/check-ai-disclosures.mjs',
+  'web/ai-disclosure/ai-disclosure.js',
   'web-mcp/server/agent-surfaces.mjs',
   'web/type-size/type-size.css',
   'web/highlight-to-share/highlight-to-share.js',

@@ -2,6 +2,8 @@
   "revision": "snapshot",
   "files": {
     "web/generated-files/check-generated.mjs": "a7be206c303e88edbb0bb8fc093077196f149bef2b3b5030f91a6ca48574d625",
+    "web/ai-disclosure/check-ai-disclosures.mjs": "ed0168431662c49aa93fe943f1760a5af03f2af2ad91f55d46e9017198857784",
+    "web/ai-disclosure/ai-disclosure.js": "ecedff97a39a5cba12bcff4889507bb3f4096992b910256e4d5a40a5f10f7577",
     "web-mcp/server/agent-surfaces.mjs": "dec4b1ee4f151576cf48ca29b58626345b937e7912e4384cd0240d2f6dd5ab82",
     "web/type-size/type-size.css": "81f919b73e63a424fe5cf2de5a7506b382aad0246d56b8d25e24da0159efe0e1",
     "web/highlight-to-share/highlight-to-share.js": "624e8f3960c565278daaa4bfab7ea67bf65f371e871121b87d77f7dc3a3ef9f6",

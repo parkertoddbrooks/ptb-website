@@ -799,8 +799,10 @@
     .tech-note .fold-toggle { display: inline-flex; margin-bottom: 0; }
     .tech-note .fold-body { margin-top: 10px; }
     .tech-note .fold-body[hidden] { display: none; }
-    /* Use it with your AI: the prompt, shown in full, then Send to Claude and the guide. */
+    /* Use it with your AI: the prompt, shown in full, then copy and guide links. */
     .ai-use .ai-explain { font-size: calc(14px * var(--ts)) !important; }
+    .ai-use button.tech-note-link { border: 0; background: none; padding: 0; cursor: pointer; text-align: left; }
+    .ai-use button.tech-note-link:hover { opacity: .7; }
     .kit-copy { display: block; border: 0; background: none; padding: 0; cursor: pointer; font: inherit; text-align: inherit; color: inherit; }
     .kit-copy:hover { text-decoration: underline; }
     .ai-use .ai-prompt { margin: 12px 0 0; padding: 12px 14px; border-left: 2px solid var(--border); font-family: var(--font-mono); font-size: calc(12.5px * var(--ts)); line-height: 1.7; color: var(--fg); max-width: 640px; }
@@ -1796,10 +1798,8 @@
             <h4>Technical note</h4>
             <p>I’ve saved the tracks from my public Apple Music playlists here, in playlist order, with the artists credited on each track.</p>
             <p><a class="site-link" href="data/tracklists.json" target="_blank" rel="noopener">Tracklists (JSON) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
-            <details class="footnote-ai">
+            <details class="footnote-ai" data-ai-disclosure="playlists">
               <summary>Use this with your AI</summary>
-              <p>Give your AI the tracklists and a question. Try “Which songs turn up in both my DJ crates and my annual Replays?” The file includes the track order, artist credits, and counting rules.</p>
-              <p>To save your own collection, give your AI your public Apple Music playlist links and the fetch script. Ask it to adapt the script to your list and save the result as JSON. <a class="site-link" href="https://github.com/wipcomputer/wip-dev-kit/blob/main/network-graph/reference/example-site/scripts/fetch-tracklists.mjs" target="_blank" rel="noopener">Fetch script <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span class="sep">·</span> <a class="site-link" href="https://github.com/wipcomputer/wip-dev-kit/blob/main/LICENSE" target="_blank" rel="noopener">MIT license <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
             </details>
           </div>
           <p class="footnote-nav"><a class="site-link" href="#playlist-insights">Explore Playlist Insights <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
@@ -1818,10 +1818,8 @@
             <p>I wanted to see where the records I chose for playlists overlap with the ones I kept playing. These figures compare my playlists and DJ crates with Apple Music Replay. The numbers count playlist appearances. Replay supplies the yearly rankings. In the Titles leaves out short common words (the, and, you, for…) and version labels (remix, mix, edit, mixed, version…).</p>
             <p><a class="site-link" href="data/tracklists-notes.md" target="_blank" rel="noopener">How the records were counted <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span class="sep">·</span> <a class="site-link" href="data/playlist-stats.json" target="_blank" rel="noopener">Statistics (JSON) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
             <p>Calculated <span data-stats-built>December 3, 2026</span></p>
-            <details class="footnote-ai">
+            <details class="footnote-ai" data-ai-disclosure="playlist-insights">
               <summary>Use this with your AI</summary>
-              <p>For a question about the figures on this page, start with the statistics file and its <code>rules</code>. For a question about a particular song, credit, or sequence, use the tracklists. <a class="site-link" href="data/playlist-stats.json" target="_blank" rel="noopener">Statistics <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span class="sep">·</span> <a class="site-link" href="data/tracklists.json" target="_blank" rel="noopener">Tracklists <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
-              <p>To build the same analysis for your own public playlists, adapt the fetch script to your playlist links, run the enrichment script to add Apple catalog details, then build the statistics. <a class="site-link" href="https://github.com/wipcomputer/wip-dev-kit/blob/main/network-graph/reference/example-site/scripts/fetch-tracklists.mjs" target="_blank" rel="noopener">1. Fetch tracklists <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span class="sep">·</span> <a class="site-link" href="https://github.com/wipcomputer/wip-dev-kit/blob/main/network-graph/reference/example-site/scripts/enrich-tracklists.mjs" target="_blank" rel="noopener">2. Enrich tracks <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span class="sep">·</span> <a class="site-link" href="https://github.com/wipcomputer/wip-dev-kit/blob/main/network-graph/reference/example-site/scripts/build-playlist-stats.mjs" target="_blank" rel="noopener">3. Build statistics <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span class="sep">·</span> <a class="site-link" href="https://github.com/wipcomputer/wip-dev-kit/blob/main/LICENSE" target="_blank" rel="noopener">MIT license <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
             </details>
           </div>
           <p class="footnote-nav"><a class="site-link back" href="#playlists"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Back to Playlists</a></p>
@@ -1840,10 +1838,8 @@
             <h4>Technical note</h4>
             <p>Every dot is someone or something on this site, and every line says how they connect: a credit, my role, a link between entries, or a sentence I wrote. Lines from the writing quote the sentence and point back to it. The map is built from the published site, so it grows when the notebook does. Each model under the filter builds its own map from the same notebook.</p>
             <p><a class="site-link" href="data/connections/claude-opus-5-5/graph.json" target="_blank" rel="noopener">Graph (JSON) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
-            <details class="footnote-ai">
+            <details class="footnote-ai" data-ai-disclosure="connections">
               <summary>Use this with your AI</summary>
-              <p>Ask it what two people or projects have in common, and have it cite the entries. Start with <code>graph.json</code> and its <code>howToRead</code>: each edge names the entry that supports it (<code>src.node</code>) and, for the writing, the sentence (<code>src.quote</code>). The listening layer is separate, in <code>playlists.json</code>. <a class="site-link" href="data/connections/claude-opus-5-5/graph.json" target="_blank" rel="noopener">Graph (JSON) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span class="sep">·</span> <a class="site-link" href="data/connections/claude-opus-5-5/playlists.json" target="_blank" rel="noopener">Playlists layer (JSON) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span class="sep">·</span> <a class="site-link" href="data/connections/claude-opus-5-5/story-links.json" target="_blank" rel="noopener">From the writing (JSON) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
-              <p>To build one for your own site, adapt the build script to your data, MIT licensed. <a class="site-link" href="https://github.com/wipcomputer/wip-dev-kit/blob/main/network-graph/reference/example-site/scripts/build-graph-claude-opus-5-5.mjs" target="_blank" rel="noopener">Build script (JavaScript) <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span class="sep">·</span> <a class="site-link" href="https://github.com/wipcomputer/wip-dev-kit/blob/main/LICENSE" target="_blank" rel="noopener">MIT license <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
             </details>
           </div>
         </div>
@@ -2554,11 +2550,12 @@
   <script src="./js/photo-viewer.js?v=c7f87364"></script>
   <script src="./js/gestures.js?v=9a2c4df7"></script>
   <script src="./js/lesa-orb.js?v=6a402ac8"></script>
-  <script src="./js/content.js?v=956502e6"></script>
+  <script src="./js/content.js?v=a3191712"></script>
   <script src="./js/highlight-to-share.js?v=624e8f39"></script>
+  <script src="./js/ai-disclosure.js?v=ecedff97"></script>
   <script src="./js/musickit-config.js?v=ff6d10f1"></script>
   <script src="./js/aptik-player.js?v=7f492cac"></script>
-  <script src="./js/shared.js?v=4d027f53"></script>
+  <script src="./js/shared.js?v=f99fa6b7"></script>
   <script src="./js/waves.js?v=8eeb1f8f"></script>
   <script src="./js/network-graph.js?v=c304eebe"></script>
   <script>
@@ -2880,7 +2877,7 @@ function linkLabel(url) {
     const foldSet = (b, open) => { b.setAttribute('aria-expanded', String(open)); const body = b.nextElementSibling; if (body) body.hidden = !open; };
     // Every fold (Project notes, Use it with your AI) opens and closes on a click only; rolling over does nothing.
     document.addEventListener('click', e => {
-      const b = e.target.closest('.fold-toggle'); if (!b) return;
+      const b = e.target.closest('.fold-toggle'); if (!b || b.closest('[data-ai-fold]')) return;
       if (b.getAttribute('aria-expanded') === 'true') { delete b.dataset.pinned; foldSet(b, false); } else { b.dataset.pinned = '1'; foldSet(b, true); }
     });
     // An entry's headline can open pictures instead of a link: titlePic (one) or titleGallery (a set, stepped through
@@ -3144,7 +3141,7 @@ function linkLabel(url) {
       window.PTB.openShared = el => {
         const box = el.closest('.credit-entry, .tech-card, .playlist-card, .index-list li, .chapter, #home-art'); if (!box) return;   // a whole section stays as it is
         box.querySelectorAll('.ce-more-toggle[aria-expanded="false"]').forEach(b => { if (!b.closest('.ce-tl')) b.click(); });   // DJ mixes' Tracklists stay closed
-        box.querySelectorAll('.fold').forEach(f => { const t = f.querySelector('.fold-toggle'), body = f.querySelector('.fold-body'); if (t && body && body.hidden) { t.setAttribute('aria-expanded', 'true'); t.dataset.pinned = '1'; body.hidden = false; } });
+        box.querySelectorAll('.fold:not([data-ai-fold]):not(.ai-use)').forEach(f => { const t = f.querySelector('.fold-toggle'), body = f.querySelector('.fold-body'); if (t && body && body.hidden) { t.setAttribute('aria-expanded', 'true'); t.dataset.pinned = '1'; body.hidden = false; } });
         box.querySelectorAll('.pl-tracks-toggle[aria-expanded="false"]').forEach(b => b.click());
       };
       window.PTB.openTrack = async (id, n) => {
@@ -3346,7 +3343,7 @@ function linkLabel(url) {
                 ${t.noteLinksInside ? '' : noteLinksHtml(t)}
               </div>` : ''}
               ${t.alsoIn ? `<p class="tech-also">Also in ${t.alsoIn}</p>` : ''}   <!-- a plain mention, not a link (On This Site cards: the same entry in Apps & Tools) -->
-              ${t.aiPrompt ? `<div class="tech-note fold fold-click ai-use"><button type="button" class="fold-toggle tech-note-label" aria-expanded="false"><span class="tri" aria-hidden="true">▸</span>Use it with your AI</button><div class="fold-body" hidden><p class="ai-explain">This is the exact prompt. Send to Claude opens a new Claude chat with it filled in; it only asks for help setting this up on your own site, and you approve each step. Read the full guide first if you like.</p><blockquote class="ai-prompt">${t.aiPrompt.text}</blockquote><a class="tech-note-link" href="https://claude.ai/new?q=${encodeURIComponent(t.aiPrompt.text)}" target="_blank" rel="noopener">${keepArrow('Send to Claude')}</a><a class="tech-note-link" href="${t.aiPrompt.md}" target="_blank" rel="noopener">${keepArrow('Read the guide (Markdown)')}</a></div></div>` : ''}   <!-- the prompt is always shown before it can be sent -->
+              ${t.aiPrompt && t.anchor ? `<div class="tech-note fold fold-click ai-use" data-ai-fold="${t.anchor}"><button type="button" class="fold-toggle tech-note-label" aria-expanded="false"><span class="tri" aria-hidden="true">▸</span>Use it with your AI</button></div>` : ''}   <!-- body mounts on explicit open via js/ai-disclosure.js -->
               ${t.image && !t.image.text ? `<figure class="tech-figure"><a href="${t.image.src}" target="_blank" rel="noopener"><img src="${t.image.src}" width="${t.image.width}" height="${t.image.height}" alt="${t.image.alt}" loading="lazy" decoding="async"></a>${t.image.caption ? `<figcaption>${t.image.caption}</figcaption>` : ''}</figure>` : ''}
             </div>
             <div class="alt-links">${links}</div>
@@ -3388,6 +3385,30 @@ function linkLabel(url) {
         }
       });
       sources[0].after(button);
+    }
+    if (window.AiDisclosure) {
+      const aiPrompts = new Map();
+      for (const g of S.techGroups || []) {
+        for (const t of g.items || []) {
+          if (t.aiPrompt && t.anchor) {
+            aiPrompts.set(t.anchor, {
+              text: t.aiPrompt.text,
+              guideHref: t.aiPrompt.md,
+              guideLabel: 'Read the guide (Markdown)',
+            });
+          }
+        }
+      }
+      const aiDisclosure = window.AiDisclosure.install({
+        disclosures: S.aiDisclosures || {},
+        prompts: aiPrompts,
+        linkClass: 'site-link',
+        linkIcon: external => lucide(external ? 'arrow-up-right' : 'arrow-right'),
+        explain: 'This is the exact prompt. Copy it and send it to your AI; it only asks for help setting this up on your own site, and you approve each step. Read the full guide first if you like.',
+        copyLabel: 'Copy prompt to send to your AI',
+        copiedLabel: 'Copied: paste into your AI',
+      });
+      window.PTB.unmountAiDisclosures = () => aiDisclosure.unmountAll();
     }
     buildJumpsMenus();  // now that Tech's sections exist
     // Breadcrumbs: once a page's title has scrolled up under the top bar, a slim line just below it says
