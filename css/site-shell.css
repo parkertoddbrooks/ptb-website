@@ -121,6 +121,8 @@ footer.site .colophon { font-family: var(--font-mono); font-size: calc(12px * va
 footer.site .colophon .machine { margin-top: 16px; }
 footer.site .colophon .machine-toggles,
 footer.site .machine--end .machine-toggles { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+footer.site .colophon .machine-toggles:empty,
+footer.site .machine--end .machine-toggles:empty { display: none; }
 footer.site nav.machine-links { padding-top: 1lh; }
 footer.site .colophon .machine a { color: var(--fg-heading); }
 footer.site .colophon .machine .sep,
@@ -134,6 +136,7 @@ footer.site .col-head {
   letter-spacing: 0.16em; text-transform: uppercase;
   color: var(--fg-muted); margin: 0;
 }
+footer.site .col-head--sub { margin-top: 16px; }
 footer.site .sections, footer.site .links {
   display: flex; flex-direction: column; gap: 6px;
 }
@@ -141,6 +144,22 @@ footer.site .sections a, footer.site .links a {
   font-family: var(--font-mono); font-size: calc(12px * var(--ts));
   letter-spacing: 0.08em; color: var(--fg-heading);
 }
+footer.site [data-ask-link] { font-style: italic; }
+footer.site .footer-app-row {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--font-mono); font-size: calc(12px * var(--ts));
+  letter-spacing: 0.08em; color: var(--fg-heading); line-height: 1.7;
+}
+footer.site .footer-app-row .hts-slot,
+footer.site .footer-app-row .lesa-slot { display: inline-flex; align-items: center; }
+footer.site .footer-app-row .hts-toggle { white-space: nowrap; }
+footer.site .footer-apps a.footer-info {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  color: var(--fg-muted); padding: 3px; margin: -3px; line-height: 0;
+}
+footer.site .footer-apps a.footer-info:hover,
+footer.site .footer-apps a.footer-info:focus-visible { color: var(--fg-heading); opacity: 1; }
+footer.site .footer-apps a.footer-info svg { width: calc(13px * var(--ts)); height: calc(13px * var(--ts)); }
 footer.site .links a:has(.link-mark) { display: inline-flex; align-items: center; }
 footer.site .links .link-mark { display: inline-flex; align-items: center; justify-content: center; flex: none; width: calc(14px * var(--ts)); height: calc(14px * var(--ts)); margin-right: 9px; color: #6b6b6b; }
 footer.site .links a:hover .link-mark { color: var(--fg-heading); }

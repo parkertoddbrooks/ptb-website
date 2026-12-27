@@ -166,10 +166,9 @@ A notebook by Parker Todd Brooks: a personal, chronological archive of writing, 
 - [Topspin](https://parkertoddbrooks.com/#tech/sec-topspin)
 - [Topspin Labs](https://parkertoddbrooks.com/#tech/sec-topspin-labs)
 
-### Project (52)
+### Project (51)
 
 - [Aptik Music Player](https://parkertoddbrooks.com/#tech/tech-site-aptik-music)
-- [Network Graph](https://parkertoddbrooks.com/#tech/tech-site-network-graph)
 - [Ask Parker.](https://parkertoddbrooks.com/#tech/tech-site-ask-parker)
 - [MCP Server](https://parkertoddbrooks.com/#tech/tech-site-mcp-server)
 - [Markdown](https://parkertoddbrooks.com/#tech/tech-site-markdown)

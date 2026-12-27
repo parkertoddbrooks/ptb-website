@@ -2095,28 +2095,6 @@
       "status": null
     },
     {
-      "id": "tech-site-network-graph",
-      "title": "Network Graph",
-      "kind": "Project",
-      "date": null,
-      "url": "https://parkertoddbrooks.com/#tech/tech-site-network-graph",
-      "people": [],
-      "tags": [
-        "On This Site",
-        "Live"
-      ],
-      "text": "A map of everything on this site and how it connects: people, records, films, photos, places and playlists, each line with its source. Point at a dot to bring its connections forward, click to follow them, and scrub the timeline to see a year. It’s MIT licensed, so you can add it to your own site.\n\nQuestions is the other half. The graph only knows what’s written down, so each day the model asks about the gaps it finds: who is in a photo, how two people met, what a credit really was. You answer by voice or by typing, on the Mac or the iPhone. The answers stay on your own machine, and nothing goes on the map until you approve it. Questions runs locally and comes in the same repo, with Playlist Insights.\n\n- [Network Graph (Page)](https://parkertoddbrooks.com/#connections)",
-      "links": [
-        {
-          "label": "Network Graph (Page)",
-          "url": "https://parkertoddbrooks.com/#connections"
-        }
-      ],
-      "page": "tech",
-      "section": "On This Site",
-      "status": null
-    },
-    {
       "id": "tech-site-ask-parker",
       "title": "Ask Parker.",
       "kind": "Project",
@@ -2437,7 +2415,8 @@
       "url": "https://parkertoddbrooks.com/#tech/tech-network-graph",
       "people": [],
       "tags": [
-        "Apps & Tools"
+        "Apps & Tools",
+        "On This Site"
       ],
       "text": "A map of everything on this site and how it connects: people, records, films, photos, places and playlists, each line with its source. Point at a dot to bring its connections forward, click to follow them, and scrub the timeline to see a year. It’s MIT licensed, so you can add it to your own site.\n\nQuestions is the other half. The graph only knows what’s written down, so each day the model asks about the gaps it finds: who is in a photo, how two people met, what a credit really was. You answer by voice or by typing, on the Mac or the iPhone. The answers stay on your own machine, and nothing goes on the map until you approve it. Questions runs locally and comes in the same repo, with Playlist Insights.\n\n- [Network Graph (Page)](https://parkertoddbrooks.com/#connections)\n- [Network Graph (Code)](https://github.com/wipcomputer/wip-dev-kit/tree/main/network-graph)",
       "links": [
