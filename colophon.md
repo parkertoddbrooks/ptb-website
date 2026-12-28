@@ -74,6 +74,22 @@ How: Hangs from the top bar (absolutely positioned), so it never pushes the page
 
 Where: index.html → breadcrumbs(); class .crumbs
 
+### Home feed
+
+A curated two-column index of essays, stories, mixes, art and technology excerpts in independent vertical stacks, with expandable stories and an infinity reveal (More loose notes) at the bottom. Versioned alongside the original Home layout under a site-wide Design and page-version registry.
+
+How: Card order and metadata live in data/home-feed.json; js/home-feed.js renders the feed and manages version state.
+
+Where: data/home-feed.json, css/home-feed.css, js/home-feed.js
+
+### Back pill
+
+Clicking an internal Explore link opens a floating Back pill beneath the top bar wordmark that returns you to the exact page and scroll position you left. It shifts dynamically beneath the scroll breadcrumb strip and the Previous runway divider line.
+
+How: A history stack in js/home-feed.js records origin route and scrollY and keeps CSS top-offset variables in sync.
+
+Where: js/home-feed.js, css/home-feed.css
+
 ### Page to page
 
 Desktop: keep scrolling past the end and the next page slides up once you're 20% of a screen past the footer, the top bar filling as you push. Phones and tablets, like a feed: scroll on past the footer into "Next" and half a screen in the next page slides up; each page opens just past a "Previous" runway above its title, and scrolling up into it half of a screen brings the previous page down (clear of Safari's pull-to-refresh). A slower, gentler slide. The slide ends where the new page rests (under the top bar), and the rest of the trackpad swipe that turned the page is absorbed, so the page stops where it lands instead of coasting past its top and snapping back.

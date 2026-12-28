@@ -1,0 +1,1043 @@
+// Site-wide Design / Page-Version registry ("Winamp skins") + Design 01 v02 home feed
+// and Tailscale-only Admin bar anchored directly underneath the sticky top nav.
+(() => {
+  const S = window.SITE;
+  if (!S) return;
+
+  const VERSION_KEY = 'ptb:home-version';
+  const DESIGN_KEY = 'ptb:site-design';
+  const ADMIN_MODE_KEY = 'ptb:home-admin-mode';
+  const ADMIN_OFF_KEY = 'ptb:admin-hidden';
+  const ADMIN_COLLAPSED_KEY = 'ptb:admin-nav-collapsed';
+
+  const esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const escAttr = t => esc(t).replace(/"/g, '&quot;');
+  const safeHref = u => (/^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '');
+  const inlineMd = t => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  const slugify = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const jumpHref = l => '#' + l.page + (l.section ? '/' + l.section : '');
+
+  const SVG = {
+    arrowRight: '<svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+    arrowUpRight: '<svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>',
+    infinity: '<span class="hf-inf-wrap" aria-hidden="true"><svg class="hf-inf-svg" viewBox="0 0 24 24"><path d="M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8"/></svg><span class="hf-inf-iri"></span></span>',
+    chevronDown: '<svg class="hf-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    selectChev: '<svg class="ptb-select-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    play: '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.7v14.6c0 1 1.1 1.6 1.9 1.1l11.4-7.3c.8-.5.8-1.7 0-2.2L9.1 3.6c-.8-.5-1.9.1-1.9 1.1z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.6" y="4" width="4.6" height="16" rx="1.6"/><rect x="13.8" y="4" width="4.6" height="16" rx="1.6"/></svg>',
+    grip: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>',
+    eyeOff: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>',
+    foldOn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg>',
+    foldOff: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>',
+    closeX: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>',
+    up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>',
+    down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>',
+    toRight: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
+    toLeft: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>',
+    foldInf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8"/></svg>',
+  };
+
+  // --- Site-wide Design / Page-Version registry ("Winamp skins") ---
+  const designs = {
+    'design-01': {
+      id: 'design-01',
+      label: 'Design 01',
+      pages: {
+        home: [
+          { id: 'v01', label: 'v01 home' },
+          { id: 'v02', label: 'v02 home' },
+        ],
+        blog: [{ id: 'v01', label: 'v01 words' }],
+        works: [{ id: 'v01', label: 'v01 works' }],
+        tech: [{ id: 'v01', label: 'v01 tech' }],
+        playlists: [{ id: 'v01', label: 'v01 playlists' }],
+        profile: [{ id: 'v01', label: 'v01 profile' }],
+      },
+    },
+  };
+
+  const state = {
+    design: 'design-01',
+    pageVersions: { home: 'v02', blog: 'v01', works: 'v01', tech: 'v01', playlists: 'v01', profile: 'v01' },
+    tailscale: false,
+    adminEnabled: true,    // footer "Admin on / off"
+    adminCollapsed: false, // top bar "Hide / Admin"
+    adminMode: false,      // top bar "Public / Admin"
+    expanded: false,
+    openFolds: Object.create(null),
+    feed: null,
+    savedSnapshot: '',
+    dirty: false,
+    saving: false,
+    statusText: '',
+    previews: null,
+  };
+
+  const currentRoute = () => {
+    const active = document.querySelector('#main [data-page].is-active')?.dataset.page;
+    if (active) return active;
+    const raw = (location.hash || '').replace(/^#\/?/, '').split('/')[0];
+    return raw || 'home';
+  };
+
+  const readInitialDesign = fallback => {
+    try {
+      const saved = localStorage.getItem(DESIGN_KEY);
+      if (saved && designs[saved]) return saved;
+    } catch {}
+    return (fallback && designs[fallback]) ? fallback : 'design-01';
+  };
+
+  const readAdminEnabled = () => {
+    try { return localStorage.getItem(ADMIN_OFF_KEY) !== '1'; } catch { return true; }
+  };
+
+  const readAdminCollapsed = () => {
+    try { return localStorage.getItem(ADMIN_COLLAPSED_KEY) === '1'; } catch { return false; }
+  };
+
+  const readInitialVersion = fallback => {
+    try {
+      const q = new URLSearchParams(location.search);
+      const qv = (q.get('v') || q.get('home') || '').toLowerCase();
+      if (qv === 'v01' || qv === '01' || qv === '1') return 'v01';
+      if (qv === 'v02' || qv === '02' || qv === '2') return 'v02';
+      const saved = localStorage.getItem(VERSION_KEY);
+      if (saved === 'v01' || saved === 'v02') return saved;
+    } catch {}
+    return fallback || 'v02';
+  };
+
+  const readInitialAdminMode = () => {
+    try { return localStorage.getItem(ADMIN_MODE_KEY) === '1'; } catch { return false; }
+  };
+
+  // Mount the anchored Tailscale Admin nav + collapsed Show tab + public Back pill inside sticky .topbar
+  let navEl = null;
+  let tabEl = null;
+  let backEl = null;
+  const backStack = [];
+
+  function ensureBackPillMounted() {
+    if (backEl) return;
+    const header = document.querySelector('header.topbar');
+    if (!header) return;
+    backEl = document.createElement('button');
+    backEl.id = 'ptb-back-pill';
+    backEl.type = 'button';
+    backEl.className = 'ptb-back-pill';
+    backEl.hidden = true;
+    backEl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Back</span>';
+    backEl.setAttribute('aria-label', 'Back to where you came from');
+    header.append(backEl);
+  }
+
+  let crumbsObs = null;
+  let prevRaf = 0;
+
+  function syncPrevRunwayOffset() {
+    const root = document.documentElement;
+    const header = document.querySelector('header.topbar');
+    const prev = document.querySelector('.prev-runway');
+    if (!header || !prev || !prev.classList.contains('is-on')) {
+      root.style.setProperty('--prev-live-h', '0px');
+      root.classList.remove('has-prev-offset');
+      return;
+    }
+    const adminH = navEl && !navEl.hidden ? navEl.offsetHeight : 0;
+    const crumbs = header.querySelector('.crumbs');
+    const crumbsH = crumbs && crumbs.classList.contains('is-on') ? crumbs.offsetHeight : 0;
+    const chromeBottom = header.getBoundingClientRect().bottom + adminH + crumbsH;
+    const extra = Math.max(0, Math.round(prev.getBoundingClientRect().bottom - chromeBottom));
+    root.style.setProperty('--prev-live-h', extra + 'px');
+    root.classList.toggle('has-prev-offset', extra > 0);
+  }
+
+  function schedulePrevSync() {
+    if (prevRaf) return;
+    prevRaf = requestAnimationFrame(() => {
+      prevRaf = 0;
+      syncPrevRunwayOffset();
+    });
+  }
+
+  function syncTopOffsets() {
+    const root = document.documentElement;
+    const adminH = navEl && !navEl.hidden ? navEl.offsetHeight : 0;
+    const crumbs = document.querySelector('header.topbar .crumbs');
+    const crumbsH = crumbs && crumbs.classList.contains('is-on') ? crumbs.offsetHeight : 0;
+    const backH = backEl && !backEl.hidden ? backEl.offsetHeight : 0;
+    const tabH = tabEl && !tabEl.hidden ? tabEl.offsetHeight : 0;
+    const pillH = Math.max(backH, tabH);
+    const pillSpace = pillH > 0 ? (14 + pillH) : 0;
+    root.style.setProperty('--admin-nav-h', adminH + 'px');
+    root.style.setProperty('--crumbs-live-h', crumbsH + 'px');
+    root.style.setProperty('--ptb-top-offset', (adminH + pillSpace) + 'px');
+    syncPrevRunwayOffset();
+  }
+
+  let pageObs = null;
+
+  function observeCrumbs() {
+    if (!crumbsObs) {
+      const header = document.querySelector('header.topbar');
+      if (header && typeof MutationObserver === 'function') {
+        crumbsObs = new MutationObserver(syncTopOffsets);
+        crumbsObs.observe(header, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+        window.addEventListener('scroll', schedulePrevSync, { passive: true });
+        window.addEventListener('resize', schedulePrevSync, { passive: true });
+        window.addEventListener('hashchange', () => setTimeout(syncTopOffsets, 60));
+        syncTopOffsets();
+      }
+    }
+    if (!pageObs && typeof MutationObserver === 'function') {
+      const pages = document.querySelectorAll('#main > [data-page]');
+      if (pages.length) {
+        pageObs = new MutationObserver(() => { renderAdminBar(); syncPrevRunwayOffset(); });
+        pages.forEach(p => pageObs.observe(p, { attributes: true, attributeFilter: ['class'] }));
+      }
+    }
+  }
+
+  function renderBackPill() {
+    ensureBackPillMounted();
+    if (!backEl) return;
+    backEl.hidden = backStack.length === 0;
+    syncTopOffsets();
+  }
+
+  function restoreBackEntry(entry) {
+    if (!entry) return;
+    if (window.PTB && window.PTB.holdSnap) window.PTB.holdSnap(2500);
+    const applyScroll = () => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: entry.scrollY, left: 0, behavior: 'instant' });
+        });
+      });
+    };
+    const nowRoute = currentRoute();
+    if (nowRoute === entry.route) {
+      applyScroll();
+    } else {
+      window.addEventListener('hashchange', applyScroll, { once: true });
+      location.hash = '#' + entry.route;
+    }
+    renderBackPill();
+  }
+
+  function ensureAdminNavMounted() {
+    if (navEl && tabEl) return;
+    const header = document.querySelector('header.topbar');
+    if (!header) return;
+    navEl = document.createElement('div');
+    navEl.id = 'ptb-admin-nav';
+    navEl.className = 'ptb-admin-nav';
+    navEl.setAttribute('role', 'region');
+    navEl.setAttribute('aria-label', 'Tailscale admin controls');
+    navEl.hidden = true;
+    tabEl = document.createElement('button');
+    tabEl.id = 'ptb-admin-tab';
+    tabEl.type = 'button';
+    tabEl.className = 'ptb-admin-tab';
+    tabEl.hidden = true;
+    tabEl.innerHTML = '<span>Admin</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    tabEl.setAttribute('aria-label', 'Show admin bar');
+    header.append(navEl, tabEl);
+  }
+
+  // Resolve an anchor ID across SITE works & tech entries
+  function findSiteEntry(ref) {
+    if (!ref) return null;
+    const allWorks = [
+      ...(S.works?.discography || []),
+      ...(S.works?.scores || []),
+      ...(S.works?.soundtracks || []),
+      ...(S.works?.djMixes || []),
+      ...(S.works?.filmography || []),
+      ...(S.works?.art || []),
+      ...(S.works?.design || []),
+      ...(S.works?.fashion || []),
+      ...(S.works?.directToFan || []),
+    ];
+    for (const w of allWorks) {
+      const id = w.anchor || ('works-' + slugify(w.title));
+      if (id === ref) return { kind: 'works', item: w, id };
+    }
+    const techItems = (S.techGroups || []).flatMap(g => g.items || []);
+    for (const t of techItems) {
+      const id = t.anchor || ('tech-' + slugify(t.name));
+      if (id === ref) return { kind: 'tech', item: t, id };
+    }
+    return null;
+  }
+
+  function appleIdOf(href) {
+    const m = String(href || '').match(/\/(\d+)(?:\?|$)/);
+    return m ? m[1] : '';
+  }
+
+  function coverOfWork(item) {
+    if (!item) return '';
+    const aid = appleIdOf(item.href);
+    if (aid && state.previews && state.previews[aid]?.art) {
+      return state.previews[aid].art;
+    }
+    if (aid) return 'media/images/covers/512/' + aid + '.jpg';
+    return item.image || '';
+  }
+
+  function resolveCard(card) {
+    const found = card.ref ? findSiteEntry(card.ref) : null;
+    const item = found?.item || null;
+    const title = card.title || (item ? (item.title || item.name || '') : '');
+    let meta = card.meta !== undefined ? card.meta : '';
+    if (card.meta === undefined && item && found.kind === 'works') {
+      meta = item.artist || '';
+    }
+    let rawText = card.body || '';
+    if (!rawText && item) {
+      rawText = item.story || item.note || item.desc || '';
+    }
+    const paragraphs = String(rawText).split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+
+    let play = null;
+    const playRef = card.play || (found && found.kind === 'works' && (item.audio || appleIdOf(item.href)) ? found.id : '');
+    if (playRef) {
+      const target = findSiteEntry(playRef)?.item || item;
+      if (target) {
+        play = {
+          id: playRef,
+          title: (target.audio && target.audio.name) || target.title || title,
+          artist: target.artist || '',
+          art: coverOfWork(target),
+        };
+      }
+    }
+    let video = null;
+    if (card.video) {
+      const vEntry = card.video.ref ? findSiteEntry(card.video.ref)?.item : null;
+      const vMeta = vEntry && vEntry.video;
+      if (vMeta && vMeta.src) {
+        const secs = Math.round(vMeta.seconds || 0);
+        const mins = Math.round(secs / 60);
+        const durLine = secs >= 60 ? `1 video, ${mins} ${mins === 1 ? 'minute' : 'minutes'}` : secs ? `1 video, ${secs} seconds` : '1 video';
+        let dateLine = '';
+        if (vEntry.released) {
+          try {
+            dateLine = new Date(vEntry.released + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+          } catch {
+            dateLine = vEntry.released;
+          }
+        }
+        video = {
+          entryId: 'home-video-' + slugify(card.id || vEntry.title || 'clip'),
+          lead: card.video.lead || '',
+          title: card.video.title || vEntry.title || title,
+          artist: card.video.artist !== undefined ? card.video.artist : (vEntry.artist || ''),
+          name: vMeta.name || vEntry.title || title,
+          src: vMeta.src,
+          poster: vMeta.poster || '',
+          aspect: vMeta.width && vMeta.height ? `${vMeta.width}/${vMeta.height}` : '16/9',
+          quality: vMeta.quality || '',
+          caption: card.video.caption || vMeta.caption || vEntry.title || title,
+          alt: card.video.alt || vMeta.alt || vEntry.title || title,
+          open: Boolean(card.video.open),
+          lines: [dateLine, durLine].filter(Boolean),
+        };
+      }
+    }
+    return {
+      ...card,
+      resolvedTitle: title,
+      resolvedMeta: meta,
+      paragraphs,
+      resolvedJump: card.jump !== undefined ? card.jump : (item && item.jump) || null,
+      resolvedPlay: play,
+      resolvedVideo: video,
+      playAfterProse: Boolean(card.play && !card.ref),
+    };
+  }
+
+  function renderPlayerHTML(play) {
+    if (!play) return '';
+    const art = play.art
+      ? `<span class="hm-art"><img src="${escAttr(play.art)}" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>`
+      : '';
+    return `<button type="button" class="home-mini" data-play-now="${escAttr(play.id)}" aria-label="Play ${escAttr(play.title)}">${art}<span class="hm-text"><span class="hm-title">${esc(play.title)}</span><span class="hm-artist">${esc(play.artist)}</span></span><span class="hm-pp">${SVG.play}</span></button>`;
+  }
+
+  function renderArtPhotoHTML(card) {
+    if (!card.image) return '';
+    const img = card.image;
+    const series = card.galleryRef ? findSiteEntry(card.galleryRef)?.item : null;
+    const shots = (series && series.gallery) || [];
+    const galName = 'home-v02-' + slugify(card.id || 'art');
+    const badge = window.PTB && typeof window.PTB.galleryBadge === 'function' ? window.PTB.galleryBadge() : '';
+    const mainHref = shots.length ? shots[0].src : (card.links?.[0] ? jumpHref(card.links[0]) : '#works');
+    const mainAttrs = shots.length
+      ? `class="hf-photo pic-link" href="${escAttr(mainHref)}" data-gallery-start="${escAttr(galName)}"`
+      : `class="hf-photo" href="${escAttr(mainHref)}"${card.links?.[0]?.section ? ` data-jump="${escAttr(card.links[0].section)}"` : ''}`;
+    const hiddenShots = shots.length
+      ? `<div class="home-art-shots" hidden>${shots.map((g, k) => `<a class="pic-link" href="${escAttr(g.src)}" data-pic="${escAttr(g.src)}" data-gallery="${escAttr(galName)}" data-index="${k}" data-caption="${escAttr(g.caption || series.title)}"${g.note ? ` data-note="${escAttr(g.note)}"` : ''} data-alt="${escAttr(g.alt || series.title)}"></a>`).join('')}</div>`
+      : '';
+    const imgW = Math.max(1, parseInt(img.width, 10) || 600);
+    const imgH = Math.max(1, parseInt(img.height, 10) || 450);
+    return `<a ${mainAttrs} aria-label="Open the gallery: ${escAttr(card.resolvedTitle || 'Art')}"><img src="${escAttr(img.src)}" width="${imgW}" height="${imgH}" alt="${escAttr(img.alt || '')}" loading="lazy" decoding="async">${badge}</a>${hiddenShots}`;
+  }
+
+  function renderVideoCardHTML(v) {
+    if (!v) return '';
+    const tpSvg = '<svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.7v14.6c0 1 1.1 1.6 1.9 1.1l11.4-7.3c.8-.5.8-1.7 0-2.2L9.1 3.6c-.8-.5-1.9.1-1.9 1.1z"/></svg><svg class="pz" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.6" y="4" width="4.6" height="16" rx="1.6"/><rect x="13.8" y="4" width="4.6" height="16" rx="1.6"/></svg>';
+    const linesHTML = v.lines.length
+      ? `<div class="ce-release ce-release-tray"><div class="rb-lines">${v.lines.map(l => `<div>${esc(l)}</div>`).join('')}</div></div>`
+      : '';
+    return `<div class="hf-video-block">
+      ${v.lead ? `<p class="hf-video-lead">${inlineMd(v.lead)}</p>` : ''}
+      <div class="credit-entry is-card hf-video-entry" id="${escAttr(v.entryId)}">
+        <span class="ce-title sr-only">${esc(v.title)}</span>
+        <button type="button" class="play-card mix-card is-video-card" data-play-now="${escAttr(v.entryId)}" aria-label="Play ${escAttr(v.title)}">
+          <span class="hm-art">${v.poster ? `<img src="${escAttr(v.poster)}" alt="" aria-hidden="true" loading="lazy" decoding="async">` : ''}</span>
+          <span class="hm-text"><span class="hm-title">${esc(v.title)}</span><span class="hm-artist">${esc(v.artist)}</span></span>
+          <span class="hm-list" role="button" tabindex="0" aria-label="${v.open ? 'Hide video' : 'Show video'}" aria-expanded="${v.open ? 'true' : 'false'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span class="hm-pp">${SVG.play}</span>
+        </button>
+        <div class="ce-tl ce-tl-quiet ce-video-drawer"${v.open ? '' : ' hidden'}>
+          <div class="ce-video-tray">
+            <div class="ce-video-slot" style="--va:${escAttr(v.aspect)}">
+              ${v.poster ? `<img class="ce-video-poster" src="${escAttr(v.poster)}" alt="${escAttr(v.title)}" loading="lazy" decoding="async">` : ''}
+              <button type="button" class="ce-video-hit" data-play-now="${escAttr(v.entryId)}" aria-label="Play ${escAttr(v.title)}">
+                <span class="ce-video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.7v14.6c0 1 1.1 1.6 1.9 1.1l11.4-7.3c.8-.5.8-1.7 0-2.2L9.1 3.6c-.8-.5-1.9.1-1.9 1.1z"/></svg></span>
+              </button>
+              <a class="ce-video-open pic-link" href="${escAttr(v.src)}" data-pic="${escAttr(v.poster)}" data-motion="${escAttr(v.src)}" data-controls="1" data-caption="${escAttr(v.caption)}" data-alt="${escAttr(v.alt)}" aria-label="View ${escAttr(v.title)} full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-6.6 6.6M10 20H4v-6M4 20l6.6-6.6"/></svg></a>
+              <span class="ce-video-bar" aria-hidden="true"><i></i></span>
+            </div>
+            ${linesHTML}
+          </div>
+          <ol class="ce-tracks ce-previews tp-list" data-video="${escAttr(v.src)}" data-name="${escAttr(v.name)}"${v.poster ? ` data-poster="${escAttr(v.poster)}"` : ''} data-aspect="${escAttr(v.aspect)}"${v.quality ? ` data-quality="${escAttr(v.quality)}"` : ''} data-collapsed="1" data-whole="1" hidden><li><span class="n">01</span><button type="button" class="tp" data-src="${escAttr(v.src)}" aria-label="Play a preview of ${escAttr(v.name)}">${tpSvg}</button><span class="tp-name">${esc(v.name)}${v.artist ? `<span class="tp-artist"> · ${esc(v.artist)}</span>` : ''}</span></li></ol>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderLinksHTML(links) {
+    if (!links || !links.length) return '';
+    return `<div class="hf-links">${links.map(l => {
+      const label = inlineMd(l.label || '');
+      if (l.page) {
+        return `<a href="${escAttr(jumpHref(l))}"${l.section ? ` data-jump="${escAttr(l.section)}"` : ''}>${label}&nbsp;${SVG.arrowRight}</a>`;
+      }
+      if (l.href) {
+        const href = safeHref(l.href);
+        if (!href) return '';
+        return `<a href="${escAttr(href)}" target="_blank" rel="noopener">${label}&nbsp;${SVG.arrowUpRight}</a>`;
+      }
+      return '';
+    }).join('')}</div>`;
+  }
+
+  function renderCardHTML(rawCard, col, zone, idx, zoneLen) {
+    const c = resolveCard(rawCard);
+    const isBehind = zone === 'more';
+    const isAdmin = state.tailscale && state.adminEnabled && !state.adminCollapsed && state.adminMode;
+    const hasTrailing = Boolean(c.resolvedVideo || c.resolvedJump);
+    const canFold = c.paragraphs.length > 1 || (c.paragraphs.length >= 1 && hasTrailing);
+    const maxCut = hasTrailing ? c.paragraphs.length : Math.max(1, c.paragraphs.length - 1);
+    const foldCut = Number.isInteger(c.foldAfter) ? Math.min(Math.max(1, c.foldAfter), maxCut) : 0;
+    const foldable = canFold && foldCut > 0;
+    const isOpen = isAdmin || !!state.openFolds[c.id];
+    const leadParas = foldable ? c.paragraphs.slice(0, foldCut) : c.paragraphs;
+    const restParas = foldable ? c.paragraphs.slice(foldCut) : [];
+    const jumpHTML = c.resolvedJump
+      ? `<p class="hf-jump"><a href="${escAttr(jumpHref(c.resolvedJump))}" data-jump="${escAttr(c.resolvedJump.section)}"><strong>${esc(c.resolvedJump.lead)}</strong> ${inlineMd(c.resolvedJump.text)}&nbsp;${SVG.arrowRight}</a></p>`
+      : '';
+    const videoHTML = renderVideoCardHTML(c.resolvedVideo);
+    const canUp = idx > 0 || (isBehind && idx === 0);
+    const canDown = idx < zoneLen - 1 || (!isBehind && idx === zoneLen - 1);
+    const moveColIcon = col === 'left' ? SVG.toRight : SVG.toLeft;
+    const moveColLabel = col === 'left' ? 'Move to right column' : 'Move to left column';
+    const pinLabel = isBehind ? 'Move above the infinity fold' : 'Move below the infinity fold';
+    const foldBtnLabel = foldable ? 'Show full story (remove Expand fold)' : 'Add Expand full story fold';
+
+    const isHidden = Boolean(c.hidden);
+    const eyeLabel = isHidden ? 'Show on public homepage' : 'Hide from public homepage';
+    const shareId = c.galleryRef === 'works-emerge' ? ' id="home-art"' : '';
+    const adminFoldBar = foldable && isAdmin
+      ? `<div class="hf-fold-cut-bar" role="group" aria-label="Move Expand full story fold">
+          <span class="hf-fold-cut-label">▸ Expand full story</span>
+          <span class="hf-fold-cut-btns">
+            <button type="button" class="hf-ctrl-btn" data-act="fold-cut-up" ${foldCut > 1 ? '' : 'disabled'} title="Move fold up one paragraph" aria-label="Move fold up one paragraph">${SVG.up}</button>
+            <button type="button" class="hf-ctrl-btn" data-act="fold-cut-down" ${foldCut < maxCut ? '' : 'disabled'} title="Move fold down one paragraph" aria-label="Move fold down one paragraph">${SVG.down}</button>
+            <button type="button" class="hf-ctrl-btn" data-act="toggle-fold-cut" title="Remove Expand full story fold" aria-label="Remove Expand full story fold">${SVG.closeX}</button>
+          </span>
+        </div>`
+      : '';
+    return `<article class="hf-card${isBehind ? ' is-behind' : ''}${isHidden ? ' is-hidden-card' : ''}"${shareId} data-card-id="${escAttr(c.id)}" data-col="${col}" data-zone="${zone}" data-idx="${idx}" draggable="${state.adminMode ? 'true' : 'false'}">
+      <div class="hf-head">
+        <div class="kicker">${esc(c.kicker || '')}${isHidden ? ' <span class="hf-hidden-tag">Hidden</span>' : ''}</div>
+        <div class="hf-ctrls" aria-label="Curate ${escAttr(c.resolvedTitle || c.kicker || c.id)}">
+          <span class="hf-grip" title="Drag to reorder or move between columns" aria-hidden="true">${SVG.grip}</span>
+          <button type="button" class="hf-ctrl-btn" data-act="toggle-hidden" aria-pressed="${String(isHidden)}" title="${escAttr(eyeLabel)}" aria-label="${escAttr(eyeLabel)}">${isHidden ? SVG.eyeOff : SVG.eye}</button>
+          ${canFold ? `<button type="button" class="hf-ctrl-btn" data-act="toggle-fold-cut" aria-pressed="${String(foldable)}" title="${escAttr(foldBtnLabel)}" aria-label="${escAttr(foldBtnLabel)}">${foldable ? SVG.foldOn : SVG.foldOff}</button>` : ''}
+          <button type="button" class="hf-ctrl-btn" data-act="fold-toggle" aria-pressed="${String(!isBehind)}" title="${escAttr(pinLabel)}" aria-label="${escAttr(pinLabel)}">${SVG.pin}</button>
+          <button type="button" class="hf-ctrl-btn" data-act="swap-col" title="${escAttr(moveColLabel)}" aria-label="${escAttr(moveColLabel)}">${moveColIcon}</button>
+          <button type="button" class="hf-ctrl-btn" data-act="move-up" ${canUp ? '' : 'disabled'} title="Move up" aria-label="Move up">${SVG.up}</button>
+          <button type="button" class="hf-ctrl-btn" data-act="move-down" ${canDown ? '' : 'disabled'} title="Move down" aria-label="Move down">${SVG.down}</button>
+        </div>
+      </div>
+      ${c.resolvedTitle ? `<h2 class="hf-title">${esc(c.resolvedTitle)}</h2>` : ''}
+      ${c.resolvedMeta ? `<div class="hf-meta">${inlineMd(c.resolvedMeta)}</div>` : ''}
+      ${!c.playAfterProse ? renderPlayerHTML(c.resolvedPlay) : ''}
+      ${c.image ? renderArtPhotoHTML(c) : ''}
+      <div class="hf-prose">${leadParas.map(p => `<p>${inlineMd(p)}</p>`).join('')}${!foldable ? jumpHTML + videoHTML : ''}</div>
+      ${c.playAfterProse ? renderPlayerHTML(c.resolvedPlay) : ''}
+      ${foldable ? (isAdmin ? `${adminFoldBar}<div class="hf-prose hf-prose-rest hf-prose-rest-admin">${restParas.map(p => `<p>${inlineMd(p)}</p>`).join('')}${jumpHTML}${videoHTML}</div>` : `<button type="button" class="hf-fold-btn" data-act="story-fold" aria-expanded="${String(isOpen)}"><span class="hf-fold-tri" aria-hidden="true">▸</span><span>${isOpen ? 'Collapse story' : 'Expand full story'}</span></button><div class="hf-prose hf-prose-rest"${isOpen ? '' : ' hidden'}>${restParas.map(p => `<p>${inlineMd(p)}</p>`).join('')}${jumpHTML}${videoHTML}</div><button type="button" class="hf-fold-btn hf-fold-btn-end" data-act="story-fold" aria-expanded="${String(isOpen)}"${isOpen ? '' : ' hidden'}><span class="hf-fold-tri" aria-hidden="true">▸</span><span>Collapse story</span></button>`) : ''}
+      ${renderLinksHTML(c.links)}
+    </article>`;
+  }
+
+  function renderAdminBar() {
+    ensureAdminNavMounted();
+    if (!navEl || !tabEl) return;
+
+    const allowed = state.tailscale && state.adminEnabled;
+    if (!allowed) {
+      navEl.hidden = true;
+      tabEl.hidden = true;
+      document.documentElement.classList.remove('has-admin-bar');
+      syncTopOffsets();
+      return;
+    }
+
+    const barOpen = !state.adminCollapsed;
+    navEl.hidden = !barOpen;
+    tabEl.hidden = barOpen;
+    document.documentElement.classList.toggle('has-admin-bar', barOpen);
+    if (!barOpen) {
+      syncTopOffsets();
+      return;
+    }
+
+    const route = currentRoute();
+    const designList = Object.values(designs);
+    const pageList = designs[state.design]?.pages?.[route] || [{ id: 'v01', label: 'v01 ' + route }];
+    const activeVer = state.pageVersions[route] || pageList[0]?.id || 'v01';
+    const onHomeV02 = route === 'home' && activeVer === 'v02';
+    const aboveCount = state.feed ? ((state.feed.columns.left?.length || 0) + (state.feed.columns.right?.length || 0)) : 0;
+    const moreCount = state.feed ? ((state.feed.more.left?.length || 0) + (state.feed.more.right?.length || 0)) : 0;
+
+    navEl.innerHTML = `
+      <div class="ptb-admin-nav-inner">
+        <div class="ptb-admin-group">
+          <div class="home-seg" role="group" aria-label="View mode">
+            <button type="button" data-admin-mode="public" aria-pressed="${String(!state.adminMode)}">Public</button>
+            <button type="button" data-admin-mode="admin" aria-pressed="${String(state.adminMode)}">Admin</button>
+          </div>
+          <label class="ptb-select-wrap" aria-label="Site design">
+            <select class="ptb-select" data-design-select>
+              ${designList.map(d => `<option value="${escAttr(d.id)}"${d.id === state.design ? ' selected' : ''}>${esc(d.label)}</option>`).join('')}
+            </select>
+            ${SVG.selectChev}
+          </label>
+          <label class="ptb-select-wrap" aria-label="Page layout version">
+            <select class="ptb-select" data-page-ver-select data-route="${escAttr(route)}">
+              ${pageList.map(v => `<option value="${escAttr(v.id)}"${v.id === activeVer ? ' selected' : ''}>${esc(v.label)}</option>`).join('')}
+            </select>
+            ${SVG.selectChev}
+          </label>
+        </div>
+        <div class="home-admin-actions">
+          ${state.adminMode && onHomeV02 ? `
+            <div class="home-cut" role="group" aria-label="Number of posts shown before infinity">
+              <button type="button" class="home-cut-btn" data-admin-act="cut-less" ${aboveCount > 1 ? '' : 'disabled'} aria-label="Show one fewer before infinity">−</button>
+              <span class="home-cut-label"><output>${aboveCount}</output><span>before</span>${SVG.foldInf}</span>
+              <button type="button" class="home-cut-btn" data-admin-act="cut-more" ${moreCount > 0 ? '' : 'disabled'} aria-label="Show one more before infinity">+</button>
+            </div>
+            ${state.statusText ? `<span class="home-admin-status">${esc(state.statusText)}</span>` : ''}
+            ${state.dirty ? `<button type="button" class="home-admin-ghost" data-admin-act="reset">Discard</button>` : ''}
+            <button type="button" class="home-admin-save" data-admin-act="save"${state.dirty && !state.saving ? '' : ' disabled'}>${state.saving ? 'Saving...' : 'Save'}</button>
+          ` : ''}
+          <button type="button" class="home-admin-ghost" data-admin-act="collapse" title="Hide admin bar">Hide</button>
+        </div>
+      </div>
+    `;
+    syncTopOffsets();
+  }
+
+  function renderHome() {
+    const v01 = document.getElementById('home-v01');
+    const v02 = document.getElementById('home-v02');
+    if (!v01 || !v02) return;
+
+    const homeVer = state.pageVersions.home || 'v02';
+    document.documentElement.dataset.design = state.design;
+    document.documentElement.dataset.homeVersion = homeVer;
+
+    const showV02 = homeVer === 'v02' && !!state.feed;
+    v01.hidden = showV02;
+    v02.hidden = !showV02;
+    const v01Art = v01.querySelector('#home-art, [data-v01-id="home-art"]');
+    if (v01Art) {
+      if (showV02) {
+        if (v01Art.id === 'home-art') {
+          v01Art.dataset.v01Id = 'home-art';
+          v01Art.removeAttribute('id');
+        }
+      } else {
+        const v02Art = v02.querySelector('#home-art');
+        if (v02Art) v02Art.removeAttribute('id');
+        if (v01Art.dataset.v01Id === 'home-art') {
+          v01Art.id = 'home-art';
+          delete v01Art.dataset.v01Id;
+        }
+      }
+    }
+    renderAdminBar();
+
+    if (!showV02) return;
+
+    const isAdmin = state.tailscale && state.adminEnabled && !state.adminCollapsed && state.adminMode;
+    v02.classList.toggle('is-admin', isAdmin);
+
+    const feed = state.feed;
+    const vis = list => isAdmin ? (list || []) : (list || []).filter(c => !c.hidden);
+    const moreCount = vis(feed.more.left).length + vis(feed.more.right).length;
+    const showMore = isAdmin || state.expanded;
+
+    const renderCol = col => {
+      const top = vis(feed.columns[col]);
+      const bot = vis(feed.more[col]);
+      const topHTML = top.length
+        ? top.map((c, i) => renderCardHTML(c, col, 'columns', i, top.length)).join('')
+        : (isAdmin ? 'Drop card here' : '');
+      const botHTML = bot.length
+        ? bot.map((c, i) => renderCardHTML(c, col, 'more', i, bot.length)).join('')
+        : (isAdmin ? 'Drop card below ∞' : '');
+      return `
+        <div class="hf-col" data-col="${col}">
+          <div class="hf-zone hf-zone-top${!top.length && isAdmin ? ' is-empty' : ''}" data-col="${col}" data-zone="columns">${topHTML}</div>
+          ${isAdmin ? `<div class="hf-fold-sep">${SVG.foldInf}<span>Below ∞</span></div>` : ''}
+          <div class="hf-zone hf-zone-more${!bot.length && isAdmin ? ' is-empty' : ''}" data-col="${col}" data-zone="more"${showMore && (bot.length || isAdmin) ? '' : ' hidden'}>${botHTML}</div>
+        </div>
+      `;
+    };
+
+    v02.innerHTML = `
+      <div class="hf-grid">
+        ${renderCol('left')}
+        ${renderCol('right')}
+      </div>
+      <div class="hf-reveal"${isAdmin || !moreCount ? ' hidden' : ''}>
+        <button type="button" class="hf-reveal-btn" data-act="toggle-more" aria-expanded="${String(state.expanded)}">
+          ${SVG.infinity}
+          <span class="hf-reveal-label">${state.expanded ? 'Show fewer' : 'More loose notes'}</span>
+          ${SVG.chevronDown}
+        </button>
+      </div>
+    `;
+  }
+
+  function markDirty() {
+    state.dirty = JSON.stringify(state.feed) !== state.savedSnapshot;
+    state.statusText = '';
+    renderHome();
+  }
+
+  function listOf(zone, col) {
+    return state.feed[zone][col];
+  }
+
+  function findCardPos(id) {
+    for (const zone of ['columns', 'more']) {
+      for (const col of ['left', 'right']) {
+        const arr = listOf(zone, col);
+        const idx = arr.findIndex(c => c.id === id);
+        if (idx !== -1) return { zone, col, idx, arr };
+      }
+    }
+    return null;
+  }
+
+  function moveCardTo(id, targetZone, targetCol, targetIdx) {
+    const pos = findCardPos(id);
+    if (!pos) return;
+    const [card] = pos.arr.splice(pos.idx, 1);
+    const dest = listOf(targetZone, targetCol);
+    let idx = typeof targetIdx === 'number' ? targetIdx : dest.length;
+    if (pos.arr === dest && pos.idx < idx) idx--;
+    idx = Math.max(0, Math.min(dest.length, idx));
+    dest.splice(idx, 0, card);
+    markDirty();
+  }
+
+  function adjustCutoff(delta) {
+    if (!state.feed) return;
+    const cols = state.feed.columns;
+    const more = state.feed.more;
+    if (delta < 0) {
+      const above = cols.left.length + cols.right.length;
+      if (above <= 1) return;
+      const side = cols.right.length >= cols.left.length && cols.right.length ? 'right' : 'left';
+      const card = cols[side].pop();
+      if (card) {
+        more[side].unshift(card);
+        markDirty();
+      }
+    } else if (delta > 0) {
+      const prefer = cols.left.length <= cols.right.length ? 'left' : 'right';
+      const side = more[prefer].length ? prefer : (more.left.length ? 'left' : (more.right.length ? 'right' : ''));
+      if (!side) return;
+      const card = more[side].shift();
+      if (card) {
+        cols[side].push(card);
+        markDirty();
+      }
+    }
+  }
+
+  async function saveFeed() {
+    if (state.saving || !state.feed) return;
+    const endpoint = window.PTB_TAILSCALE_STATE && window.PTB_TAILSCALE_STATE.saveEndpoint;
+    if (!endpoint) {
+      state.statusText = 'Save requires local preview';
+      renderAdminBar();
+      return;
+    }
+    const submitted = JSON.stringify(state.feed);
+    state.saving = true;
+    state.statusText = '';
+    renderAdminBar();
+    try {
+      const r = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-PTB-Local': '1',
+        },
+        body: submitted,
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      state.savedSnapshot = submitted;
+      state.dirty = JSON.stringify(state.feed) !== state.savedSnapshot;
+      state.statusText = state.dirty ? 'Saved earlier edits' : 'Saved';
+    } catch {
+      state.statusText = 'Save failed';
+    } finally {
+      state.saving = false;
+      renderAdminBar();
+    }
+  }
+
+  // Dropdown change handlers (Site Design + Page Version)
+  document.addEventListener('change', e => {
+    const designSel = e.target.closest('[data-design-select]');
+    if (designSel) {
+      const next = designSel.value;
+      if (designs[next]) {
+        state.design = next;
+        try { localStorage.setItem(DESIGN_KEY, next); } catch {}
+        renderHome();
+      }
+      return;
+    }
+    const verSel = e.target.closest('[data-page-ver-select]');
+    if (verSel) {
+      const route = verSel.dataset.route || currentRoute();
+      setPageVersion(route, verSel.value);
+    }
+  });
+
+  // Record origin before any internal content link navigates (capture phase runs before index.html jump handler)
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    // Explicit topbar, mobile menu, or footer navigation starts a fresh trail
+    if (e.target.closest('header.topbar a, .mobile-menu a, footer.site a')) {
+      if (backStack.length) {
+        backStack.length = 0;
+        renderBackPill();
+      }
+      return;
+    }
+    const a = e.target.closest('main a[href^="#"]');
+    if (!a || a.classList.contains('pic-link') || a.hasAttribute('data-play-now') || a.hasAttribute('data-play-open')) return;
+    const rawHref = a.getAttribute('href') || '';
+    const targetRoute = rawHref.replace(/^#\/?/, '').split('/')[0];
+    if (!targetRoute || targetRoute === 'demo') return;
+    const fromRoute = currentRoute();
+    const sameSpot = targetRoute === fromRoute && !a.dataset.jump && rawHref === '#' + fromRoute;
+    if (sameSpot) return;
+    backStack.push({
+      route: fromRoute,
+      scrollY: window.scrollY,
+    });
+    if (backStack.length > 20) backStack.shift();
+    setTimeout(renderBackPill, 0);
+  }, true);
+
+  // Click delegation for Back pill, anchored Admin bar, Show tab, and v02 feed controls
+  document.addEventListener('click', e => {
+    if (e.target.closest('#ptb-back-pill')) {
+      const entry = backStack.pop();
+      restoreBackEntry(entry);
+      return;
+    }
+    if (e.target.closest('#ptb-admin-tab')) {
+      state.adminCollapsed = false;
+      try { localStorage.removeItem(ADMIN_COLLAPSED_KEY); } catch {}
+      renderHome();
+      return;
+    }
+    const modeBtn = e.target.closest('[data-admin-mode]');
+    if (modeBtn) {
+      state.adminMode = modeBtn.dataset.adminMode === 'admin';
+      try { localStorage.setItem(ADMIN_MODE_KEY, state.adminMode ? '1' : '0'); } catch {}
+      renderHome();
+      return;
+    }
+    const adminAct = e.target.closest('[data-admin-act]');
+    if (adminAct) {
+      const act = adminAct.dataset.adminAct;
+      if (act === 'collapse') {
+        state.adminCollapsed = true;
+        try { localStorage.setItem(ADMIN_COLLAPSED_KEY, '1'); } catch {}
+        renderHome();
+      } else if (act === 'cut-less') {
+        adjustCutoff(-1);
+      } else if (act === 'cut-more') {
+        adjustCutoff(1);
+      } else if (act === 'save') {
+        saveFeed();
+      } else if (act === 'reset' && state.savedSnapshot) {
+        state.feed = JSON.parse(state.savedSnapshot);
+        state.dirty = false;
+        state.statusText = 'Reverted';
+        renderHome();
+      }
+      return;
+    }
+    const actEl = e.target.closest('#home-v02 [data-act]');
+    if (!actEl) return;
+    const act = actEl.dataset.act;
+    if (act === 'toggle-more') {
+      state.expanded = !state.expanded;
+      const v02 = document.getElementById('home-v02');
+      if (v02) {
+        v02.querySelectorAll('.hf-zone-more').forEach(z => {
+          const hasCards = z.children.length > 0;
+          z.hidden = !(state.expanded && hasCards);
+        });
+        const btn = v02.querySelector('.hf-reveal-btn');
+        if (btn) {
+          btn.setAttribute('aria-expanded', String(state.expanded));
+          const lbl = btn.querySelector('.hf-reveal-label');
+          if (lbl) lbl.textContent = state.expanded ? 'Show fewer' : 'More loose notes';
+        }
+      }
+      return;
+    }
+    const cardEl = actEl.closest('.hf-card');
+    if (!cardEl) return;
+    const id = cardEl.dataset.cardId;
+    if (act === 'story-fold') {
+      const open = !state.openFolds[id];
+      state.openFolds[id] = open;
+      const rest = cardEl.querySelector('.hf-prose-rest');
+      const topBtn = cardEl.querySelector('.hf-fold-btn:not(.hf-fold-btn-end)');
+      const endBtn = cardEl.querySelector('.hf-fold-btn-end');
+      if (rest) rest.hidden = !open;
+      if (topBtn) {
+        topBtn.setAttribute('aria-expanded', String(open));
+        const lbl = topBtn.querySelector('span:last-child');
+        if (lbl) lbl.textContent = open ? 'Collapse story' : 'Expand full story';
+      }
+      if (endBtn) {
+        endBtn.hidden = !open;
+        endBtn.setAttribute('aria-expanded', String(open));
+      }
+      return;
+    }
+    if (!state.adminMode) return;
+    const pos = findCardPos(id);
+    if (!pos) return;
+    if (act === 'toggle-hidden') {
+      const card = pos.arr[pos.idx];
+      if (card.hidden) delete card.hidden;
+      else card.hidden = true;
+      markDirty();
+    } else if (act === 'toggle-fold-cut') {
+      const card = pos.arr[pos.idx];
+      const resolved = resolveCard(card);
+      const hasTrailing = Boolean(resolved.resolvedVideo || resolved.resolvedJump);
+      const canFold = resolved.paragraphs.length > 1 || (resolved.paragraphs.length >= 1 && hasTrailing);
+      if (!canFold) return;
+      if (Number.isInteger(card.foldAfter) && card.foldAfter >= 1) delete card.foldAfter;
+      else card.foldAfter = 1;
+      markDirty();
+    } else if (act === 'fold-cut-up' || act === 'fold-cut-down') {
+      const card = pos.arr[pos.idx];
+      const resolved = resolveCard(card);
+      const hasTrailing = Boolean(resolved.resolvedVideo || resolved.resolvedJump);
+      const maxCut = hasTrailing ? resolved.paragraphs.length : Math.max(1, resolved.paragraphs.length - 1);
+      const cur = Number.isInteger(card.foldAfter) ? card.foldAfter : 1;
+      const next = Math.min(maxCut, Math.max(1, cur + (act === 'fold-cut-down' ? 1 : -1)));
+      if (next !== cur) {
+        card.foldAfter = next;
+        markDirty();
+      }
+    } else if (act === 'swap-col') {
+      const otherCol = pos.col === 'left' ? 'right' : 'left';
+      moveCardTo(id, pos.zone, otherCol, listOf(pos.zone, otherCol).length);
+    } else if (act === 'fold-toggle') {
+      const otherZone = pos.zone === 'columns' ? 'more' : 'columns';
+      const targetIdx = otherZone === 'more' ? 0 : listOf(otherZone, pos.col).length;
+      moveCardTo(id, otherZone, pos.col, targetIdx);
+    } else if (act === 'move-up') {
+      if (pos.idx > 0) moveCardTo(id, pos.zone, pos.col, pos.idx - 1);
+      else if (pos.zone === 'more') moveCardTo(id, 'columns', pos.col, listOf('columns', pos.col).length);
+    } else if (act === 'move-down') {
+      if (pos.idx < pos.arr.length - 1) moveCardTo(id, pos.zone, pos.col, pos.idx + 2);
+      else if (pos.zone === 'columns') moveCardTo(id, 'more', pos.col, 0);
+    }
+  });
+
+  // Update anchored Admin bar dropdown when navigating across pages (#home, #works, #blog, ...)
+  window.addEventListener('hashchange', () => { renderAdminBar(); });
+  window.addEventListener('resize', syncTopOffsets);
+
+  // Drag-and-drop across any column and across the infinity fold
+  let dragId = null;
+  let dropTarget = null;
+
+  function clearDropIndicators() {
+    document.querySelectorAll('#home-v02 .is-drop-before, #home-v02 .is-drop-after, #home-v02 .is-drop-over')
+      .forEach(el => el.classList.remove('is-drop-before', 'is-drop-after', 'is-drop-over'));
+  }
+
+  document.addEventListener('dragstart', e => {
+    const card = e.target.closest('#home-v02.is-admin .hf-card');
+    if (!card) return;
+    dragId = card.dataset.cardId;
+    card.classList.add('is-dragging');
+    try {
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', dragId);
+    } catch {}
+  });
+
+  document.addEventListener('dragover', e => {
+    if (!dragId || !state.adminMode) return;
+    const zoneEl = e.target.closest('#home-v02.is-admin .hf-zone');
+    if (!zoneEl) return;
+    e.preventDefault();
+    try { e.dataTransfer.dropEffect = 'move'; } catch {}
+    clearDropIndicators();
+
+    const card = e.target.closest('.hf-card');
+    if (card && card.dataset.cardId !== dragId) {
+      const rect = card.getBoundingClientRect();
+      const after = e.clientY > rect.top + rect.height / 2;
+      card.classList.add(after ? 'is-drop-after' : 'is-drop-before');
+      dropTarget = {
+        zone: card.dataset.zone,
+        col: card.dataset.col,
+        idx: Number(card.dataset.idx) + (after ? 1 : 0),
+      };
+    } else {
+      zoneEl.classList.add('is-drop-over');
+      dropTarget = {
+        zone: zoneEl.dataset.zone,
+        col: zoneEl.dataset.col,
+        idx: listOf(zoneEl.dataset.zone, zoneEl.dataset.col).length,
+      };
+    }
+  });
+
+  document.addEventListener('drop', e => {
+    if (!dragId || !dropTarget) return;
+    const zoneEl = e.target.closest('#home-v02.is-admin .hf-zone');
+    if (!zoneEl) return;
+    e.preventDefault();
+    const id = dragId;
+    const t = dropTarget;
+    dragId = null;
+    dropTarget = null;
+    clearDropIndicators();
+    moveCardTo(id, t.zone, t.col, t.idx);
+  });
+
+  document.addEventListener('dragend', () => {
+    dragId = null;
+    dropTarget = null;
+    clearDropIndicators();
+    document.querySelectorAll('#home-v02 .is-dragging').forEach(el => el.classList.remove('is-dragging'));
+  });
+
+  // Sync with Tailscale footer Admin on/off toggle
+  window.addEventListener('ptb-tailscale-state', e => {
+    const d = (e && e.detail) || {};
+    state.tailscale = Boolean(d.tailscale);
+    state.adminEnabled = d.adminOn !== undefined ? Boolean(d.adminOn) : readAdminEnabled();
+    if (!state.tailscale || !state.adminEnabled) state.adminMode = false;
+    else state.adminMode = readInitialAdminMode();
+    renderHome();
+  });
+
+  function setPageVersion(page, version) {
+    const list = designs[state.design]?.pages?.[page] || [];
+    if (!list.some(v => v.id === version)) return false;
+    state.pageVersions[page] = version;
+    if (page === 'home') {
+      try { localStorage.setItem(VERSION_KEY, version); } catch {}
+      renderHome();
+      return true;
+    }
+    document.documentElement.dataset[page + 'Version'] = version;
+    renderAdminBar();
+    return true;
+  }
+
+  // Expose site-wide Design / Skin API on window.PTB.designs
+  window.PTB = window.PTB || {};
+  window.PTB.designs = {
+    list: page => page ? (designs[state.design]?.pages?.[page] || []) : Object.values(designs),
+    current: () => ({ design: state.design, pages: { ...state.pageVersions } }),
+    setPageVersion,
+    register(spec) {
+      if (!spec || !spec.id) return;
+      designs[spec.id] = spec;
+      renderAdminBar();
+    },
+  };
+
+  // Boot: load home-feed.json and previews.json cleanly
+  async function boot() {
+    state.adminEnabled = readAdminEnabled();
+    state.adminCollapsed = readAdminCollapsed();
+    state.adminMode = readInitialAdminMode();
+    if (window.PTB_TAILSCALE_STATE) {
+      state.tailscale = Boolean(window.PTB_TAILSCALE_STATE.tailscale);
+      state.adminEnabled = Boolean(window.PTB_TAILSCALE_STATE.adminOn);
+    }
+    try {
+      const [feedRes, prevRes] = await Promise.all([
+        fetch('./data/home-feed.json', { cache: 'no-cache' }),
+        fetch('./data/previews.json', { cache: 'force-cache' }).catch(() => null),
+      ]);
+      if (prevRes && prevRes.ok) state.previews = await prevRes.json().catch(() => null);
+      if (feedRes && feedRes.ok) {
+        const data = await feedRes.json();
+        if (data && data.columns && data.more) {
+          state.feed = data;
+          state.savedSnapshot = JSON.stringify(data);
+          state.design = readInitialDesign(data.defaultDesign || 'design-01');
+          state.pageVersions.home = readInitialVersion(data.defaultHomeVersion || 'v02');
+        }
+      }
+    } catch {}
+    renderHome();
+  }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { ensureBackPillMounted(); observeCrumbs(); boot(); });
+    else { ensureBackPillMounted(); observeCrumbs(); boot(); }
+})();
