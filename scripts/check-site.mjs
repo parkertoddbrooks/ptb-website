@@ -1,6 +1,6 @@
 // One offline entry point for local tests and release checks.
 import './dev-kit.mjs';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { archive } from './build-pages.mjs';
 import { loadSite } from '../mcp/build-index.mjs';
 import { fileURLToPath } from 'node:url';
@@ -26,6 +26,7 @@ const count = checkGenerated({
     'index.md',
     'llms.txt',
     'colophon.md',
+    'connections.md',
     'index.html',
     'api.json',
     'sitemap.md',
@@ -34,16 +35,21 @@ const count = checkGenerated({
     'sitemap.xml',
     'mcp/entries.json',
     'mcp/site-shell.json',
+    'data/connections-summary.json',
     'data/connections/claude-opus-5-5/graph.json',
     'data/connections/claude-opus-5-5/playlists.json',
   ],
   inPlace: ['index.html'],
 });
+const mcpCfg = JSON.parse(readFileSync(root + 'mcp/site.config.json', 'utf8'));
+const entryIds = new Set(JSON.parse(readFileSync(root + 'mcp/entries.json', 'utf8')).entries.map(e => e.id));
+const unknownAnnotations = Object.keys(mcpCfg.agents?.entryAnnotations || {}).filter(id => !entryIds.has(id));
+if (unknownAnnotations.length) throw Error('Unknown entryAnnotations IDs: ' + unknownAnnotations.join(', '));
 const ai = checkAiDisclosures({
   root,
   html: 'index.html',
   expectedDisclosures: ['playlists', 'playlist-insights', 'connections'],
   guidePaths: ['use/network-graph.md', 'use/playlist-insights.md'],
-  scanFiles: ['js/content.js', 'js/ai-disclosure.js', 'colophon.md', 'index.md', 'llms.txt', 'skills.md', 'api.json', 'sitemap.md'],
+  scanFiles: ['js/content.js', 'js/ai-disclosure.js', 'colophon.md', 'connections.md', 'index.md', 'llms.txt', 'skills.md', 'api.json', 'sitemap.md'],
 });
 console.log(count, 'generated files match the source;', ai.disclosures, 'AI disclosures and', ai.guides, 'guides verified');

@@ -15,7 +15,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { entries as buildMcpEntries } from '../mcp/build-index.mjs';
-import { buildAgentSurfaces, formatMcpLlmsSection } from './agent-surfaces.mjs';
+import { buildAgentSurfaces, formatMcpLlmsSection, formatThroughLinesLlmsSection } from './agent-surfaces.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_URL = 'https://parkertoddbrooks.com';
@@ -71,7 +71,7 @@ line();
 line(`${S.subtitle}. ${S.wordmark} (${S.wordmarkPlain}). Connected thoughts, archives, and works in progress. Made in California.`);
 line();
 line(`Site: ${SITE_URL} · Markdown: ${SITE_URL}/index.md · MCP: ${SITE_URL}/mcp`);
-line(`Agents: API: ${SITE_URL}/api · sitemap.md: ${SITE_URL}/sitemap.md · llms.txt: ${SITE_URL}/llms.txt · skills.md: ${SITE_URL}/skills.md · rss.xml: ${SITE_URL}/rss.xml`);
+line(`Agents: API: ${SITE_URL}/api · connections.md: ${SITE_URL}/connections.md · sitemap.md: ${SITE_URL}/sitemap.md · llms.txt: ${SITE_URL}/llms.txt · skills.md: ${SITE_URL}/skills.md · rss.xml: ${SITE_URL}/rss.xml`);
 line();
 line(S.home.body);
 line();
@@ -336,7 +336,18 @@ fs.writeFileSync(path.join(ROOT, 'index.md'), cleanPlain(out.join('\n')));
   fs.writeFileSync(path.join(ROOT, 'colophon.md'), cleanPlain(col.join('\n')));
 }
 
+// Load MCP/agent configuration before generating llms.txt and static agent surfaces.
+const mcpCfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'mcp/site.config.json'), 'utf8'));
+
+// Rebuild the Connections graph before building agent surfaces so connections.md and
+// data/connections-summary.json are always fresh in a single build pass.
+await import('./build-graph-claude-opus-5-5.mjs');
+
 // llms.txt — the short pointer AIs look for (https://llmstxt.org).
+const throughLinesLlms = formatThroughLinesLlmsSection({
+  throughLines: mcpCfg.agents?.throughLines,
+  baseUrl: SITE_URL,
+}).trimEnd();
 const llms = [
   `# ${S.name}`,
   '',
@@ -345,16 +356,18 @@ const llms = [
   '## What you can do here',
   '',
   `- Read it: [index.md](${SITE_URL}/index.md), the whole site as Markdown.`,
-  `- Discover it: [api](${SITE_URL}/api) (JSON), [sitemap.md](${SITE_URL}/sitemap.md), [skills.md](${SITE_URL}/skills.md), and [rss.xml](${SITE_URL}/rss.xml).`,
-  `- Talk to it: connect to the read-only Streamable HTTP MCP endpoint at [${SITE_URL}/mcp](${SITE_URL}/mcp), or inspect the JSON datasets in [/data](${SITE_URL}/data/tracklists.json).`,
+  `- Discover it: [api](${SITE_URL}/api) (JSON), [connections.md](${SITE_URL}/connections.md), [sitemap.md](${SITE_URL}/sitemap.md), [skills.md](${SITE_URL}/skills.md), and [rss.xml](${SITE_URL}/rss.xml).`,
+  `- Talk to it: connect to the read-only Streamable HTTP MCP endpoint at [${SITE_URL}/mcp](${SITE_URL}/mcp), or inspect the JSON datasets in [/data](${SITE_URL}/data/connections-summary.json).`,
   `- Rebuild any part of it: [colophon.md](${SITE_URL}/colophon.md) says what each feature does, how it works and where the code is. The website itself is MIT ([LICENSE](https://github.com/parkertoddbrooks/ptb-website/blob/main/LICENSE); see [License](${SITE_URL}/#license) for the full license structure); Parker's work on it (imagery, art, writing, music) is copyright, all rights reserved.`,
+  ...(throughLinesLlms ? ['', throughLinesLlms] : []),
   '',
   '## Archive',
   '',
   `- [Full archive in Markdown](${SITE_URL}/index.md): every piece on the site, with dates, types and links`,
+  `- [Connections summary (Markdown)](${SITE_URL}/connections.md): compact map of top hubs, clusters, and verified cross-cluster connections ([JSON](${SITE_URL}/data/connections-summary.json))`,
   `- [MCP server](${SITE_URL}/mcp): read-only Streamable HTTP endpoint to search and read the archive and Network Graph`,
-  `- [JSON discovery document](${SITE_URL}/api): formats, discovery URLs, MCP metadata, sections, datasets, and skills`,
-  `- [Markdown discovery index](${SITE_URL}/sitemap.md): compact index of every section and entry`,
+  `- [JSON discovery document](${SITE_URL}/api): formats, discovery URLs, through-lines, themes, MCP metadata, sections, datasets, and skills`,
+  `- [Markdown discovery index](${SITE_URL}/sitemap.md): compact index of through-lines, themes, sections, and annotated entries`,
   `- [Skills and guides](${SITE_URL}/skills.md): reusable MIT-licensed Dev Kit components and site setup guides (raw Dev Kit guide: https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/SKILL.md)`,
   `- [RSS feed](${SITE_URL}/rss.xml): chronological RSS 2.0 feed of dated writing, podcasts, playlists, and projects`,
   `- [Colophon](${SITE_URL}/colophon.md): every feature of the site, what it does and how it's built`,
@@ -362,7 +375,7 @@ const llms = [
   `- [Notes on the playlists](${SITE_URL}/data/tracklists-notes.md): what the tracklists show, read across all of them`,
   `- [Playlist stats](${SITE_URL}/data/playlist-stats.json): top artists, labels, songs, genres, eras, year by year, and each playlist's own numbers (JSON; page at ${SITE_URL}/#playlist-insights)`,
   '',
-  formatMcpLlmsSection({ baseUrl: SITE_URL, hasGraph: true }).trimEnd(),
+  formatMcpLlmsSection({ baseUrl: SITE_URL, hasGraph: true, exampleQueries: mcpCfg.agents?.mcpExamples }).trimEnd(),
   '',
   '## Sections',
   '',
@@ -377,19 +390,20 @@ fs.writeFileSync(path.join(ROOT, 'llms.txt'), cleanPlain(llms.join('\n')));
 
 // Deterministic static agent surfaces + mcp/entries.json snapshot (zero wall-clock calls).
 {
-  const mcpCfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'mcp/site.config.json'), 'utf8'));
   const siteEntries = buildMcpEntries();
+  const siteGraph = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/connections/claude-opus-5-5/graph.json'), 'utf8'));
   const surfaces = buildAgentSurfaces({
     name: mcpCfg.name,
     description: mcpCfg.description,
     baseUrl: mcpCfg.baseUrl,
     entries: siteEntries,
     hasGraph: true,
+    graph: siteGraph,
     agents: mcpCfg.agents || {},
     includeIndexMd: true,
   });
-  for (const name of ['api.json', 'sitemap.md', 'skills.md', 'rss.xml']) {
-    fs.writeFileSync(path.join(ROOT, name), surfaces[name]);
+  for (const name of ['api.json', 'sitemap.md', 'skills.md', 'rss.xml', 'connections.md', 'data/connections-summary.json']) {
+    if (name in surfaces) fs.writeFileSync(path.join(ROOT, name), surfaces[name]);
   }
   fs.writeFileSync(path.join(ROOT, 'mcp/site-shell.json'), JSON.stringify(standaloneShell(rendered, S), null, 2) + '\n');
   fs.writeFileSync(path.join(ROOT, 'mcp/entries.json'), surfaces['entries.json']);
@@ -400,6 +414,7 @@ fs.writeFileSync(path.join(ROOT, 'llms.txt'), cleanPlain(llms.join('\n')));
     `${SITE_URL}/ask/connect`,
     ...buildPages(ROOT, SITE_URL, rendered, S),
     `${SITE_URL}/index.md`,
+    `${SITE_URL}/connections.md`,
     `${SITE_URL}/sitemap.md`,
     `${SITE_URL}/llms.txt`,
     `${SITE_URL}/skills.md`,
@@ -522,9 +537,6 @@ console.log(`index.md: ${out.length} lines · llms.txt + agent surfaces written`
     if (next !== html) fs.writeFileSync(htmlFile, next);
   }
 }
-
-// Rebuild the Connections graph from the same content (see build-graph-claude-opus-5-5.mjs).
-await import('./build-graph-claude-opus-5-5.mjs');
 
 // Re-stamp the script and style links in index.html (see stamp-assets.mjs).
 await import('./stamp-assets.mjs');

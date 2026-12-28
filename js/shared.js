@@ -228,7 +228,11 @@
   // Each direction's HTML carries [data-page="home"|"blog"|...] sections.
   // We show one at a time based on location.hash.
   function installRouter(defaultPage) {
+    let renderGen = 0;
     function render() {
+      const gen = ++renderGen;
+      const hasHl = Boolean(window.PTB._landingHl);
+      window.PTB._landingHl = false;
       let hash = (location.hash || '').replace(/^#\//, '').replace(/^#/, '');
       // A link into a page, #page/anchor (Highlight to share makes these): show the page, keep the address
       // as #page (other code reads it), then scroll to the anchor once it exists.
@@ -275,7 +279,30 @@
         // A plain #page/anchor (a shared link) opens everything in that entry: Read more, Project notes, the tracklist.
         const [aid, picN] = anchor.split('/');
         if (window.PTB.holdSnap) window.PTB.holdSnap(2500); let tries = 0;
-        const go = () => { const el = document.getElementById(aid); if (el) { el.scrollIntoView({ block: 'start' }); if (window.PTB.settleOn) window.PTB.settleOn(el); if (/^t\d+$/.test(picN || '') && window.PTB.openTrack) setTimeout(() => window.PTB.openTrack(aid, +picN.slice(1)), 250); else if (+picN > 0 && window.PTB.openPicture) setTimeout(() => window.PTB.openPicture(aid, +picN), 250); else if (window.PTB.openShared) setTimeout(() => { window.PTB.openShared(el); el.scrollIntoView({ block: 'start' }); }, 200); } else if (tries++ < 60) setTimeout(go, 50); };
+        const go = () => {
+          if (gen !== renderGen) return;
+          const el = document.getElementById(aid);
+          if (el) {
+            if (hasHl) {
+              if (window.PTB.openShared) window.PTB.openShared(el);
+              if (!document.querySelector('[data-page].is-active mark.hts-hl')) el.scrollIntoView({ block: 'start' });
+            } else {
+              el.scrollIntoView({ block: 'start' });
+              if (window.PTB.settleOn) window.PTB.settleOn(el);
+            }
+            if (/^t\d+$/.test(picN || '') && window.PTB.openTrack) setTimeout(() => { if (gen === renderGen) window.PTB.openTrack(aid, +picN.slice(1)); }, 250);
+            else if (+picN > 0 && window.PTB.openPicture) setTimeout(() => { if (gen === renderGen) window.PTB.openPicture(aid, +picN); }, 250);
+            else if (window.PTB.openShared) setTimeout(() => {
+              if (gen !== renderGen) return;
+              const cur = document.getElementById(aid) || el;
+              window.PTB.openShared(cur);
+              if (!hasHl) {
+                cur.scrollIntoView({ block: 'start' });
+                if (window.PTB.settleOn) window.PTB.settleOn(cur);
+              }
+            }, 200);
+          } else if (tries++ < 60) setTimeout(go, 50);
+        };
         setTimeout(go, 0);
       }
     }

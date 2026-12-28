@@ -18,6 +18,8 @@
     "skills": "/skills.md",
     "rss": "/rss.xml",
     "markdownArchive": "/index.md",
+    "connectionsMarkdown": "/connections.md",
+    "connectionsSummary": "/data/connections-summary.json",
     "colophon": "/colophon.md"
   },
   "mcp": {
@@ -38,8 +40,356 @@
       "related",
       "connection"
     ],
-    "resourceTemplate": "entry://parkertoddbrooks.com/{id}"
+    "resourceTemplate": "entry://parkertoddbrooks.com/{id}",
+    "examples": [
+      {
+        "tool": "related",
+        "label": "Trace Apple Music DJ Mixes connections (34 linked works, people, and systems)",
+        "arguments": {
+          "name_or_id": "t:apple-music-dj-mixes"
+        }
+      },
+      {
+        "tool": "connection",
+        "label": "See direct Topspin + Beats Music integration link",
+        "arguments": {
+          "a": "t:beats-music-artistlink",
+          "b": "tg:topspin"
+        }
+      },
+      {
+        "tool": "search",
+        "label": "Find the Work in Progress Music settlement-layer proposal",
+        "arguments": {
+          "query": "settlement layer"
+        }
+      },
+      {
+        "tool": "search",
+        "label": "Explore LDM OS and WIP Computer's AI operating layer",
+        "arguments": {
+          "query": "LDM OS"
+        }
+      }
+    ]
   },
+  "throughLines": [
+    {
+      "id": "music-rights-and-settlement",
+      "title": "Music rights and settlement (Apple Music DJ Mixes to Work in Progress Music)",
+      "summary": "Built Apple Music's DJ Mix identification and payment system (identifying simultaneous masters and paying rights holders, DJs, and clubs/curators; 200M+ streams in year one, Marshmello Fortnite set on Billboard), which evolved into the Work in Progress Music settlement-layer proposal for AI music and related rights essays.",
+      "themes": [
+        "rights",
+        "creative-practice"
+      ],
+      "entries": [
+        {
+          "label": "Apple Music DJ Mixes",
+          "url": "/#tech/tech-apple-music-dj-mixes"
+        },
+        {
+          "label": "Marshmello Fortnite Extended Set",
+          "url": "/#works/works-marshmello-fortnite-extended-set"
+        },
+        {
+          "label": "Work in Progress Music: A Proposal",
+          "url": "/#blog/writing-work-in-progress-music-a-proposal"
+        },
+        {
+          "label": "Move, Human (pt I)",
+          "url": "/#blog/writing-move-human-why-innovation-in-music-rights-will-shape-our-cre"
+        },
+        {
+          "label": "A Concrete Plan for UHI",
+          "url": "/#blog/writing-a-concrete-plan-for-uhi-since-you-asked"
+        }
+      ]
+    },
+    {
+      "id": "direct-to-fan-and-dsp-integrations",
+      "title": "Direct-to-fan tools and first DSP integrations (Topspin Media, Beats Music, Ledger)",
+      "summary": "Led Topspin Labs direct-to-fan tools (Download Anywhere, Bleach, Link Builder, iFrame Anywhere, Daphne) and the first ArtistLink merchandise integrations inside Spotify and Beats Music, plus Beats Music's integrated fan-club ticketing app and later Ledger NFT product work.",
+      "themes": [
+        "direct-to-fan",
+        "rights"
+      ],
+      "entries": [
+        {
+          "label": "Beats Music & Topspin Media (Profile)",
+          "url": "/#profile/profile-chapters"
+        },
+        {
+          "label": "Topspin",
+          "url": "/#tech/sec-topspin"
+        },
+        {
+          "label": "Topspin Labs",
+          "url": "/#tech/sec-topspin-labs"
+        },
+        {
+          "label": "Beats Music + ArtistLink",
+          "url": "/#tech/tech-beats-music-artistlink"
+        },
+        {
+          "label": "Spotify + ArtistLink",
+          "url": "/#tech/tech-spotify-artistlink"
+        }
+      ]
+    },
+    {
+      "id": "creative-practice-informing-systems",
+      "title": "Multi-discipline creative practice informing product architecture",
+      "summary": "Three decades across music (Muso, Les Blanks, solo and AI-assisted releases like Cloudglass), DJ Mix A&R (K&D Sessions, Paul Kalkbrenner LXM, Club Quarantäne, Boiler Room), soundtracks, filmography, art (Emerge), art direction and design, photography, and fashion (Bernhard Willhelm, Rich-in-Craft).",
+      "themes": [
+        "creative-practice"
+      ],
+      "entries": [
+        {
+          "label": "Creative Practice (Profile)",
+          "url": "/#profile/profile-chapters"
+        },
+        {
+          "label": "In Country (Les Blanks)",
+          "url": "/#works/works-in-country"
+        },
+        {
+          "label": "The K&D Sessions (DJ Mix)",
+          "url": "/#works/works-the-k-d-sessions-dj-mix"
+        },
+        {
+          "label": "Cloudglass",
+          "url": "/#works/works-cloudglass"
+        },
+        {
+          "label": "Emerge (Hyper-media-ocrity?)",
+          "url": "/#works/works-emerge"
+        }
+      ]
+    },
+    {
+      "id": "portable-agent-memory-and-web-tools",
+      "title": "Portable AI memory, identity, and open web tools (WIP Computer)",
+      "summary": "Building WIP Computer's operating layer where memory, identity, permissions, and tools travel with the human across models and harnesses (Memory Crystal, LDM OS, Kaleidoscope, Dream Weaver Protocol, ERA Protocol, CLVR, Aptik), alongside MIT-licensed WIP Dev Kit web components and this site's MCP/discovery architecture.",
+      "themes": [
+        "agent-memory",
+        "web-tools"
+      ],
+      "entries": [
+        {
+          "label": "WIP Computer, Inc. (Profile)",
+          "url": "/#profile/profile-chapters"
+        },
+        {
+          "label": "Memory Crystal",
+          "url": "/#tech/tech-memory-crystal"
+        },
+        {
+          "label": "LDM OS",
+          "url": "/#tech/tech-ldm-os"
+        },
+        {
+          "label": "Kaleidoscope",
+          "url": "/#tech/tech-kaleidoscope"
+        },
+        {
+          "label": "WIP Network Graph",
+          "url": "/#tech/tech-network-graph"
+        }
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "id": "rights",
+      "label": "Music Rights & Settlement",
+      "description": "Identification, attribution, licensing, and play-to-pay settlement systems for music and AI.",
+      "count": 17,
+      "entries": [
+        {
+          "id": "writing-work-in-progress-music-a-proposal",
+          "title": "Work in Progress Music: A Proposal",
+          "url": "/#blog/writing-work-in-progress-music-a-proposal"
+        },
+        {
+          "id": "writing-a-concrete-plan-for-uhi-since-you-asked",
+          "title": "A Concrete Plan for UHI (Since You Asked)",
+          "url": "/#blog/writing-a-concrete-plan-for-uhi-since-you-asked"
+        },
+        {
+          "id": "writing-from-schedule-i-to-samples-rethinking-broken-classifications",
+          "title": "From Schedule I to Samples: Rethinking Broken Classifications",
+          "url": "/#blog/writing-from-schedule-i-to-samples-rethinking-broken-classifications"
+        },
+        {
+          "id": "writing-move-human-how-innovation-in-music-rights-will-define-our-cr",
+          "title": "Move, Human: How Innovation in Music Rights Will Define Our Creative Future, pt II",
+          "url": "/#blog/writing-move-human-how-innovation-in-music-rights-will-define-our-cr"
+        },
+        {
+          "id": "writing-wip-embracing-the-inevitable-harmonizing-innovation-and-lega",
+          "title": "(WIP) Embracing the Inevitable: Harmonizing Innovation and Legacy in Music",
+          "url": "/#blog/writing-wip-embracing-the-inevitable-harmonizing-innovation-and-lega"
+        },
+        {
+          "id": "writing-galaxy-brain-survey",
+          "title": "Galaxy Brain Survey",
+          "url": "/#blog/writing-galaxy-brain-survey"
+        }
+      ]
+    },
+    {
+      "id": "direct-to-fan",
+      "label": "Direct-to-Fan & DSP Systems",
+      "description": "Artist tools, DSP merch and ticketing integrations, and fan-facing platforms.",
+      "count": 14,
+      "entries": [
+        {
+          "id": "works-what-is-topspin-soundtrack",
+          "title": "What Is Topspin?",
+          "url": "/#works/works-what-is-topspin-soundtrack"
+        },
+        {
+          "id": "works-what-is-topspin",
+          "title": "What Is Topspin?",
+          "url": "/#works/works-what-is-topspin"
+        },
+        {
+          "id": "tech-sentence-sxsw",
+          "title": "The Sentence for #SXSW",
+          "url": "/#tech/tech-sentence-sxsw"
+        },
+        {
+          "id": "sec-topspin",
+          "title": "Topspin",
+          "url": "/#tech/sec-topspin"
+        },
+        {
+          "id": "tech-beats-music-artistlink",
+          "title": "Beats Music + ArtistLink",
+          "url": "/#tech/tech-beats-music-artistlink"
+        },
+        {
+          "id": "tech-spotify-artistlink",
+          "title": "Spotify + ArtistLink",
+          "url": "/#tech/tech-spotify-artistlink"
+        }
+      ]
+    },
+    {
+      "id": "agent-memory",
+      "label": "AI Memory & Identity",
+      "description": "Portable memory, provenance, permissions, and multi-harness operating layers for AI.",
+      "count": 9,
+      "entries": [
+        {
+          "id": "writing-dream-weaver-protocol-memory-consolidation-for-ai-agents",
+          "title": "Dream Weaver Protocol: Memory Consolidation for AI Agents",
+          "url": "/#blog/writing-dream-weaver-protocol-memory-consolidation-for-ai-agents"
+        },
+        {
+          "id": "writing-era-protocol",
+          "title": "ERA Protocol",
+          "url": "/#blog/writing-era-protocol"
+        },
+        {
+          "id": "works-cloudglass",
+          "title": "Cloudglass",
+          "url": "/#works/works-cloudglass"
+        },
+        {
+          "id": "tech-kaleidoscope",
+          "title": "Kaleidoscope",
+          "url": "/#tech/tech-kaleidoscope"
+        },
+        {
+          "id": "tech-ldm-os",
+          "title": "LDM OS",
+          "url": "/#tech/tech-ldm-os"
+        },
+        {
+          "id": "tech-memory-crystal",
+          "title": "Memory Crystal",
+          "url": "/#tech/tech-memory-crystal"
+        }
+      ]
+    },
+    {
+      "id": "creative-practice",
+      "label": "Creative Practice",
+      "description": "Discography, DJ Mix A&R, soundtracks, film, art, art direction, photography, and fashion.",
+      "count": 19,
+      "entries": [
+        {
+          "id": "works-cloudglass",
+          "title": "Cloudglass",
+          "url": "/#works/works-cloudglass"
+        },
+        {
+          "id": "works-in-country",
+          "title": "In Country",
+          "url": "/#works/works-in-country"
+        },
+        {
+          "id": "works-shoot-the-horse",
+          "title": "Shoot The Horse",
+          "url": "/#works/works-shoot-the-horse"
+        },
+        {
+          "id": "works-marshmello-fortnite-extended-set",
+          "title": "Marshmello Fortnite Extended Set",
+          "url": "/#works/works-marshmello-fortnite-extended-set"
+        },
+        {
+          "id": "works-lxm-festival-paul-kalkbrenner-in-lisbon-dec-14-2019",
+          "title": "LXM Festival: Paul Kalkbrenner in Lisbon, Dec 14, 2019",
+          "url": "/#works/works-lxm-festival-paul-kalkbrenner-in-lisbon-dec-14-2019"
+        },
+        {
+          "id": "works-club-quarantane",
+          "title": "Club Quarantäne",
+          "url": "/#works/works-club-quarantane"
+        }
+      ]
+    },
+    {
+      "id": "web-tools",
+      "label": "Open Web & Dev Kit Tools",
+      "description": "MIT-licensed static-site components, MCP servers, network graphs, and publishing tools.",
+      "count": 6,
+      "entries": [
+        {
+          "id": "works-clvr-branding",
+          "title": "CLVR",
+          "url": "/#works/works-clvr-branding"
+        },
+        {
+          "id": "tech-site-aptik-music",
+          "title": "Aptik Music Player",
+          "url": "/#tech/tech-site-aptik-music"
+        },
+        {
+          "id": "tech-network-graph",
+          "title": "WIP Network Graph",
+          "url": "/#tech/tech-network-graph"
+        },
+        {
+          "id": "tech-wip-writer",
+          "title": "WIP Writer",
+          "url": "/#tech/tech-wip-writer"
+        },
+        {
+          "id": "tech-clvr",
+          "title": "CLVR",
+          "url": "/#tech/tech-clvr"
+        },
+        {
+          "id": "profile-wip-computer-inc",
+          "title": "WIP Computer, Inc.",
+          "url": "/#profile/profile-chapters"
+        }
+      ]
+    }
+  ],
   "sections": [
     {
       "label": "Written & Spoken Words",
@@ -96,6 +446,11 @@
     {
       "label": "Network graph",
       "url": "/data/connections/claude-opus-5-5/graph.json",
+      "format": "application/json"
+    },
+    {
+      "label": "Connections summary",
+      "url": "/data/connections-summary.json",
       "format": "application/json"
     }
   ],

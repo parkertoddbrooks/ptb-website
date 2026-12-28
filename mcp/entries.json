@@ -79,7 +79,21 @@
       ],
       "page": "blog",
       "section": "Writing",
-      "original": "https://wip.computer/wip-music/a-proposal/#full"
+      "original": "https://wip.computer/wip-music/a-proposal/#full",
+      "summary": "Settlement-layer proposal for AI music, built on what Apple Music's DJ Mixes already proved.",
+      "themes": [
+        "rights"
+      ],
+      "related": [
+        {
+          "label": "Apple Music DJ Mixes",
+          "url": "https://parkertoddbrooks.com/#tech/tech-apple-music-dj-mixes"
+        },
+        {
+          "label": "Work in Progress Music",
+          "url": "https://parkertoddbrooks.com/#tech/sec-work-in-progress-music"
+        }
+      ]
     },
     {
       "id": "writing-an-embodiment-of-knowledge-notes-from-a-slice-of-the-us-supp",
@@ -229,7 +243,17 @@
       ],
       "page": "blog",
       "section": "Writing",
-      "original": "https://github.com/wipcomputer/dream-weaver-protocol/blob/main/artifacts/DREAM-WEAVER-PROTOCOL.pdf"
+      "original": "https://github.com/wipcomputer/dream-weaver-protocol/blob/main/artifacts/DREAM-WEAVER-PROTOCOL.pdf",
+      "summary": "Protocol for sleep-like offline consolidation turning raw conversations, code sessions, and AI activity into durable knowledge.",
+      "themes": [
+        "agent-memory"
+      ],
+      "related": [
+        {
+          "label": "Memory Crystal",
+          "url": "https://parkertoddbrooks.com/#tech/tech-memory-crystal"
+        }
+      ]
     },
     {
       "id": "writing-9-repos-36-commits-4-plugins-6-cron-jobs-one-day",
@@ -280,7 +304,17 @@
       ],
       "page": "blog",
       "section": "Writing",
-      "original": "https://x.com/boomcat/status/2011971611620978726"
+      "original": "https://x.com/boomcat/status/2011971611620978726",
+      "summary": "Framework and namespace/attribution/payment architecture for compensating artists when AI creates music.",
+      "themes": [
+        "rights"
+      ],
+      "related": [
+        {
+          "label": "Work in Progress Music: A Proposal",
+          "url": "https://parkertoddbrooks.com/#blog/writing-work-in-progress-music-a-proposal"
+        }
+      ]
     },
     {
       "id": "writing-from-schedule-i-to-samples-rethinking-broken-classifications",
@@ -313,7 +347,11 @@
       ],
       "page": "blog",
       "section": "Writing",
-      "original": "https://parkertoddbrooks.bearblog.dev/rethinking-broken-classifications/"
+      "original": "https://parkertoddbrooks.bearblog.dev/rethinking-broken-classifications/",
+      "summary": "Uses cannabis scheduling reform as a lens on outdated copyright and sampling classifications.",
+      "themes": [
+        "rights"
+      ]
     },
     {
       "id": "writing-move-human-how-innovation-in-music-rights-will-define-our-cr",
@@ -342,7 +380,17 @@
       ],
       "page": "blog",
       "section": "Writing",
-      "original": "https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future-ptii/"
+      "original": "https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future-ptii/",
+      "summary": "Stream-to-prompt as the next music format and the case for permission-first rights systems.",
+      "themes": [
+        "rights"
+      ],
+      "related": [
+        {
+          "label": "Move, Human (pt I)",
+          "url": "https://parkertoddbrooks.com/#blog/writing-move-human-why-innovation-in-music-rights-will-shape-our-cre"
+        }
+      ]
     },
     {
       "id": "writing-we-are-here",
@@ -393,7 +441,11 @@
       ],
       "page": "blog",
       "section": "Writing",
-      "original": "https://parkertoddbrooks.bearblog.dev/embracing-the-inevitable/"
+      "original": "https://parkertoddbrooks.bearblog.dev/embracing-the-inevitable/",
+      "summary": "Essay on Metallica vs. Napster and how Apple legitimized what people were already doing with iTunes Match.",
+      "themes": [
+        "rights"
+      ]
     },
     {
       "id": "writing-the-echo-of-silence",
@@ -466,7 +518,11 @@
       ],
       "page": "blog",
       "section": "Writing",
-      "original": "https://parkertoddbrooks.bearblog.dev/galaxy-brain-survey/"
+      "original": "https://parkertoddbrooks.bearblog.dev/galaxy-brain-survey/",
+      "summary": "Follow-on to Move, Human arguing for enabling and compensating AI-generated music from the moment of creation.",
+      "themes": [
+        "rights"
+      ]
     },
     {
       "id": "writing-music-ai-winter-2025",
@@ -587,7 +643,17 @@
       ],
       "page": "blog",
       "section": "Writing",
-      "original": null
+      "original": null,
+      "summary": "User-side epistemic protocol for detecting when AI systems simulate trust, mirror behavior, or steer narrative without disclosing editorial scaffolding.",
+      "themes": [
+        "agent-memory"
+      ],
+      "related": [
+        {
+          "label": "ERA Protocol (Project Note)",
+          "url": "https://parkertoddbrooks.com/#tech/tech-era-protocol"
+        }
+      ]
     },
     {
       "id": "writing-the-role-i-envision-inside-the-frontier",
@@ -644,7 +710,17 @@
       ],
       "page": "blog",
       "section": "Writing",
-      "original": "https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future"
+      "original": "https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future",
+      "summary": "Foundational essay using Apple Music DJ Mixes as proof for expanding rights identification to stems, samples, and AI.",
+      "themes": [
+        "rights"
+      ],
+      "related": [
+        {
+          "label": "Apple Music DJ Mixes",
+          "url": "https://parkertoddbrooks.com/#tech/tech-apple-music-dj-mixes"
+        }
+      ]
     },
     {
       "id": "writing-an-ai-thesis-empowering-humanity-2",
@@ -767,7 +843,12 @@
       "page": "works",
       "section": "Discography",
       "year": "2026",
-      "role": "Producer, Prompter"
+      "role": "Producer, Prompter",
+      "summary": "2026 single by Parker Todd Brooks & Astra 6.3 (producer, prompter), original score for Memory Crystal (July 2024).",
+      "themes": [
+        "creative-practice",
+        "agent-memory"
+      ]
     },
     {
       "id": "works-it-aint-all-flowers",
@@ -863,7 +944,11 @@
       "page": "works",
       "section": "Discography",
       "year": "2011",
-      "role": "Bass"
+      "role": "Bass",
+      "summary": "Les Blanks album (bass) anchoring the 2005-2016 Los Angeles band discography.",
+      "themes": [
+        "creative-practice"
+      ]
     },
     {
       "id": "works-the-storefront-split",
@@ -959,7 +1044,11 @@
       "page": "works",
       "section": "Discography",
       "year": "2008",
-      "role": "Bass"
+      "role": "Bass",
+      "summary": "Les Blanks (fka Muso) album (bass) from the Los Angeles band catalog.",
+      "themes": [
+        "creative-practice"
+      ]
     },
     {
       "id": "works-starry",
@@ -1147,7 +1236,18 @@
       "page": "works",
       "section": "DJ Mixes (A&R)",
       "year": "2019",
-      "role": "Helped bring to Apple Music"
+      "role": "Helped bring to Apple Music",
+      "summary": "Landmark Apple Music DJ Mix release that proved simultaneous-master identification and reached the Billboard charts.",
+      "themes": [
+        "rights",
+        "creative-practice"
+      ],
+      "related": [
+        {
+          "label": "Apple Music DJ Mixes",
+          "url": "https://parkertoddbrooks.com/#tech/tech-apple-music-dj-mixes"
+        }
+      ]
     },
     {
       "id": "works-lxm-festival-paul-kalkbrenner-in-lisbon-dec-14-2019",
@@ -1171,7 +1271,12 @@
       "page": "works",
       "section": "DJ Mixes (A&R)",
       "year": "2020",
-      "role": "Helped bring to Apple Music"
+      "role": "Helped bring to Apple Music",
+      "summary": "Apple Music DJ Mix A&R release capturing Paul Kalkbrenner's Lisbon festival set.",
+      "themes": [
+        "creative-practice",
+        "rights"
+      ]
     },
     {
       "id": "works-in-the-garden-of-good-and-evil-ii",
@@ -1221,7 +1326,12 @@
       "page": "works",
       "section": "DJ Mixes (A&R)",
       "year": "2020",
-      "role": "Helped bring to Apple Music"
+      "role": "Helped bring to Apple Music",
+      "summary": "Pandemic-era club mix series brought to Apple Music to pay DJs, clubs, and rights holders during venue closures.",
+      "themes": [
+        "creative-practice",
+        "rights"
+      ]
     },
     {
       "id": "works-club-quarantane-roogunit-apr-24-2020",
@@ -1267,7 +1377,12 @@
       "page": "works",
       "section": "DJ Mixes (A&R)",
       "year": "2020",
-      "role": "Helped bring to Apple Music"
+      "role": "Helped bring to Apple Music",
+      "summary": "Curated Boiler Room DJ mixes brought onto Apple Music with per-track rights identification and payouts.",
+      "themes": [
+        "creative-practice",
+        "rights"
+      ]
     },
     {
       "id": "works-the-k-d-sessions-dj-mix",
@@ -1296,7 +1411,12 @@
       "page": "works",
       "section": "DJ Mixes (A&R)",
       "year": "2022",
-      "role": "Helped bring to Apple Music"
+      "role": "Helped bring to Apple Music",
+      "summary": "Continuous mix release on Apple Music honoring Kruder & Dorfmeister's landmark album under the DJ Mix rights framework.",
+      "themes": [
+        "creative-practice",
+        "rights"
+      ]
     },
     {
       "id": "works-gutshot-straight",
@@ -1425,7 +1545,12 @@
       "page": "works",
       "section": "Soundtracks & Scores",
       "year": "2011",
-      "role": "Artist"
+      "role": "Artist",
+      "summary": "Soundtrack appearance of Les Blanks' Straw Man in What Is Topspin?.",
+      "themes": [
+        "direct-to-fan",
+        "creative-practice"
+      ]
     },
     {
       "id": "works-comment-faire-des-plastiscines",
@@ -1499,7 +1624,18 @@
       "page": "works",
       "section": "Filmography",
       "year": "2011",
-      "role": "Self"
+      "role": "Self",
+      "summary": "2011 industrial film featuring Parker Todd Brooks.",
+      "themes": [
+        "direct-to-fan",
+        "creative-practice"
+      ],
+      "related": [
+        {
+          "label": "Topspin",
+          "url": "https://parkertoddbrooks.com/#tech/sec-topspin"
+        }
+      ]
     },
     {
       "id": "works-la-reina-official-video",
@@ -1672,7 +1808,11 @@
       "page": "works",
       "section": "Art",
       "year": "2026",
-      "role": null
+      "role": null,
+      "summary": "2026 visual art series made with AI (Astra 6.3 Medium).",
+      "themes": [
+        "creative-practice"
+      ]
     },
     {
       "id": "works-weac",
@@ -1756,7 +1896,12 @@
       "page": "works",
       "section": "Art Direction & Design",
       "year": "2024",
-      "role": "Logo design"
+      "role": "Logo design",
+      "summary": "Logo design and branding for the CLVR macOS app.",
+      "themes": [
+        "creative-practice",
+        "web-tools"
+      ]
     },
     {
       "id": "works-rich-in-craft-branding",
@@ -2028,7 +2173,11 @@
       "page": "works",
       "section": "Fashion",
       "year": "2015",
-      "role": "Model"
+      "role": "Model",
+      "summary": "Bernhard Willhelm SS15 campaign (model); art direction and concept by Kaucyila Brooke, photography by Barnett Cohen.",
+      "themes": [
+        "creative-practice"
+      ]
     },
     {
       "id": "works-rich-in-craft",
@@ -2092,7 +2241,12 @@
       ],
       "page": "tech",
       "section": "On This Site",
-      "status": null
+      "status": null,
+      "summary": "Reusable MIT web audio player and handoff sheet UI powering playback across Works and Playlists.",
+      "themes": [
+        "web-tools",
+        "creative-practice"
+      ]
     },
     {
       "id": "tech-site-ask-parker",
@@ -2210,7 +2364,17 @@
       ],
       "page": "tech",
       "section": "Software Platform",
-      "status": null
+      "status": null,
+      "summary": "User-facing app expression of WIP's AI operating layer (memory, permissions, identity, payments, coordination) with Lēsa inside.",
+      "themes": [
+        "agent-memory"
+      ],
+      "related": [
+        {
+          "label": "Memory Crystal",
+          "url": "https://parkertoddbrooks.com/#tech/tech-memory-crystal"
+        }
+      ]
     },
     {
       "id": "tech-ldm-os",
@@ -2235,7 +2399,17 @@
       ],
       "page": "tech",
       "section": "Software Platform",
-      "status": null
+      "status": null,
+      "summary": "WIP Computer's operating layer where Claude Code, Codex, OpenClaw, and local models share memory, permissions, and tools.",
+      "themes": [
+        "agent-memory"
+      ],
+      "related": [
+        {
+          "label": "Kaleidoscope",
+          "url": "https://parkertoddbrooks.com/#tech/tech-kaleidoscope"
+        }
+      ]
     },
     {
       "id": "tech-memory-crystal",
@@ -2251,7 +2425,21 @@
       "links": [],
       "page": "tech",
       "section": "Software Platform",
-      "status": null
+      "status": null,
+      "summary": "Encrypted, locally controlled, cryptographically provenanced memory that travels across AI harnesses and models.",
+      "themes": [
+        "agent-memory"
+      ],
+      "related": [
+        {
+          "label": "LDM OS",
+          "url": "https://parkertoddbrooks.com/#tech/tech-ldm-os"
+        },
+        {
+          "label": "Kaleidoscope",
+          "url": "https://parkertoddbrooks.com/#tech/tech-kaleidoscope"
+        }
+      ]
     },
     {
       "id": "tech-remote-control",
@@ -2388,7 +2576,12 @@
       ],
       "page": "tech",
       "section": "Apps & Tools",
-      "status": null
+      "status": null,
+      "summary": "Streaming service being built to show how Work in Progress Music can work: every record's roots identified, every play paying the people inside it.",
+      "themes": [
+        "rights",
+        "creative-practice"
+      ]
     },
     {
       "id": "tech-passkeys-safe",
@@ -2431,7 +2624,11 @@
       ],
       "page": "tech",
       "section": "Apps & Tools",
-      "status": null
+      "status": null,
+      "summary": "Sourced interactive network graph of people, works, credits, and outside references, published in MIT WIP Dev Kit.",
+      "themes": [
+        "web-tools"
+      ]
     },
     {
       "id": "tech-playlist-insights",
@@ -2474,7 +2671,11 @@
       "links": [],
       "page": "tech",
       "section": "Apps & Tools",
-      "status": null
+      "status": null,
+      "summary": "GitHub diff viewer for prose rather than code: side-by-side revision reading, paragraph notes, and model-agnostic AI editing.",
+      "themes": [
+        "web-tools"
+      ]
     },
     {
       "id": "tech-infinite-ui",
@@ -2659,7 +2860,11 @@
       ],
       "page": "tech",
       "section": "Hardware Design & Manufacturing",
-      "status": "In progress"
+      "status": "In progress",
+      "summary": "First hardware device from WIP Computer: a wall knob and black-glass screen under a standard Decora plate that controls a room's speaker, light, or device.",
+      "themes": [
+        "agent-memory"
+      ]
     },
     {
       "id": "tech-amproso-lounge-chair-model-01",
@@ -2692,7 +2897,17 @@
       "text": "Every media format has needed a settlement layer to connect play to pay. AI music needs one too. The job is to identify what’s inside a record and pay the rights holders when it’s heard.\n\nWe built a way to do that for DJ Mixes at Apple Music. Work in Progress Music is my proposal for how that could work for AI music.\n\nThese are the pieces that led to the proposal.",
       "links": [],
       "page": "tech",
-      "section": "Work in Progress Music"
+      "section": "Work in Progress Music",
+      "summary": "Hub for the Work in Progress Music settlement-layer initiative connecting AI play to pay.",
+      "themes": [
+        "rights"
+      ],
+      "related": [
+        {
+          "label": "Work in Progress Music: A Proposal",
+          "url": "https://parkertoddbrooks.com/#blog/writing-work-in-progress-music-a-proposal"
+        }
+      ]
     },
     {
       "id": "sec-independent-explorations",
@@ -2889,7 +3104,12 @@
       ],
       "page": "tech",
       "section": "Independent Explorations",
-      "status": null
+      "status": null,
+      "summary": "First Mac utility built with AI and published to the App Store, adding timestamps when duplicating files.",
+      "themes": [
+        "agent-memory",
+        "web-tools"
+      ]
     },
     {
       "id": "tech-opentts-tensorflowtts-integration",
@@ -3095,7 +3315,22 @@
       ],
       "page": "tech",
       "section": "Apple",
-      "status": null
+      "status": null,
+      "summary": "Led Apple Music's DJ Mix identification and payment system (simultaneous masters, IDs, 200M+ year-one streams, three-party payout for rights holders, DJs, and clubs/curators).",
+      "themes": [
+        "rights",
+        "creative-practice"
+      ],
+      "related": [
+        {
+          "label": "Work in Progress Music: A Proposal",
+          "url": "https://parkertoddbrooks.com/#blog/writing-work-in-progress-music-a-proposal"
+        },
+        {
+          "label": "Marshmello Fortnite Extended Set",
+          "url": "https://parkertoddbrooks.com/#works/works-marshmello-fortnite-extended-set"
+        }
+      ]
     },
     {
       "id": "sec-beats-music",
@@ -3124,7 +3359,12 @@
       "links": [],
       "page": "tech",
       "section": "Beats Music",
-      "status": null
+      "status": null,
+      "summary": "Interactive Beats Music launch experience built for SXSW 2014.",
+      "themes": [
+        "direct-to-fan",
+        "creative-practice"
+      ]
     },
     {
       "id": "sec-topspin",
@@ -3135,7 +3375,11 @@
       "text": "",
       "links": [],
       "page": "tech",
-      "section": "Topspin"
+      "section": "Topspin",
+      "summary": "Product integrations connecting Topspin Media's direct-to-fan platform into major streaming services.",
+      "themes": [
+        "direct-to-fan"
+      ]
     },
     {
       "id": "tech-beats-music-artistlink",
@@ -3158,7 +3402,17 @@
       ],
       "page": "tech",
       "section": "Topspin",
-      "status": null
+      "status": null,
+      "summary": "First merchandise integration inside Beats Music, connecting Topspin direct-to-fan stores directly to streaming.",
+      "themes": [
+        "direct-to-fan"
+      ],
+      "related": [
+        {
+          "label": "Spotify + ArtistLink",
+          "url": "https://parkertoddbrooks.com/#tech/tech-spotify-artistlink"
+        }
+      ]
     },
     {
       "id": "tech-spotify-artistlink",
@@ -3181,7 +3435,17 @@
       ],
       "page": "tech",
       "section": "Topspin",
-      "status": null
+      "status": null,
+      "summary": "First merchandise integration inside Spotify via Topspin ArtistLink.",
+      "themes": [
+        "direct-to-fan"
+      ],
+      "related": [
+        {
+          "label": "Beats Music + ArtistLink",
+          "url": "https://parkertoddbrooks.com/#tech/tech-beats-music-artistlink"
+        }
+      ]
     },
     {
       "id": "sec-topspin-labs",
@@ -3192,7 +3456,11 @@
       "text": "",
       "links": [],
       "page": "tech",
-      "section": "Topspin Labs"
+      "section": "Topspin Labs",
+      "summary": "Direct-to-fan campaign utilities built at Topspin Media (2010-2014) powering thousands of artist campaigns.",
+      "themes": [
+        "direct-to-fan"
+      ]
     },
     {
       "id": "tech-download-anywhere",
@@ -3210,7 +3478,11 @@
       "links": [],
       "page": "tech",
       "section": "Topspin Labs",
-      "status": null
+      "status": null,
+      "summary": "Topspin Labs tool letting artists point Email for Media confirmation downloads to a lightbox on top of any webpage instead of a generic Spinshop page.",
+      "themes": [
+        "direct-to-fan"
+      ]
     },
     {
       "id": "tech-bleach",
@@ -3228,7 +3500,11 @@
       "links": [],
       "page": "tech",
       "section": "Topspin Labs",
-      "status": null
+      "status": null,
+      "summary": "HTML5 upgrade to Topspin's Flash Email for Media widget supporting desktop and mobile, custom artwork, SoundCloud streams, country-specific links, and Download Anywhere routing.",
+      "themes": [
+        "direct-to-fan"
+      ]
     },
     {
       "id": "tech-link-builder",
@@ -3246,7 +3522,11 @@
       "links": [],
       "page": "tech",
       "section": "Topspin Labs",
-      "status": null
+      "status": null,
+      "summary": "Generator for custom, trackable Twitter, Facebook, and Tumblr share links with Open Graph metadata and per-campaign click/share tracking.",
+      "themes": [
+        "direct-to-fan"
+      ]
     },
     {
       "id": "tech-iframe-anywhere",
@@ -3264,7 +3544,11 @@
       "links": [],
       "page": "tech",
       "section": "Topspin Labs",
-      "status": null
+      "status": null,
+      "summary": "Tool turning any embed code (widget, player, form, or offer) into a single link that opens in a customizable lightbox on top of any webpage.",
+      "themes": [
+        "direct-to-fan"
+      ]
     },
     {
       "id": "tech-daphne",
@@ -3282,7 +3566,11 @@
       "links": [],
       "page": "tech",
       "section": "Topspin Labs",
-      "status": null
+      "status": null,
+      "summary": "Shared web platform and configuration engine unifying Download Anywhere, Bleach, Link Builder, iFrame Anywhere, and YouTube Email for Media.",
+      "themes": [
+        "direct-to-fan"
+      ]
     },
     {
       "id": "pl-ptb-la-fall-2026",
@@ -3700,7 +3988,12 @@
       "text": "March 2026 →\n\nParker founded WIP Computer in March 2026 to build the missing operating layer for AI: memory that travels between platforms, identity that survives model changes, and tools that keep humans in control as AIs collaborate, build, spend, and act across systems.",
       "page": "profile",
       "section": "Profile",
-      "period": "March 2026 →"
+      "period": "March 2026 →",
+      "summary": "Founded WIP Computer in March 2026 to build portable AI memory, identity, permissions, and human-controlled agent tools.",
+      "themes": [
+        "agent-memory",
+        "web-tools"
+      ]
     },
     {
       "id": "profile-ai-research-independent-development",
@@ -3722,7 +4015,12 @@
       "text": "2021 — 2023\n\nAs VP of NFT Products & Services at Ledger, Parker led the company's genesis NFT strategy and product roadmap. Parker directed all aspects of the platform's development, from creative direction and industrial design to marketing content creation and brand storytelling. Under his leadership, Ledger Market collaborated with RTFKT/Nike, Gucci, and Tag Heuer. The Bonjour Lab \"CARVED CURRENCIES\" project earned recognition at the 2022 European Design Awards.",
       "page": "profile",
       "section": "Profile",
-      "period": "2021 — 2023"
+      "period": "2021 — 2023",
+      "summary": "2021-2023 product leadership at Ledger on creator-oriented NFT and Web3 ownership systems.",
+      "themes": [
+        "direct-to-fan",
+        "rights"
+      ]
     },
     {
       "id": "profile-apple-music",
@@ -3733,7 +4031,12 @@
       "text": "2014 — 2021\n\nParker spent seven years at Apple, where he helped launch Apple Music and Beats 1 while leading Dance & Electronic Artist Relations. He spearheaded the development and launch of Apple Music's DJ Mix platform, creating industry-first technological solutions that allowed for identification and direct payment to rights holders within DJ Mixes. He co-created a fund sponsored by Apple to compensate DJs, clubs, festivals, promoters, curators, and independent compilation labels when their DJ Mixes are streamed. In its first year, the platform generated over 200 million streams across 700+ DJ Mixes. In 2019, Marshmello’s Fortnite Extended Set (DJ Mix) went to No. 1 on Billboard’s Top Dance/Electronic Albums chart. It won Top Dance/Electronic Album at the 2020 Billboard Music Awards.",
       "page": "profile",
       "section": "Profile",
-      "period": "2014 — 2021"
+      "period": "2014 — 2021",
+      "summary": "Seven years at Apple (2014-2021) launching Apple Music and Beats 1, leading Dance & Electronic Artist Relations, and building the DJ Mix platform.",
+      "themes": [
+        "rights",
+        "creative-practice"
+      ]
     },
     {
       "id": "profile-beats-music-topspin-media",
@@ -3744,7 +4047,11 @@
       "text": "2010 — 2014\n\nDirector of Artist Integrations at Beats Music, overseeing the design, development, and release of a pioneering integrated fan-club ticketing app within the service. Previously, as VP of Creative Services and Product Integrations at Topspin Media, he led the integration of Topspin into Beats Music and Spotify, enabling groundbreaking merchandise sales within a DSP: the first such integration in the streaming music industry.",
       "page": "profile",
       "section": "Profile",
-      "period": "2010 — 2014"
+      "period": "2010 — 2014",
+      "summary": "Director of Artist Integrations at Beats Music and VP at Topspin Media (2010-2014), shipping integrated fan-club ticketing and the first DSP merch integrations.",
+      "themes": [
+        "direct-to-fan"
+      ]
     },
     {
       "id": "profile-earlier-work",
@@ -3766,7 +4073,11 @@
       "text": "1993 — Present\n\nA lifelong creative practice spanning music production, performance, composition, and visual arts. He played bass in Muso, which became Les Blanks (2005–2016), and releases music under his own name. Ongoing artistic work across multiple disciplines provides authentic creator perspectives that directly inform product innovation.",
       "page": "profile",
       "section": "Profile",
-      "period": "1993 — Present"
+      "period": "1993 — Present",
+      "summary": "Lifelong creative work since 1993 across music (Muso, Les Blanks, solo), visual art, design, film, and fashion.",
+      "themes": [
+        "creative-practice"
+      ]
     },
     {
       "id": "profile-years",

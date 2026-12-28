@@ -5,16 +5,24 @@
 ## What you can do here
 
 - Read it: [index.md](https://parkertoddbrooks.com/index.md), the whole site as Markdown.
-- Discover it: [api](https://parkertoddbrooks.com/api) (JSON), [sitemap.md](https://parkertoddbrooks.com/sitemap.md), [skills.md](https://parkertoddbrooks.com/skills.md), and [rss.xml](https://parkertoddbrooks.com/rss.xml).
-- Talk to it: connect to the read-only Streamable HTTP MCP endpoint at [https://parkertoddbrooks.com/mcp](https://parkertoddbrooks.com/mcp), or inspect the JSON datasets in [/data](https://parkertoddbrooks.com/data/tracklists.json).
+- Discover it: [api](https://parkertoddbrooks.com/api) (JSON), [connections.md](https://parkertoddbrooks.com/connections.md), [sitemap.md](https://parkertoddbrooks.com/sitemap.md), [skills.md](https://parkertoddbrooks.com/skills.md), and [rss.xml](https://parkertoddbrooks.com/rss.xml).
+- Talk to it: connect to the read-only Streamable HTTP MCP endpoint at [https://parkertoddbrooks.com/mcp](https://parkertoddbrooks.com/mcp), or inspect the JSON datasets in [/data](https://parkertoddbrooks.com/data/connections-summary.json).
 - Rebuild any part of it: [colophon.md](https://parkertoddbrooks.com/colophon.md) says what each feature does, how it works and where the code is. The website itself is MIT ([LICENSE](https://github.com/parkertoddbrooks/ptb-website/blob/main/LICENSE); see [License](https://parkertoddbrooks.com/#license) for the full license structure); Parker's work on it (imagery, art, writing, music) is copyright, all rights reserved.
+
+## Key connections (through-lines)
+
+- **Music rights and settlement (Apple Music DJ Mixes to Work in Progress Music)**: Built Apple Music's DJ Mix identification and payment system (identifying simultaneous masters and paying rights holders, DJs, and clubs/curators; 200M+ streams in year one, Marshmello Fortnite set on Billboard), which evolved into the Work in Progress Music settlement-layer proposal for AI music and related rights essays. ([Apple Music DJ Mixes](https://parkertoddbrooks.com/#tech/tech-apple-music-dj-mixes); [Marshmello Fortnite Extended Set](https://parkertoddbrooks.com/#works/works-marshmello-fortnite-extended-set); [Work in Progress Music: A Proposal](https://parkertoddbrooks.com/#blog/writing-work-in-progress-music-a-proposal); [Move, Human (pt I)](https://parkertoddbrooks.com/#blog/writing-move-human-why-innovation-in-music-rights-will-shape-our-cre); [A Concrete Plan for UHI](https://parkertoddbrooks.com/#blog/writing-a-concrete-plan-for-uhi-since-you-asked))
+- **Direct-to-fan tools and first DSP integrations (Topspin Media, Beats Music, Ledger)**: Led Topspin Labs direct-to-fan tools (Download Anywhere, Bleach, Link Builder, iFrame Anywhere, Daphne) and the first ArtistLink merchandise integrations inside Spotify and Beats Music, plus Beats Music's integrated fan-club ticketing app and later Ledger NFT product work. ([Beats Music & Topspin Media (Profile)](https://parkertoddbrooks.com/#profile/profile-chapters); [Topspin](https://parkertoddbrooks.com/#tech/sec-topspin); [Topspin Labs](https://parkertoddbrooks.com/#tech/sec-topspin-labs); [Beats Music + ArtistLink](https://parkertoddbrooks.com/#tech/tech-beats-music-artistlink); [Spotify + ArtistLink](https://parkertoddbrooks.com/#tech/tech-spotify-artistlink))
+- **Multi-discipline creative practice informing product architecture**: Three decades across music (Muso, Les Blanks, solo and AI-assisted releases like Cloudglass), DJ Mix A&R (K&D Sessions, Paul Kalkbrenner LXM, Club Quarantäne, Boiler Room), soundtracks, filmography, art (Emerge), art direction and design, photography, and fashion (Bernhard Willhelm, Rich-in-Craft). ([Creative Practice (Profile)](https://parkertoddbrooks.com/#profile/profile-chapters); [In Country (Les Blanks)](https://parkertoddbrooks.com/#works/works-in-country); [The K&D Sessions (DJ Mix)](https://parkertoddbrooks.com/#works/works-the-k-d-sessions-dj-mix); [Cloudglass](https://parkertoddbrooks.com/#works/works-cloudglass); [Emerge (Hyper-media-ocrity?)](https://parkertoddbrooks.com/#works/works-emerge))
+- **Portable AI memory, identity, and open web tools (WIP Computer)**: Building WIP Computer's operating layer where memory, identity, permissions, and tools travel with the human across models and harnesses (Memory Crystal, LDM OS, Kaleidoscope, Dream Weaver Protocol, ERA Protocol, CLVR, Aptik), alongside MIT-licensed WIP Dev Kit web components and this site's MCP/discovery architecture. ([WIP Computer, Inc. (Profile)](https://parkertoddbrooks.com/#profile/profile-chapters); [Memory Crystal](https://parkertoddbrooks.com/#tech/tech-memory-crystal); [LDM OS](https://parkertoddbrooks.com/#tech/tech-ldm-os); [Kaleidoscope](https://parkertoddbrooks.com/#tech/tech-kaleidoscope); [WIP Network Graph](https://parkertoddbrooks.com/#tech/tech-network-graph))
 
 ## Archive
 
 - [Full archive in Markdown](https://parkertoddbrooks.com/index.md): every piece on the site, with dates, types and links
+- [Connections summary (Markdown)](https://parkertoddbrooks.com/connections.md): compact map of top hubs, clusters, and verified cross-cluster connections ([JSON](https://parkertoddbrooks.com/data/connections-summary.json))
 - [MCP server](https://parkertoddbrooks.com/mcp): read-only Streamable HTTP endpoint to search and read the archive and Network Graph
-- [JSON discovery document](https://parkertoddbrooks.com/api): formats, discovery URLs, MCP metadata, sections, datasets, and skills
-- [Markdown discovery index](https://parkertoddbrooks.com/sitemap.md): compact index of every section and entry
+- [JSON discovery document](https://parkertoddbrooks.com/api): formats, discovery URLs, through-lines, themes, MCP metadata, sections, datasets, and skills
+- [Markdown discovery index](https://parkertoddbrooks.com/sitemap.md): compact index of through-lines, themes, sections, and annotated entries
 - [Skills and guides](https://parkertoddbrooks.com/skills.md): reusable MIT-licensed Dev Kit components and site setup guides (raw Dev Kit guide: https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/SKILL.md)
 - [RSS feed](https://parkertoddbrooks.com/rss.xml): chronological RSS 2.0 feed of dated writing, podcasts, playlists, and projects
 - [Colophon](https://parkertoddbrooks.com/colophon.md): every feature of the site, what it does and how it's built
@@ -30,6 +38,11 @@
 - Discover capabilities with `server/discover` (2026-07-28) or `initialize` (2025-11-25), then `tools/list` or `resources/list`.
 - Tools: search, get_entry, list_entries, related, connection
 - Resource template: `entry://parkertoddbrooks.com/{id}` (Markdown)
+- Example queries:
+  - Trace Apple Music DJ Mixes connections (34 linked works, people, and systems): `related({"name_or_id":"t:apple-music-dj-mixes"})`
+  - See direct Topspin + Beats Music integration link: `connection({"a":"t:beats-music-artistlink","b":"tg:topspin"})`
+  - Find the Work in Progress Music settlement-layer proposal: `search({"query":"settlement layer"})`
+  - Explore LDM OS and WIP Computer's AI operating layer: `search({"query":"LDM OS"})`
 
 ## Sections
 

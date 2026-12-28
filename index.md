@@ -3,7 +3,7 @@
 A notebook by Parker Todd Brooks. IN†∑₲R∆†€ ¥ØUR$∑£ƒ (Integrate Yourself). Connected thoughts, archives, and works in progress. Made in California.
 
 Site: https://parkertoddbrooks.com | Markdown: https://parkertoddbrooks.com/index.md | MCP: https://parkertoddbrooks.com/mcp
-Agents: API: https://parkertoddbrooks.com/api | sitemap.md: https://parkertoddbrooks.com/sitemap.md | llms.txt: https://parkertoddbrooks.com/llms.txt | skills.md: https://parkertoddbrooks.com/skills.md | rss.xml: https://parkertoddbrooks.com/rss.xml
+Agents: API: https://parkertoddbrooks.com/api | connections.md: https://parkertoddbrooks.com/connections.md | sitemap.md: https://parkertoddbrooks.com/sitemap.md | llms.txt: https://parkertoddbrooks.com/llms.txt | skills.md: https://parkertoddbrooks.com/skills.md | rss.xml: https://parkertoddbrooks.com/rss.xml
 
 At Apple Music, I helped build a way to identify the records in a DJ Mix so the people who made them could get paid. Years later, I made a cover of *It Ain't All Flowers* by Sturgill Simpson with AI. That put me on the other side of a familiar question. Whose work went into what I'd made, and how should they get credit?
 
