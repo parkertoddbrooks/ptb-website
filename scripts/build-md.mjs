@@ -9,6 +9,7 @@
 // current versions of the scripts and styles (?v=<fingerprint>).
 
 import fs from 'node:fs';
+import { buildPages } from './build-pages.mjs';
 import { applyShell, standaloneShell } from './site-shell.mjs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -397,6 +398,7 @@ fs.writeFileSync(path.join(ROOT, 'llms.txt'), cleanPlain(llms.join('\n')));
     `${SITE_URL}/`,
     `${SITE_URL}/ask`,
     `${SITE_URL}/ask/connect`,
+    ...buildPages(ROOT, SITE_URL, rendered, S),
     `${SITE_URL}/index.md`,
     `${SITE_URL}/sitemap.md`,
     `${SITE_URL}/llms.txt`,

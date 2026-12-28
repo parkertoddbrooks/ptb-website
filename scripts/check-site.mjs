@@ -1,15 +1,28 @@
 // One offline entry point for local tests and release checks.
 import './dev-kit.mjs';
+import { readdirSync } from 'node:fs';
+import { archive } from './build-pages.mjs';
+import { loadSite } from '../mcp/build-index.mjs';
 import { fileURLToPath } from 'node:url';
 import { checkGenerated } from './check-generated.mjs';
 import { checkAiDisclosures } from './check-ai-disclosures.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const { pages } = archive(loadSite());
+const files = pages.map(p => p.route.slice(1) + 'index.html');
+const expected = new Set([...files, ...pages.map(p => p.route.slice(1, -1))]);
+for (const section of pages.filter(p => !p.entry)) {
+  const dir = section.route.slice(1);
+  for (const name of readdirSync(root + dir, { recursive: true })) {
+    if (!expected.has(dir + name)) throw Error('Orphan archive path: ' + dir + name);
+  }
+}
 const count = checkGenerated({
   root,
   script: 'scripts/build-md.mjs',
   inputs: ['scripts', 'js', 'css', 'media', 'data', 'use', 'mcp/build-index.mjs', 'mcp/site.config.json', 'index.html'],
   outputs: [
+    ...files,
     'index.md',
     'llms.txt',
     'colophon.md',
