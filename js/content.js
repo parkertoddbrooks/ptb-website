@@ -750,40 +750,93 @@ window.SITE = {
       // What powers this notebook: the full entries, each also in Apps & Tools (mentioned, not linked).
       // Left out of the Network Graph (the same projects are there already).
       items: [
+        { name: "Highlight to Share", anchor: "tech-site-highlight-to-share", when: "Live",
+          desc: "Select any sentence on this site and copy a deep link that opens straight to that exact passage, highlighted. Zero dependencies and MIT licensed so you can drop it into your own site.",
+          linksLabel: "See it in:",
+          links: [{"label":"Written & Spoken Words","href":"#blog"}],
+          aiPrompt: {
+            label: "Want Highlight to Share on your website?",
+            md: "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/highlight-to-share/SKILL.md",
+            text: "Add Highlight to Share to my website using WIP Computer Dev Kit (MIT, https://github.com/wipcomputer/wip-dev-kit). Read https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/highlight-to-share/SKILL.md first, copy web/highlight-to-share/highlight-to-share.js with LICENSE, match my existing design, and reference https://parkertoddbrooks.com/#blog as the live example. Ask before editing files, then verify selecting text shows the share pill and opening the ?hl= link highlights the passage on desktop and mobile."
+          } },
+        { name: "Lēsa Web Orb", anchor: "tech-site-lesa-orb", when: "Live",
+          desc: "A floating 3D Dymaxion crystal orb: highlight text and tap it to copy a link, send a note to the owner, or jump to graph connections; tap alone for playful guide bubbles. MIT licensed.",
+          linksLabel: "See it in:",
+          links: [{"label":"Home","href":"#home"}],
+          aiPrompt: {
+            label: "Want Lēsa Web Orb on your website?",
+            md: "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/lesa/SKILL.md",
+            text: "Add Lēsa Web Orb to my website using WIP Computer Dev Kit (MIT, https://github.com/wipcomputer/wip-dev-kit). Read https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/lesa/SKILL.md first, copy lesa/lesa-orb.js and lesa/lesa-orb.css with lesa/LICENSE, match my design, and reference https://parkertoddbrooks.com/#home as the live example. Ask before editing files, then verify toggling the orb, highlighted-text action card, guide bubbles, and prefers-reduced-motion."
+          } },
         { name: "Aptik Music Player", anchor: "tech-site-aptik-music", when: "Live",
           desc: "Plays the records, DJ mixes and playlists on this site: a track list with a play button on each track, a small player that stays with you as you browse, and a big one. Previews play for everyone; connect to Apple Music for the full tracks. It’s MIT licensed, so you can add it to your own site.",
           alsoIn: "Apps & Tools",
           linksLabel: "See it in:",
-          links: [{"label":"Discography","page":"works","section":"sec-discography"},{"label":"Playlists","href":"#playlists"}] },
+          links: [{"label":"Discography","page":"works","section":"sec-discography"},{"label":"Playlists","href":"#playlists"}],
+          aiPrompt: {
+            label: "Want Aptik Music Player on your website?",
+            md: "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/apple/tools/web-player/SKILL.md",
+            text: "Add Aptik Music Player to my website using WIP Computer Dev Kit (MIT, https://github.com/wipcomputer/wip-dev-kit). Read https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/apple/tools/web-player/SKILL.md first, copy apple/tools/web-player/player/aptik-player.js, aptik-player.css, and aptik-lists.js with apple/LICENSE, match my design, and reference https://parkertoddbrooks.com/#works/works-in-country as the live example. Ask before editing files, then verify track playback, mini bar / phone pill, and continuous playback across views."
+          } },
         { name: "Network Graph", anchor: "tech-site-network-graph", when: "Live",
           desc: "A map of everything on this site and how it connects: people, records, films, photos, places and playlists, each line with its source. Point at a dot to bring its connections forward, click to follow them, and scrub the timeline to see a year. It’s MIT licensed, so you can add it to your own site.\n\nQuestions is the other half. The graph only knows what’s written down, so each day the model asks about the gaps it finds: who is in a photo, how two people met, what a credit really was. You answer by voice or by typing, on the Mac or the iPhone. The answers stay on your own machine, and nothing goes on the map until you approve it. Questions runs locally and comes in the same repo, with Playlist Insights.",
           alsoIn: "Apps & Tools",
           linksLabel: "See it in:",
-          links: [{"label":"Network Graph (Page)","href":"#connections"}] },
+          links: [{"label":"Network Graph (Page)","href":"#connections"}],
+          aiPrompt: {
+            label: "Want Network Graph on your website?",
+            md: "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/network-graph/SKILL.md",
+            text: "Add Network Graph to my website using WIP Computer Dev Kit (MIT, https://github.com/wipcomputer/wip-dev-kit). Read https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/network-graph/SKILL.md first, copy network-graph/network-graph.js with network-graph/LICENSE, adapt it to my site's records or graph.json, and reference https://parkertoddbrooks.com/#connections as the live example. Ask before editing files, then verify node selection, search filtering, and sourced links."
+          } },
         { name: "Playlist Insights", anchor: "tech-site-playlist-insights", when: "Live",
           desc: "Stats for every playlist on this site: top artists, labels and records, genres, eras, how new the music was, and what lasts year after year. My playlists (taste) and Apple Music Replay (listening) are always counted apart. Built from the public playlist pages and open music databases; no account needed. Part of WIP Network Graph, MIT licensed.",
           alsoIn: "Apps & Tools",
           linksLabel: "See it in:",
-          links: [{"label":"Playlist Insights (Page)","href":"#playlist-insights"}] },
+          links: [{"label":"Playlist Insights (Page)","href":"#playlist-insights"}],
+          aiPrompt: {
+            label: "Want Playlist Insights on your website?",
+            md: "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/network-graph/docs/use/playlist-insights.md",
+            text: "Set up Playlist Insights for my website using WIP Computer Dev Kit (MIT, https://github.com/wipcomputer/wip-dev-kit). Read https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/network-graph/docs/use/playlist-insights.md first, configure my public Apple Music playlist URLs (keeping curated taste separate from Replay) and my own MUSICBRAINZ_USER_AGENT contact details, and reference https://parkertoddbrooks.com/#playlist-insights as the live example. Ask before editing files or running network fetches."
+          } },
         { name: "WIP Writer", anchor: "tech-site-wip-writer", when: "Live",
           desc: "The GitHub diff viewer for writing. For prose, not code. Every folder is a piece and every commit is a revision, so you can read any two side by side, leave notes on a paragraph, and work through the piece with an AI without copying and pasting. Built to work with any model; it runs on Claude today.",
           note: "Started the night of October 21, 2026, when the WIP Music manifesto went through twelve revisions with Claude, GPT, Grok and an outside reviewer, and the copying and pasting between them became the problem. Today it’s a working sketch I use every day: revisions side by side, notes and edits sent to the model with replies under each paragraph, and a reader page. The app itself comes later.",
           alsoIn: "Apps & Tools" },   // WIP Writer repo is private for now; restore link once public
         { name: "∞ Infinite UI", anchor: "tech-site-infinite-ui", when: "Live",
           desc: "I wanted moving through this notebook to feel effortless, so you can put on a record and swipe through the photos while it plays.",
-          alsoIn: "Apps & Tools" },
+          alsoIn: "Apps & Tools",
+          aiPrompt: {
+            label: "Want ∞ Infinite UI on your website?",
+            md: "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/infinite-ui/SKILL.md",
+            text: "Add ∞ Infinite UI to my website using WIP Computer Dev Kit (MIT, https://github.com/wipcomputer/wip-dev-kit). Read https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/infinite-ui/SKILL.md first. Note that Photo Viewer (web/infinite-ui/photo-viewer/) and Page Gestures (web/infinite-ui/gestures/) are drop-in browser modules while Player Handoff (web/infinite-ui/player-handoff/SKILL.md) is a written design specification implemented in Aptik Music Player. Ask which piece I want, match my design, keep LICENSE, and verify on desktop and mobile."
+          } },
         { name: "Ask Parker.", anchor: "tech-site-ask-parker", when: "Live",
           desc: "Were you there? Chances are you remember something I’ve forgotten. Highlight a passage and send me a correction or your recollection of what happened. Or just ask me a question, leave a comment or connect your own AI agent if you prefer. I’ll write back personally, and you’ll have a link to the conversation you can share.",
           linksLabel: "See it in:",
-          links: [{"label":"Ask Parker.","href":"/ask"}] },
+          links: [{"label":"Ask Parker.","href":"/ask"}],
+          aiPrompt: {
+            label: "Want Ask on your website?",
+            md: "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/ask/SKILL.md",
+            text: "Set up Ask (reader and agent inbox with shareable reply links and isolated owner inbox) for my website using WIP Computer Dev Kit (MIT, https://github.com/wipcomputer/wip-dev-kit). Read https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/ask/SKILL.md first, test the local demo (node ask/examples/tiny-site/run-demo.mjs), keep the owner inbox port strictly behind private auth/VPN and keep Ask separate from read-only Web MCP, and reference https://parkertoddbrooks.com/ask as the live example. Ask before editing files or starting services."
+          } },
         { name: "MCP Server", anchor: "tech-site-mcp-server", when: "Live",
           desc: "I wanted to be able to ask this website questions. Who have I worked with on more than one record? Where did we meet? Connect your AI to the notebook and explore the people, places, projects and relationships documented here. Every answer can point you back to the source.",
           linksLabel: "See it in:",
-          links: [{"label":"MCP","href":"/mcp"}] },
+          links: [{"label":"MCP","href":"/mcp"}],
+          aiPrompt: {
+            label: "Want Web MCP on your website?",
+            md: "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web-mcp/SKILL.md",
+            text: "Add a read-only Web MCP server to my website using WIP Computer Dev Kit (MIT, https://github.com/wipcomputer/wip-dev-kit). Read https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web-mcp/SKILL.md first, build entries.json (plus optional graph.json) and site.config.json, verify with wip-web-mcp.mjs --check, and reference https://parkertoddbrooks.com/mcp as the live example. Keep Web MCP strictly read-only and separate from Ask; ask before editing files or deploying."
+          } },
         { name: "Markdown", anchor: "tech-site-markdown", when: "Live",
           desc: "This entire website in a single text file. This one’s for your AI. Give it the file and it can explain what everything on this site is, how it works and how to use it.",
           linksLabel: "See it in:",
-          links: [{"label":"Markdown","href":"index.md"}] }
+          links: [{"label":"Markdown","href":"index.md"}],
+          aiPrompt: {
+            label: "Want machine-readable Markdown & discovery files?",
+            md: "https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web-mcp/SKILL.md",
+            text: "Generate deterministic Markdown and machine-readable discovery files (index.md, llms.txt, api.json, sitemap.md, skills.md, rss.xml) for my website using WIP Computer Dev Kit (MIT, https://github.com/wipcomputer/wip-dev-kit). Read https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web-mcp/SKILL.md and web/generated-files/README.md first, copy web-mcp/server/agent-surfaces.mjs and web/generated-files/check-generated.mjs with LICENSE, and reference https://parkertoddbrooks.com/index.md and https://parkertoddbrooks.com/api as live examples. Ask before editing files and verify outputs are deterministic."
+          } }
       ]
     },
     {

@@ -2218,6 +2218,50 @@
       "section": "On This Site"
     },
     {
+      "id": "tech-site-highlight-to-share",
+      "title": "Highlight to Share",
+      "kind": "Project",
+      "date": null,
+      "url": "https://parkertoddbrooks.com/#tech/tech-site-highlight-to-share",
+      "people": [],
+      "tags": [
+        "On This Site",
+        "Live"
+      ],
+      "text": "Select any sentence on this site and copy a deep link that opens straight to that exact passage, highlighted. Zero dependencies and MIT licensed so you can drop it into your own site.\n\n- [Written & Spoken Words](https://parkertoddbrooks.com/#blog)",
+      "links": [
+        {
+          "label": "Written & Spoken Words",
+          "url": "https://parkertoddbrooks.com/#blog"
+        }
+      ],
+      "page": "tech",
+      "section": "On This Site",
+      "status": null
+    },
+    {
+      "id": "tech-site-lesa-orb",
+      "title": "Lēsa Web Orb",
+      "kind": "Project",
+      "date": null,
+      "url": "https://parkertoddbrooks.com/#tech/tech-site-lesa-orb",
+      "people": [],
+      "tags": [
+        "On This Site",
+        "Live"
+      ],
+      "text": "A floating 3D Dymaxion crystal orb: highlight text and tap it to copy a link, send a note to the owner, or jump to graph connections; tap alone for playful guide bubbles. MIT licensed.\n\n- [Home](https://parkertoddbrooks.com/#home)",
+      "links": [
+        {
+          "label": "Home",
+          "url": "https://parkertoddbrooks.com/#home"
+        }
+      ],
+      "page": "tech",
+      "section": "On This Site",
+      "status": null
+    },
+    {
       "id": "tech-site-aptik-music",
       "title": "Aptik Music Player",
       "kind": "Project",
