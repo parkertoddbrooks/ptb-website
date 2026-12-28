@@ -125,5 +125,18 @@
         ]
       }
     ]
+  },
+  "mobile": {
+    "top": [
+      "kd-sessions",
+      "art-emerge",
+      "music-rights",
+      "wip-computer",
+      "clvr",
+      "paul-kalkbrenner"
+    ],
+    "more": [
+      "infinite-ui"
+    ]
   }
 }
