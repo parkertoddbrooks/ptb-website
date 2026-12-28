@@ -24,7 +24,7 @@ Master agent guide and full feature catalog for the MIT-licensed web components,
 
 ### WIP Computer Web MCP Kit
 
-Zero-dependency MCP server (stdio and read-only Streamable HTTP) plus deterministic agent-surface generator for api.json, sitemap.md, skills.md, and rss.xml.
+Zero-dependency MCP server (stdio and read-only Streamable HTTP) plus deterministic agent-surface generator for api.json, sitemap.md, skills.md, rss.xml, connections.md, and data/connections-summary.json.
 
 - Link: [https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web-mcp/SKILL.md](https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web-mcp/SKILL.md)
 - License: MIT

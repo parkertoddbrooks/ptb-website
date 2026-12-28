@@ -1,0 +1,1809 @@
+{
+  "version": 1,
+  "name": "Parker Todd Brooks",
+  "baseUrl": "https://parkertoddbrooks.com",
+  "about": "The network graph of Parker Todd Brooks's notebook (parkertoddbrooks.com), derived from the published site. Built by Claude Opus 5.5.",
+  "fullGraph": "/data/connections/claude-opus-5-5/graph.json",
+  "stats": {
+    "nodes": 549,
+    "edges": 943,
+    "verifiedUrlEdges": 837,
+    "clusters": 10,
+    "nodeKinds": {
+      "ai": 8,
+      "artist": 2,
+      "chapter": 7,
+      "company": 39,
+      "group": 29,
+      "label": 9,
+      "person": 144,
+      "photo": 58,
+      "place": 48,
+      "press": 34,
+      "project": 68,
+      "work": 73,
+      "writing": 30
+    },
+    "edgeKinds": {
+      "credit": 194,
+      "firsthand": 93,
+      "link": 166,
+      "mention": 82,
+      "place": 78,
+      "press": 26,
+      "public": 232,
+      "role": 59,
+      "story": 13
+    },
+    "evidence": {
+      "published": 600,
+      "public": 232,
+      "firsthand": 93,
+      "unverified": 18
+    },
+    "verifiedByEvidence": {
+      "published": 600,
+      "public": 232,
+      "firsthand": 5
+    }
+  },
+  "clusters": [
+    {
+      "id": "tech",
+      "label": "Technology & Research",
+      "nodes": 69
+    },
+    {
+      "id": "profile",
+      "label": "Profile",
+      "nodes": 66
+    },
+    {
+      "id": "words",
+      "label": "Words",
+      "nodes": 30
+    },
+    {
+      "id": "design",
+      "label": "Art & Design",
+      "nodes": 15
+    },
+    {
+      "id": "discography",
+      "label": "Discography",
+      "nodes": 13
+    },
+    {
+      "id": "filmography",
+      "label": "Filmography",
+      "nodes": 9
+    },
+    {
+      "id": "soundtracks",
+      "label": "Soundtracks & Scores",
+      "nodes": 8
+    },
+    {
+      "id": "djmixes",
+      "label": "DJ Mixes (A&R)",
+      "nodes": 7
+    },
+    {
+      "id": "fashion",
+      "label": "Fashion",
+      "nodes": 3
+    },
+    {
+      "id": "photography",
+      "label": "Photography",
+      "nodes": 1
+    }
+  ],
+  "hubs": [
+    {
+      "id": "parker",
+      "label": "Parker Todd Brooks",
+      "kind": "person",
+      "degree": 200
+    },
+    {
+      "id": "w:years",
+      "label": "Through the years",
+      "kind": "work",
+      "degree": 58,
+      "cluster": "profile",
+      "entry_id": "profile-years",
+      "url": "https://parkertoddbrooks.com/#profile/profile-years"
+    },
+    {
+      "id": "c:topspin-media",
+      "label": "Topspin Media",
+      "kind": "company",
+      "degree": 36
+    },
+    {
+      "id": "t:apple-music-dj-mixes",
+      "label": "Apple Music DJ Mixes",
+      "kind": "project",
+      "degree": 35,
+      "cluster": "tech",
+      "entry_id": "tech-apple-music-dj-mixes",
+      "url": "https://parkertoddbrooks.com/#tech/tech-apple-music-dj-mixes"
+    },
+    {
+      "id": "w:fashion:rich-in-craft-folie-a-deux",
+      "label": "Rich-in-Craft: Folie à Deux",
+      "kind": "work",
+      "degree": 32,
+      "cluster": "fashion",
+      "entry_id": "works-rich-in-craft",
+      "url": "https://parkertoddbrooks.com/#works/works-rich-in-craft"
+    },
+    {
+      "id": "g:les-blanks",
+      "label": "Les Blanks",
+      "kind": "group",
+      "degree": 30
+    },
+    {
+      "id": "w:photography",
+      "label": "Photography",
+      "kind": "work",
+      "degree": 29,
+      "cluster": "photography",
+      "entry_id": "sec-photography",
+      "url": "https://parkertoddbrooks.com/#works/sec-photography"
+    },
+    {
+      "id": "g:muso",
+      "label": "Muso",
+      "kind": "group",
+      "degree": 26
+    },
+    {
+      "id": "c:apple",
+      "label": "Apple",
+      "kind": "company",
+      "degree": 25
+    },
+    {
+      "id": "p:josh-caldwell",
+      "label": "Josh Caldwell",
+      "kind": "person",
+      "degree": 25
+    },
+    {
+      "id": "tg:work-in-progress-music",
+      "label": "Work in Progress Music",
+      "kind": "project",
+      "degree": 18,
+      "cluster": "tech",
+      "entry_id": "sec-work-in-progress-music",
+      "url": "https://parkertoddbrooks.com/#tech/sec-work-in-progress-music"
+    },
+    {
+      "id": "c:beats-music",
+      "label": "Beats Music",
+      "kind": "company",
+      "degree": 16
+    },
+    {
+      "id": "w:fashion:bernhard-willhelm-ss15-kaucyila-brooke",
+      "label": "Bernhard Willhelm SS15: Kaucyila Brooke",
+      "kind": "work",
+      "degree": 16,
+      "cluster": "fashion",
+      "entry_id": "works-bernhard-willhelm-ss15-kaucyila-brooke",
+      "url": "https://parkertoddbrooks.com/#works/works-bernhard-willhelm-ss15-kaucyila-brooke"
+    },
+    {
+      "id": "w:discography:in-country",
+      "label": "In Country",
+      "kind": "work",
+      "degree": 14,
+      "cluster": "discography",
+      "entry_id": "works-in-country",
+      "url": "https://parkertoddbrooks.com/#works/works-in-country"
+    },
+    {
+      "id": "w:fashion:bernhard-willhelm-ss15-josh-paul-thomas",
+      "label": "Bernhard Willhelm SS15: Josh Paul Thomas",
+      "kind": "work",
+      "degree": 13,
+      "cluster": "fashion",
+      "entry_id": "works-bernhard-willhelm-ss15-josh-paul-thomas",
+      "url": "https://parkertoddbrooks.com/#works/works-bernhard-willhelm-ss15-josh-paul-thomas"
+    },
+    {
+      "id": "tg:independent-explorations",
+      "label": "Independent Explorations",
+      "kind": "project",
+      "degree": 12,
+      "cluster": "tech",
+      "entry_id": "sec-independent-explorations",
+      "url": "https://parkertoddbrooks.com/#tech/sec-independent-explorations"
+    },
+    {
+      "id": "pl:los-angeles",
+      "label": "Los Angeles",
+      "kind": "place",
+      "degree": 12
+    },
+    {
+      "id": "w:filmography:comment-faire-des-plastiscines",
+      "label": "Comment faire des Plastiscines",
+      "kind": "work",
+      "degree": 11,
+      "cluster": "filmography",
+      "entry_id": "works-comment-faire-des-plastiscines",
+      "url": "https://parkertoddbrooks.com/#works/works-comment-faire-des-plastiscines"
+    },
+    {
+      "id": "w:soundtracks:dust-up",
+      "label": "Dust Up",
+      "kind": "work",
+      "degree": 11,
+      "cluster": "soundtracks",
+      "entry_id": "works-dust-up",
+      "url": "https://parkertoddbrooks.com/#works/works-dust-up"
+    },
+    {
+      "id": "c:feral-house",
+      "label": "Feral House",
+      "kind": "company",
+      "degree": 11
+    }
+  ],
+  "hubsByKind": {
+    "ai": [
+      {
+        "id": "ai:lesa",
+        "label": "Lēsa",
+        "kind": "ai",
+        "degree": 9
+      },
+      {
+        "id": "ai:claude-code",
+        "label": "Claude Code",
+        "kind": "ai",
+        "degree": 6
+      },
+      {
+        "id": "ai:claude-opus-4-5",
+        "label": "Claude (Opus 4.5)",
+        "kind": "ai",
+        "degree": 2
+      },
+      {
+        "id": "ai:chatgpt-5-2",
+        "label": "ChatGPT 5.2",
+        "kind": "ai",
+        "degree": 1
+      },
+      {
+        "id": "ai:gemini-4-neon",
+        "label": "Gemini 4 Neon",
+        "kind": "ai",
+        "degree": 1
+      }
+    ],
+    "artist": [
+      {
+        "id": "a:chace",
+        "label": "Chace",
+        "kind": "artist",
+        "degree": 1
+      },
+      {
+        "id": "a:oqbqbo",
+        "label": "oqbqbo",
+        "kind": "artist",
+        "degree": 1
+      }
+    ],
+    "chapter": [
+      {
+        "id": "ch:apple-music",
+        "label": "Apple Music",
+        "kind": "chapter",
+        "degree": 9,
+        "cluster": "profile",
+        "entry_id": "profile-apple-music",
+        "url": "https://parkertoddbrooks.com/#profile/profile-chapters"
+      },
+      {
+        "id": "ch:beats-music-topspin-media",
+        "label": "Beats Music & Topspin Media",
+        "kind": "chapter",
+        "degree": 6,
+        "cluster": "profile",
+        "entry_id": "profile-beats-music-topspin-media",
+        "url": "https://parkertoddbrooks.com/#profile/profile-chapters"
+      },
+      {
+        "id": "ch:ledger",
+        "label": "Ledger",
+        "kind": "chapter",
+        "degree": 5,
+        "cluster": "profile",
+        "entry_id": "profile-ledger",
+        "url": "https://parkertoddbrooks.com/#profile/profile-chapters"
+      },
+      {
+        "id": "ch:creative-practice",
+        "label": "Creative Practice",
+        "kind": "chapter",
+        "degree": 3,
+        "cluster": "profile",
+        "entry_id": "profile-creative-practice",
+        "url": "https://parkertoddbrooks.com/#profile/profile-chapters"
+      },
+      {
+        "id": "ch:ai-research-independent-development",
+        "label": "AI Research & Independent Development",
+        "kind": "chapter",
+        "degree": 2,
+        "cluster": "profile",
+        "entry_id": "profile-ai-research-independent-development",
+        "url": "https://parkertoddbrooks.com/#profile/profile-chapters"
+      }
+    ],
+    "company": [
+      {
+        "id": "c:topspin-media",
+        "label": "Topspin Media",
+        "kind": "company",
+        "degree": 36
+      },
+      {
+        "id": "c:apple",
+        "label": "Apple",
+        "kind": "company",
+        "degree": 25
+      },
+      {
+        "id": "c:beats-music",
+        "label": "Beats Music",
+        "kind": "company",
+        "degree": 16
+      },
+      {
+        "id": "c:feral-house",
+        "label": "Feral House",
+        "kind": "company",
+        "degree": 11
+      },
+      {
+        "id": "tg:wip-computer",
+        "label": "WIP Computer",
+        "kind": "company",
+        "degree": 8,
+        "cluster": "tech",
+        "entry_id": "sec-wip-computer",
+        "url": "https://parkertoddbrooks.com/#tech/sec-wip-computer"
+      }
+    ],
+    "group": [
+      {
+        "id": "g:les-blanks",
+        "label": "Les Blanks",
+        "kind": "group",
+        "degree": 30
+      },
+      {
+        "id": "g:muso",
+        "label": "Muso",
+        "kind": "group",
+        "degree": 26
+      },
+      {
+        "id": "g:drukenfit",
+        "label": "Drükenfit",
+        "kind": "group",
+        "degree": 5
+      },
+      {
+        "id": "g:le-switch",
+        "label": "Le Switch",
+        "kind": "group",
+        "degree": 5
+      },
+      {
+        "id": "g:nine-inch-nails",
+        "label": "Nine Inch Nails",
+        "kind": "group",
+        "degree": 4
+      }
+    ],
+    "label": [
+      {
+        "id": "l:k7-records",
+        "label": "!K7 Records",
+        "kind": "label",
+        "degree": 3
+      },
+      {
+        "id": "l:bump-the-trunk-recordings",
+        "label": "Bump the Trunk Recordings",
+        "kind": "label",
+        "degree": 2
+      },
+      {
+        "id": "l:because-music",
+        "label": "Because Music",
+        "kind": "label",
+        "degree": 1
+      },
+      {
+        "id": "l:bomp-records",
+        "label": "Bomp Records",
+        "kind": "label",
+        "degree": 1
+      },
+      {
+        "id": "l:joytime-collective",
+        "label": "Joytime Collective",
+        "kind": "label",
+        "degree": 1
+      }
+    ],
+    "person": [
+      {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person",
+        "degree": 200
+      },
+      {
+        "id": "p:josh-caldwell",
+        "label": "Josh Caldwell",
+        "kind": "person",
+        "degree": 25
+      },
+      {
+        "id": "p:ian-rogers",
+        "label": "Ian Rogers",
+        "kind": "person",
+        "degree": 11
+      },
+      {
+        "id": "p:tiffani-anne-williams",
+        "label": "Tiffani Anne Williams",
+        "kind": "person",
+        "degree": 10
+      },
+      {
+        "id": "p:tim-anderson",
+        "label": "Tim Anderson",
+        "kind": "person",
+        "degree": 10
+      }
+    ],
+    "photo": [
+      {
+        "id": "ph:dazed-and-confused-1992-3",
+        "label": "Dazed and Confused, 1992",
+        "kind": "photo",
+        "degree": 8,
+        "cluster": "profile",
+        "entry_id": "profile-years",
+        "url": "https://parkertoddbrooks.com/#profile/profile-years"
+      },
+      {
+        "id": "ph:les-blanks-2011",
+        "label": "Les Blanks, 2011",
+        "kind": "photo",
+        "degree": 8,
+        "cluster": "profile",
+        "entry_id": "profile-years",
+        "url": "https://parkertoddbrooks.com/#profile/profile-years"
+      },
+      {
+        "id": "ph:muso-at-sxsw-2007",
+        "label": "Muso at SXSW, 2007",
+        "kind": "photo",
+        "degree": 8,
+        "cluster": "profile",
+        "entry_id": "profile-years",
+        "url": "https://parkertoddbrooks.com/#profile/profile-years"
+      },
+      {
+        "id": "ph:daily-paper-2017",
+        "label": "Daily Paper, 2017",
+        "kind": "photo",
+        "degree": 7,
+        "cluster": "profile",
+        "entry_id": "profile-years",
+        "url": "https://parkertoddbrooks.com/#profile/profile-years"
+      },
+      {
+        "id": "ph:gang-of-two-2015",
+        "label": "Gang of Two, 2015",
+        "kind": "photo",
+        "degree": 7,
+        "cluster": "profile",
+        "entry_id": "profile-years",
+        "url": "https://parkertoddbrooks.com/#profile/profile-years"
+      }
+    ],
+    "place": [
+      {
+        "id": "pl:los-angeles",
+        "label": "Los Angeles",
+        "kind": "place",
+        "degree": 12
+      },
+      {
+        "id": "pl:austin-texas",
+        "label": "Austin, Texas",
+        "kind": "place",
+        "degree": 9
+      },
+      {
+        "id": "pl:calarts-santa-clarita",
+        "label": "CalArts, Santa Clarita",
+        "kind": "place",
+        "degree": 6
+      },
+      {
+        "id": "pl:amsterdam",
+        "label": "Amsterdam",
+        "kind": "place",
+        "degree": 4
+      },
+      {
+        "id": "pl:at-coco-conn-s-house-in-hollywood",
+        "label": "At Coco Conn's house in Hollywood",
+        "kind": "place",
+        "degree": 2
+      }
+    ],
+    "press": [
+      {
+        "id": "pr:billboard",
+        "label": "Billboard",
+        "kind": "press",
+        "degree": 7
+      },
+      {
+        "id": "pr:billboard-music-awards",
+        "label": "Billboard Music Awards",
+        "kind": "press",
+        "degree": 3
+      },
+      {
+        "id": "pr:aquarium-drunkard",
+        "label": "Aquarium Drunkard",
+        "kind": "press",
+        "degree": 2
+      },
+      {
+        "id": "pr:acheteur-de-fenetre",
+        "label": "Acheteur de Fenêtre",
+        "kind": "press",
+        "degree": 1
+      },
+      {
+        "id": "pr:again",
+        "label": "Again",
+        "kind": "press",
+        "degree": 1
+      }
+    ],
+    "project": [
+      {
+        "id": "t:apple-music-dj-mixes",
+        "label": "Apple Music DJ Mixes",
+        "kind": "project",
+        "degree": 35,
+        "cluster": "tech",
+        "entry_id": "tech-apple-music-dj-mixes",
+        "url": "https://parkertoddbrooks.com/#tech/tech-apple-music-dj-mixes"
+      },
+      {
+        "id": "tg:work-in-progress-music",
+        "label": "Work in Progress Music",
+        "kind": "project",
+        "degree": 18,
+        "cluster": "tech",
+        "entry_id": "sec-work-in-progress-music",
+        "url": "https://parkertoddbrooks.com/#tech/sec-work-in-progress-music"
+      },
+      {
+        "id": "tg:independent-explorations",
+        "label": "Independent Explorations",
+        "kind": "project",
+        "degree": 12,
+        "cluster": "tech",
+        "entry_id": "sec-independent-explorations",
+        "url": "https://parkertoddbrooks.com/#tech/sec-independent-explorations"
+      },
+      {
+        "id": "t:construct",
+        "label": "CONSTRUCT",
+        "kind": "project",
+        "degree": 8,
+        "cluster": "tech",
+        "entry_id": "tech-construct",
+        "url": "https://parkertoddbrooks.com/#tech/tech-construct"
+      },
+      {
+        "id": "tg:apps-tools",
+        "label": "Apps & Tools",
+        "kind": "project",
+        "degree": 7,
+        "cluster": "tech",
+        "entry_id": "sec-apps-tools",
+        "url": "https://parkertoddbrooks.com/#tech/sec-apps-tools"
+      }
+    ],
+    "work": [
+      {
+        "id": "w:years",
+        "label": "Through the years",
+        "kind": "work",
+        "degree": 58,
+        "cluster": "profile",
+        "entry_id": "profile-years",
+        "url": "https://parkertoddbrooks.com/#profile/profile-years"
+      },
+      {
+        "id": "w:fashion:rich-in-craft-folie-a-deux",
+        "label": "Rich-in-Craft: Folie à Deux",
+        "kind": "work",
+        "degree": 32,
+        "cluster": "fashion",
+        "entry_id": "works-rich-in-craft",
+        "url": "https://parkertoddbrooks.com/#works/works-rich-in-craft"
+      },
+      {
+        "id": "w:photography",
+        "label": "Photography",
+        "kind": "work",
+        "degree": 29,
+        "cluster": "photography",
+        "entry_id": "sec-photography",
+        "url": "https://parkertoddbrooks.com/#works/sec-photography"
+      },
+      {
+        "id": "w:fashion:bernhard-willhelm-ss15-kaucyila-brooke",
+        "label": "Bernhard Willhelm SS15: Kaucyila Brooke",
+        "kind": "work",
+        "degree": 16,
+        "cluster": "fashion",
+        "entry_id": "works-bernhard-willhelm-ss15-kaucyila-brooke",
+        "url": "https://parkertoddbrooks.com/#works/works-bernhard-willhelm-ss15-kaucyila-brooke"
+      },
+      {
+        "id": "w:discography:in-country",
+        "label": "In Country",
+        "kind": "work",
+        "degree": 14,
+        "cluster": "discography",
+        "entry_id": "works-in-country",
+        "url": "https://parkertoddbrooks.com/#works/works-in-country"
+      }
+    ],
+    "writing": [
+      {
+        "id": "b:from-schedule-i-to-samples-rethinking-broken-classifications-20251219",
+        "label": "From Schedule I to Samples: Rethinking Broken Classifications",
+        "kind": "writing",
+        "degree": 6,
+        "cluster": "words",
+        "entry_id": "writing-from-schedule-i-to-samples-rethinking-broken-classifications",
+        "url": "https://parkertoddbrooks.com/#blog/writing-from-schedule-i-to-samples-rethinking-broken-classifications"
+      },
+      {
+        "id": "b:thoughts-in-progress-music-ai-20250503",
+        "label": "Thoughts in Progress: Music & AI",
+        "kind": "writing",
+        "degree": 5,
+        "cluster": "words",
+        "entry_id": "writing-music-ai-winter-2025",
+        "url": "https://parkertoddbrooks.com/#blog/writing-music-ai-winter-2025"
+      },
+      {
+        "id": "b:atypical-daydream-episode-3-20221027",
+        "label": "Atypical Daydream: Episode 3",
+        "kind": "writing",
+        "degree": 4,
+        "cluster": "words",
+        "entry_id": "speaking-atypical-daydream-episode-3",
+        "url": "https://parkertoddbrooks.com/#blog/speaking-atypical-daydream-episode-3"
+      },
+      {
+        "id": "b:beautiful-things-20260216",
+        "label": "Beautiful Things.",
+        "kind": "writing",
+        "degree": 3,
+        "cluster": "words",
+        "entry_id": "writing-beautiful-things",
+        "url": "https://parkertoddbrooks.com/#blog/writing-beautiful-things"
+      },
+      {
+        "id": "b:day-63-20260403",
+        "label": "Day 63",
+        "kind": "writing",
+        "degree": 3,
+        "cluster": "words",
+        "entry_id": "writing-day-63",
+        "url": "https://parkertoddbrooks.com/#blog/writing-day-63"
+      }
+    ]
+  },
+  "crossClusterEdges": [
+    {
+      "from": {
+        "id": "w:djMixes:boiler-room",
+        "label": "Boiler Room",
+        "kind": "work",
+        "cluster": "djmixes"
+      },
+      "verb": "launched its archive of DJ mixes on",
+      "to": {
+        "id": "t:apple-music-dj-mixes",
+        "label": "Apple Music DJ Mixes",
+        "kind": "project",
+        "cluster": "tech"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "entry_id": "tech-apple-music-dj-mixes",
+        "title": "Apple Music DJ Mixes",
+        "url": "https://parkertoddbrooks.com/#tech/tech-apple-music-dj-mixes",
+        "original_url": "https://boilerroom.tv/article/br-apple-music-1"
+      }
+    },
+    {
+      "from": {
+        "id": "w:design:rich-in-craft",
+        "label": "Rich-in-Craft · Design",
+        "kind": "work",
+        "cluster": "design"
+      },
+      "verb": "links to",
+      "to": {
+        "id": "w:fashion:rich-in-craft-folie-a-deux",
+        "label": "Rich-in-Craft: Folie à Deux",
+        "kind": "work",
+        "cluster": "fashion"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "works-rich-in-craft-branding",
+        "title": "Rich-in-Craft",
+        "url": "https://parkertoddbrooks.com/#works/works-rich-in-craft-branding"
+      }
+    },
+    {
+      "from": {
+        "id": "b:from-schedule-i-to-samples-rethinking-broken-classifications-20251219",
+        "label": "From Schedule I to Samples: Rethinking Broken Classifications",
+        "kind": "writing",
+        "cluster": "words"
+      },
+      "verb": "Related",
+      "to": {
+        "id": "tg:work-in-progress-music",
+        "label": "Work in Progress Music",
+        "kind": "project",
+        "cluster": "tech"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "writing-from-schedule-i-to-samples-rethinking-broken-classifications",
+        "title": "From Schedule I to Samples: Rethinking Broken Classifications",
+        "url": "https://parkertoddbrooks.com/#blog/writing-from-schedule-i-to-samples-rethinking-broken-classifications"
+      }
+    },
+    {
+      "from": {
+        "id": "b:thoughts-in-progress-music-ai-20250503",
+        "label": "Thoughts in Progress: Music & AI",
+        "kind": "writing",
+        "cluster": "words"
+      },
+      "verb": "Related",
+      "to": {
+        "id": "tg:work-in-progress-music",
+        "label": "Work in Progress Music",
+        "kind": "project",
+        "cluster": "tech"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "writing-music-ai-winter-2025",
+        "title": "Thoughts in Progress: Music & AI",
+        "url": "https://parkertoddbrooks.com/#blog/writing-music-ai-winter-2025"
+      }
+    },
+    {
+      "from": {
+        "id": "w:discography:in-country",
+        "label": "In Country",
+        "kind": "work",
+        "cluster": "discography"
+      },
+      "verb": "its Kickstarter reward: watch Dazed and Confused with the band",
+      "to": {
+        "id": "w:filmography:dazed-and-confused",
+        "label": "Dazed and Confused",
+        "kind": "work",
+        "cluster": "filmography"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "entry_id": "works-dazed-and-confused",
+        "title": "Dazed and Confused",
+        "url": "https://parkertoddbrooks.com/#works/works-dazed-and-confused",
+        "original_url": "https://web.archive.org/web/20101222094837/http://www.kickstarter.com:80/projects/lesblanks/les-blanks-and-the-in-country-lp"
+      }
+    },
+    {
+      "from": {
+        "id": "b:move-human-how-innovation-in-music-rights-will-define-our-creative-future-pt-ii-20251205",
+        "label": "Move, Human: How Innovation in Music Rights Will Define Our Creative Future, pt II",
+        "kind": "writing",
+        "cluster": "words"
+      },
+      "verb": "Related",
+      "to": {
+        "id": "tg:work-in-progress-music",
+        "label": "Work in Progress Music",
+        "kind": "project",
+        "cluster": "tech"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "writing-move-human-how-innovation-in-music-rights-will-define-our-cr",
+        "title": "Move, Human: How Innovation in Music Rights Will Define Our Creative Future, pt II",
+        "url": "https://parkertoddbrooks.com/#blog/writing-move-human-how-innovation-in-music-rights-will-define-our-cr"
+      }
+    },
+    {
+      "from": {
+        "id": "b:galaxy-brain-survey-20250512",
+        "label": "Galaxy Brain Survey",
+        "kind": "writing",
+        "cluster": "words"
+      },
+      "verb": "Related",
+      "to": {
+        "id": "tg:work-in-progress-music",
+        "label": "Work in Progress Music",
+        "kind": "project",
+        "cluster": "tech"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "writing-galaxy-brain-survey",
+        "title": "Galaxy Brain Survey",
+        "url": "https://parkertoddbrooks.com/#blog/writing-galaxy-brain-survey"
+      }
+    },
+    {
+      "from": {
+        "id": "b:wip-embracing-the-inevitable-harmonizing-innovation-and-legacy-in-music-20250609",
+        "label": "(WIP) Embracing the Inevitable: Harmonizing Innovation and Legacy in Music",
+        "kind": "writing",
+        "cluster": "words"
+      },
+      "verb": "Related",
+      "to": {
+        "id": "tg:work-in-progress-music",
+        "label": "Work in Progress Music",
+        "kind": "project",
+        "cluster": "tech"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "writing-wip-embracing-the-inevitable-harmonizing-innovation-and-lega",
+        "title": "(WIP) Embracing the Inevitable: Harmonizing Innovation and Legacy in Music",
+        "url": "https://parkertoddbrooks.com/#blog/writing-wip-embracing-the-inevitable-harmonizing-innovation-and-lega"
+      }
+    },
+    {
+      "from": {
+        "id": "b:a-concrete-plan-for-uhi-since-you-asked-20260115",
+        "label": "A Concrete Plan for UHI (Since You Asked)",
+        "kind": "writing",
+        "cluster": "words"
+      },
+      "verb": "Related",
+      "to": {
+        "id": "tg:work-in-progress-music",
+        "label": "Work in Progress Music",
+        "kind": "project",
+        "cluster": "tech"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "writing-a-concrete-plan-for-uhi-since-you-asked",
+        "title": "A Concrete Plan for UHI (Since You Asked)",
+        "url": "https://parkertoddbrooks.com/#blog/writing-a-concrete-plan-for-uhi-since-you-asked"
+      }
+    },
+    {
+      "from": {
+        "id": "b:move-human-why-innovation-in-music-rights-will-shape-our-creative-future-20241114",
+        "label": "Move, Human: Why Innovation in Music Rights Will Shape Our Creative Future",
+        "kind": "writing",
+        "cluster": "words"
+      },
+      "verb": "Related",
+      "to": {
+        "id": "tg:work-in-progress-music",
+        "label": "Work in Progress Music",
+        "kind": "project",
+        "cluster": "tech"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "writing-move-human-why-innovation-in-music-rights-will-shape-our-cre",
+        "title": "Move, Human: Why Innovation in Music Rights Will Shape Our Creative Future",
+        "url": "https://parkertoddbrooks.com/#blog/writing-move-human-why-innovation-in-music-rights-will-shape-our-cre"
+      }
+    },
+    {
+      "from": {
+        "id": "b:work-in-progress-music-a-proposal-20261022",
+        "label": "Work in Progress Music: A Proposal",
+        "kind": "writing",
+        "cluster": "words"
+      },
+      "verb": "Related",
+      "to": {
+        "id": "tg:work-in-progress-music",
+        "label": "Work in Progress Music",
+        "kind": "project",
+        "cluster": "tech"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "writing-work-in-progress-music-a-proposal",
+        "title": "Work in Progress Music: A Proposal",
+        "url": "https://parkertoddbrooks.com/#blog/writing-work-in-progress-music-a-proposal"
+      }
+    },
+    {
+      "from": {
+        "id": "ph:dazed-and-confused-1992-3",
+        "label": "Dazed and Confused, 1992",
+        "kind": "photo",
+        "cluster": "profile"
+      },
+      "verb": "a photo from",
+      "to": {
+        "id": "w:filmography:dazed-and-confused",
+        "label": "Dazed and Confused",
+        "kind": "work",
+        "cluster": "filmography"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "profile-years",
+        "title": "Through the years",
+        "url": "https://parkertoddbrooks.com/#profile/profile-years"
+      }
+    },
+    {
+      "from": {
+        "id": "ph:comment-faire-des-plastiscines-2013",
+        "label": "Comment faire des Plastiscines, 2013",
+        "kind": "photo",
+        "cluster": "profile"
+      },
+      "verb": "a still from",
+      "to": {
+        "id": "w:filmography:comment-faire-des-plastiscines",
+        "label": "Comment faire des Plastiscines",
+        "kind": "work",
+        "cluster": "filmography"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "profile-years",
+        "title": "Through the years",
+        "url": "https://parkertoddbrooks.com/#profile/profile-years"
+      }
+    },
+    {
+      "from": {
+        "id": "ph:comment-faire-des-plastiscines-2013-29",
+        "label": "Comment faire des Plastiscines, 2013",
+        "kind": "photo",
+        "cluster": "profile"
+      },
+      "verb": "a still from",
+      "to": {
+        "id": "w:filmography:comment-faire-des-plastiscines",
+        "label": "Comment faire des Plastiscines",
+        "kind": "work",
+        "cluster": "filmography"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "profile-years",
+        "title": "Through the years",
+        "url": "https://parkertoddbrooks.com/#profile/profile-years"
+      }
+    },
+    {
+      "from": {
+        "id": "ph:dazed-and-confused-1992",
+        "label": "Dazed and Confused, 1992",
+        "kind": "photo",
+        "cluster": "profile"
+      },
+      "verb": "a photo from",
+      "to": {
+        "id": "w:filmography:dazed-and-confused",
+        "label": "Dazed and Confused",
+        "kind": "work",
+        "cluster": "filmography"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "profile-years",
+        "title": "Through the years",
+        "url": "https://parkertoddbrooks.com/#profile/profile-years"
+      }
+    },
+    {
+      "from": {
+        "id": "ph:dazed-and-confused-1993",
+        "label": "Dazed and Confused, 1993",
+        "kind": "photo",
+        "cluster": "profile"
+      },
+      "verb": "a photo from",
+      "to": {
+        "id": "w:filmography:dazed-and-confused",
+        "label": "Dazed and Confused",
+        "kind": "work",
+        "cluster": "filmography"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "profile-years",
+        "title": "Through the years",
+        "url": "https://parkertoddbrooks.com/#profile/profile-years"
+      }
+    },
+    {
+      "from": {
+        "id": "ph:dazed-and-confused-2025",
+        "label": "Dazed and Confused, 2025",
+        "kind": "photo",
+        "cluster": "profile"
+      },
+      "verb": "a photo from",
+      "to": {
+        "id": "w:filmography:dazed-and-confused",
+        "label": "Dazed and Confused",
+        "kind": "work",
+        "cluster": "filmography"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "profile-years",
+        "title": "Through the years",
+        "url": "https://parkertoddbrooks.com/#profile/profile-years"
+      }
+    },
+    {
+      "from": {
+        "id": "ph:muso-transmute-2006",
+        "label": "Muso – Transmute, 2006",
+        "kind": "photo",
+        "cluster": "profile"
+      },
+      "verb": "a photo from",
+      "to": {
+        "id": "w:discography:transmute",
+        "label": "Transmute · Discography",
+        "kind": "work",
+        "cluster": "discography"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "profile-years",
+        "title": "Through the years",
+        "url": "https://parkertoddbrooks.com/#profile/profile-years"
+      }
+    },
+    {
+      "from": {
+        "id": "ph:muso-transmute-2006-11",
+        "label": "Muso – Transmute, 2006",
+        "kind": "photo",
+        "cluster": "profile"
+      },
+      "verb": "a photo from",
+      "to": {
+        "id": "w:discography:transmute",
+        "label": "Transmute · Discography",
+        "kind": "work",
+        "cluster": "discography"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "profile-years",
+        "title": "Through the years",
+        "url": "https://parkertoddbrooks.com/#profile/profile-years"
+      }
+    },
+    {
+      "from": {
+        "id": "w:design:les-blanks",
+        "label": "Les Blanks · Design",
+        "kind": "work",
+        "cluster": "design"
+      },
+      "verb": "came out with our first album",
+      "to": {
+        "id": "w:discography:shoot-the-horse",
+        "label": "Shoot The Horse",
+        "kind": "work",
+        "cluster": "discography"
+      },
+      "kind": "firsthand",
+      "evidence": "firsthand",
+      "proof": {
+        "entry_id": "works-shoot-the-horse",
+        "title": "Shoot The Horse",
+        "url": "https://parkertoddbrooks.com/#works/works-shoot-the-horse"
+      }
+    },
+    {
+      "from": {
+        "id": "ph:muso-at-sxsw-2007",
+        "label": "Muso at SXSW, 2007",
+        "kind": "photo",
+        "cluster": "profile"
+      },
+      "verb": "the same street performance, on",
+      "to": {
+        "id": "w:filmography:the-tonight-show-with-jay-leno",
+        "label": "The Tonight Show with Jay Leno",
+        "kind": "work",
+        "cluster": "filmography"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "entry_id": "works-the-tonight-show-with-jay-leno",
+        "title": "The Tonight Show with Jay Leno",
+        "url": "https://parkertoddbrooks.com/#works/works-the-tonight-show-with-jay-leno",
+        "original_url": "https://web.archive.org/web/20081019080941/http://www.lesblanks.com:80/about.html"
+      }
+    },
+    {
+      "from": {
+        "id": "w:design:transmute",
+        "label": "Transmute · Design",
+        "kind": "work",
+        "cluster": "design"
+      },
+      "verb": "artwork for",
+      "to": {
+        "id": "w:discography:transmute",
+        "label": "Transmute · Discography",
+        "kind": "work",
+        "cluster": "discography"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "works-transmute-2",
+        "title": "Transmute",
+        "url": "https://parkertoddbrooks.com/#works/works-transmute-2"
+      }
+    },
+    {
+      "from": {
+        "id": "tg:topspin-labs",
+        "label": "Topspin Labs",
+        "kind": "project",
+        "cluster": "tech"
+      },
+      "verb": "links to",
+      "to": {
+        "id": "w:directToFan:topspin-creative-services",
+        "label": "Topspin Creative Services",
+        "kind": "work",
+        "cluster": "design"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "sec-topspin-labs",
+        "title": "Topspin Labs",
+        "url": "https://parkertoddbrooks.com/#tech/sec-topspin-labs"
+      }
+    },
+    {
+      "from": {
+        "id": "b:music-2022-a-63-minute-review-20230101",
+        "label": "Music: 2022, a 63 minute review",
+        "kind": "writing",
+        "cluster": "words"
+      },
+      "verb": "liner notes for",
+      "to": {
+        "id": "w:djMixes:in-the-garden-of-good-and-evil-ii",
+        "label": "In the Garden of Good and Evil II",
+        "kind": "work",
+        "cluster": "djmixes"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "works-in-the-garden-of-good-and-evil-ii",
+        "title": "In the Garden of Good and Evil II",
+        "url": "https://parkertoddbrooks.com/#works/works-in-the-garden-of-good-and-evil-ii"
+      }
+    },
+    {
+      "from": {
+        "id": "b:thoughts-in-progress-music-ai-20250503",
+        "label": "Thoughts in Progress: Music & AI",
+        "kind": "writing",
+        "cluster": "words"
+      },
+      "verb": "liner notes for",
+      "to": {
+        "id": "w:discography:it-ain-t-all-flowers",
+        "label": "It Ain't All Flowers",
+        "kind": "work",
+        "cluster": "discography"
+      },
+      "kind": "link",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "works-it-aint-all-flowers",
+        "title": "It Ain't All Flowers",
+        "url": "https://parkertoddbrooks.com/#works/works-it-aint-all-flowers"
+      }
+    }
+  ],
+  "notableEdges": [
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "Director of Creative Services at Topspin, from June 2010 (CrunchBase, user-edited)",
+      "to": {
+        "id": "c:topspin-media",
+        "label": "Topspin Media",
+        "kind": "company"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "title": "CrunchBase profile: Parker Todd Brooks (user-edited; snapshot July 29, 2013; positions added 7/23/13)",
+        "url": "https://web.archive.org/web/20130729105513/http://www.crunchbase.com:80/person/parker-todd-brooks",
+        "external": true
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "VP of Artist & Label Relations at Topspin, from January 2013 (CrunchBase, user-edited)",
+      "to": {
+        "id": "c:topspin-media",
+        "label": "Topspin Media",
+        "kind": "company"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "title": "CrunchBase profile: Parker Todd Brooks (user-edited; snapshot July 29, 2013; positions added 7/23/13)",
+        "url": "https://web.archive.org/web/20130729105513/http://www.crunchbase.com:80/person/parker-todd-brooks",
+        "external": true
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "VP of Creative Services & Artist Relations at Topspin (2013)",
+      "to": {
+        "id": "c:topspin-media",
+        "label": "Topspin Media",
+        "kind": "company"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "title": "Topspin Tumblr: Photos: Topspin in the Wild (April 10, 2013; Topspin + MTV artist event, Nashville)",
+        "url": "https://topspinmedia.tumblr.com/post/47625480911/photos-topspin-in-the-wild",
+        "external": true
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "helped create",
+      "to": {
+        "id": "t:apple-music-dj-mixes",
+        "label": "Apple Music DJ Mixes",
+        "kind": "project",
+        "cluster": "tech"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "entry_id": "tech-apple-music-dj-mixes",
+        "title": "Apple Music DJ Mixes",
+        "url": "https://parkertoddbrooks.com/#tech/tech-apple-music-dj-mixes",
+        "original_url": "https://parkertoddbrooks.bearblog.dev/move-human-why-innovation-in-music-rights-will-shape-our-creative-future/"
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "Co-founder, designer",
+      "to": {
+        "id": "w:fashion:rich-in-craft-folie-a-deux",
+        "label": "Rich-in-Craft: Folie à Deux",
+        "kind": "work",
+        "cluster": "fashion"
+      },
+      "kind": "role",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "works-rich-in-craft",
+        "title": "Rich-in-Craft: Folie à Deux",
+        "url": "https://parkertoddbrooks.com/#works/works-rich-in-craft"
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "played bass in",
+      "to": {
+        "id": "g:les-blanks",
+        "label": "Les Blanks",
+        "kind": "group"
+      },
+      "kind": "story",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "works-straw-man-official-video",
+        "title": "Straw Man (Official Video)",
+        "url": "https://parkertoddbrooks.com/#works/works-straw-man-official-video"
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "bass in",
+      "to": {
+        "id": "g:muso",
+        "label": "Muso",
+        "kind": "group"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "title": "Muso Bio (2005)",
+        "url": "https://web.archive.org/web/20051217012636/http://musotheband.com:80/bio.php",
+        "external": true
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "played bass in",
+      "to": {
+        "id": "g:muso",
+        "label": "Muso",
+        "kind": "group"
+      },
+      "kind": "story",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "works-recording-transmute",
+        "title": "Recording “Transmute”",
+        "url": "https://parkertoddbrooks.com/#works/works-recording-transmute"
+      }
+    },
+    {
+      "from": {
+        "id": "p:josh-caldwell",
+        "label": "Josh Caldwell",
+        "kind": "person"
+      },
+      "verb": "grew up in Austin and played music with me since we were kids",
+      "to": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "title": "Muso (band site, Apr 2007)",
+        "url": "https://web.archive.org/web/20070427181117/http://musotheband.com:80/site/",
+        "external": true
+      }
+    },
+    {
+      "from": {
+        "id": "p:josh-caldwell",
+        "label": "Josh Caldwell",
+        "kind": "person"
+      },
+      "verb": "grew up with",
+      "to": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "title": "Les Blanks on Last.fm",
+        "url": "https://www.last.fm/music/Les+Blanks/+wiki",
+        "external": true
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "director of artist integrations at Beats Music",
+      "to": {
+        "id": "c:beats-music",
+        "label": "Beats Music",
+        "kind": "company"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "title": "Cointelegraph: Former Apple Music exec joins crypto firm Ledger as head of NFT division (April 2, 2021, Helen Partz)",
+        "url": "https://cointelegraph.com/news/former-apple-music-exec-joins-crypto-firm-ledger-as-head-of-nft-division",
+        "external": true
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "Model",
+      "to": {
+        "id": "w:fashion:bernhard-willhelm-ss15-kaucyila-brooke",
+        "label": "Bernhard Willhelm SS15: Kaucyila Brooke",
+        "kind": "work",
+        "cluster": "fashion"
+      },
+      "kind": "role",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "works-bernhard-willhelm-ss15-kaucyila-brooke",
+        "title": "Bernhard Willhelm SS15: Kaucyila Brooke",
+        "url": "https://parkertoddbrooks.com/#works/works-bernhard-willhelm-ss15-kaucyila-brooke"
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "listed among the models",
+      "to": {
+        "id": "w:fashion:bernhard-willhelm-ss15-kaucyila-brooke",
+        "label": "Bernhard Willhelm SS15: Kaucyila Brooke",
+        "kind": "work",
+        "cluster": "fashion"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "entry_id": "works-bernhard-willhelm-ss15-kaucyila-brooke",
+        "title": "Bernhard Willhelm SS15: Kaucyila Brooke",
+        "url": "https://parkertoddbrooks.com/#works/works-bernhard-willhelm-ss15-kaucyila-brooke",
+        "original_url": "https://www.bernhardwillhelm.com/bwss15campaignkaucyyila"
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "Bass",
+      "to": {
+        "id": "w:discography:in-country",
+        "label": "In Country",
+        "kind": "work",
+        "cluster": "discography"
+      },
+      "kind": "role",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "works-in-country",
+        "title": "In Country",
+        "url": "https://parkertoddbrooks.com/#works/works-in-country"
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "Model",
+      "to": {
+        "id": "w:fashion:bernhard-willhelm-ss15-josh-paul-thomas",
+        "label": "Bernhard Willhelm SS15: Josh Paul Thomas",
+        "kind": "work",
+        "cluster": "fashion"
+      },
+      "kind": "role",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "works-bernhard-willhelm-ss15-josh-paul-thomas",
+        "title": "Bernhard Willhelm SS15: Josh Paul Thomas",
+        "url": "https://parkertoddbrooks.com/#works/works-bernhard-willhelm-ss15-josh-paul-thomas"
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "listed among the models",
+      "to": {
+        "id": "w:fashion:bernhard-willhelm-ss15-josh-paul-thomas",
+        "label": "Bernhard Willhelm SS15: Josh Paul Thomas",
+        "kind": "work",
+        "cluster": "fashion"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "entry_id": "works-bernhard-willhelm-ss15-josh-paul-thomas",
+        "title": "Bernhard Willhelm SS15: Josh Paul Thomas",
+        "url": "https://parkertoddbrooks.com/#works/works-bernhard-willhelm-ss15-josh-paul-thomas",
+        "original_url": "https://www.bernhardwillhelm.com/bwss15campaignjosh"
+      }
+    },
+    {
+      "from": {
+        "id": "p:ian-rogers",
+        "label": "Ian Rogers",
+        "kind": "person"
+      },
+      "verb": "hired me to build the Get Busy Committee website (2009)",
+      "to": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "title": "Ian Rogers (Fistfulayen): Koalas and Uzis: Managing Get Busy Committee (November 2, 2009)",
+        "url": "https://fistfulayen.com/2009/11/02/koalas-and-uzis-managing-get-busy-committee/",
+        "external": true
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "worked at",
+      "to": {
+        "id": "c:feral-house",
+        "label": "Feral House",
+        "kind": "company"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "title": "Parker's bio on X",
+        "url": "https://x.com/Boomcat",
+        "external": true
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "“Process and Feral House web wizard” (January 2006)",
+      "to": {
+        "id": "c:feral-house",
+        "label": "Feral House",
+        "kind": "company"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "title": "Feral House Blog: Hot Pix from the Feral House and Process Holiday Extravaganza (January 4, 2006)",
+        "url": "https://web.archive.org/web/20060117070145/http://feralhouse.com:80/fh_blog/archives/2006/01/hot_pix_from_th.php",
+        "external": true
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "“our designer” (Adam Parfrey, May 31, 2005)",
+      "to": {
+        "id": "c:feral-house",
+        "label": "Feral House",
+        "kind": "company"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "title": "Feral House Blog: A Feral Welcome to the New Blog (May 31, 2005, posted by Adam)",
+        "url": "https://web.archive.org/web/20051126111246/http://feralhouse.com:80/fh_blog/archives/2005/05/a_feral_welcome.php",
+        "external": true
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "Bass",
+      "to": {
+        "id": "w:discography:shoot-the-horse",
+        "label": "Shoot The Horse",
+        "kind": "work",
+        "cluster": "discography"
+      },
+      "kind": "role",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "works-shoot-the-horse",
+        "title": "Shoot The Horse",
+        "url": "https://parkertoddbrooks.com/#works/works-shoot-the-horse"
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "Man at stakeout with binoculars",
+      "to": {
+        "id": "w:filmography:comment-faire-des-plastiscines",
+        "label": "Comment faire des Plastiscines",
+        "kind": "work",
+        "cluster": "filmography"
+      },
+      "kind": "role",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "works-comment-faire-des-plastiscines",
+        "title": "Comment faire des Plastiscines",
+        "url": "https://parkertoddbrooks.com/#works/works-comment-faire-des-plastiscines"
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "Artist",
+      "to": {
+        "id": "w:soundtracks:dust-up",
+        "label": "Dust Up",
+        "kind": "work",
+        "cluster": "soundtracks"
+      },
+      "kind": "role",
+      "evidence": "published",
+      "proof": {
+        "entry_id": "works-dust-up",
+        "title": "Dust Up",
+        "url": "https://parkertoddbrooks.com/#works/works-dust-up"
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "co-wrote “In Country”, used in the film (IMDb)",
+      "to": {
+        "id": "w:soundtracks:dust-up",
+        "label": "Dust Up",
+        "kind": "work",
+        "cluster": "soundtracks"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "entry_id": "works-dust-up",
+        "title": "Dust Up",
+        "url": "https://parkertoddbrooks.com/#works/works-dust-up",
+        "original_url": "http://web.archive.org/web/20250122174739/https://www.imdb.com/title/tt1991034/soundtrack/"
+      }
+    },
+    {
+      "from": {
+        "id": "parker",
+        "label": "Parker Todd Brooks",
+        "kind": "person"
+      },
+      "verb": "songwriter, “In Country (Dust Up Version)” (Apple Music credits)",
+      "to": {
+        "id": "w:soundtracks:dust-up",
+        "label": "Dust Up",
+        "kind": "work",
+        "cluster": "soundtracks"
+      },
+      "kind": "public",
+      "evidence": "public",
+      "proof": {
+        "entry_id": "works-dust-up",
+        "title": "Dust Up",
+        "url": "https://parkertoddbrooks.com/#works/works-dust-up",
+        "original_url": "https://music.apple.com/us/song/in-country-dust-up-version/564718270"
+      }
+    }
+  ]
+}

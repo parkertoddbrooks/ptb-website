@@ -62,7 +62,12 @@
 #home-art,
 #home-infinite,
 #home-wip-computer,
-#home-music-rights {
+#home-music-rights,
+.home-v02 .hf-card[id],
+.home-v02 #home-art,
+.home-v02 #home-infinite,
+.home-v02 #home-wip-computer,
+.home-v02 #home-music-rights {
   scroll-margin-top: calc(96px + var(--ptb-top-offset, 0px));
 }
 .legal-body .legal-sec,
@@ -81,7 +86,12 @@
   #home-art,
   #home-infinite,
   #home-wip-computer,
-  #home-music-rights {
+  #home-music-rights,
+  .home-v02 .hf-card[id],
+  .home-v02 #home-art,
+  .home-v02 #home-infinite,
+  .home-v02 #home-wip-computer,
+  .home-v02 #home-music-rights {
     scroll-margin-top: calc(72px + var(--ptb-top-offset, 0px));
   }
 }
@@ -726,7 +736,10 @@ html.has-prev-offset .ptb-back-pill {
 .hf-fold-btn:hover { background: rgba(0, 0, 0, 0.05); }
 .hf-fold-btn[hidden],
 .hf-zone[hidden] { display: none !important; }
-.home-v02 #home-art { order: 0; }
+.home-v02 #home-music-rights,
+.home-v02 #home-wip-computer,
+.home-v02 #home-art,
+.home-v02 #home-infinite { order: 0; }
 .hf-fold-tri {
   display: inline-block;
   font-size: 10px;

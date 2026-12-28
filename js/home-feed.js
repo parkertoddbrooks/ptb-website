@@ -21,8 +21,94 @@
     return /^"[^"\r\n]+"$/.test(s) ? s : '';
   };
   const inlineMd = t => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
-  const slugify = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const jumpHref = l => '#' + l.page + (l.section ? '/' + l.section : '');
+  // --- anchor-ids:start ---
+  const slugify = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const LEGACY_HOME_IDS = {
+    'music-rights': 'home-music-rights',
+    'wip-computer': 'home-wip-computer',
+    'art-emerge': 'home-art',
+    'infinite-ui': 'home-infinite',
+  };
+  const V01_SWAP_IDS = Object.values(LEGACY_HOME_IDS);
+  const RESERVED_HOME_IDS = new Set([
+    'home-v01', 'home-v02', 'home-body', 'home-links', 'home-body-link', 'home-foot',
+    'home-intro', 'home-intro-link', 'home-art-kicker', 'home-art-text', 'home-art-link',
+    'home-art-pic', 'home-infinite-kicker', 'home-infinite-text', 'home-infinite-link',
+  ]);
+  function legacyAnchorFor(card) {
+    if (!card) return '';
+    if (card.galleryRef === 'works-emerge') return 'home-art';
+    if (Object.hasOwn(LEGACY_HOME_IDS, card.id)) return LEGACY_HOME_IDS[card.id];
+    return '';
+  }
+  function buildCardAnchorMap(feed) {
+    const map = Object.create(null);
+    if (!feed) return map;
+    const cards = [
+      ...(feed.columns?.left || []),
+      ...(feed.columns?.right || []),
+      ...(feed.more?.left || []),
+      ...(feed.more?.right || []),
+    ].filter(Boolean);
+    const used = new Set(RESERVED_HOME_IDS);
+    for (const card of cards) {
+      const legacy = legacyAnchorFor(card);
+      if (legacy && !used.has(legacy)) {
+        map[card.id] = legacy;
+        used.add(legacy);
+      }
+    }
+    for (const card of cards) {
+      if (map[card.id]) continue;
+      const slug = slugify(card.id || card.title || card.kicker || '') || 'item';
+      let base = 'home-' + slug;
+      if (used.has(base)) base = 'home-card-' + slug;
+      let id = base;
+      let n = 2;
+      while (used.has(id)) id = base + '-' + n++;
+      map[card.id] = id;
+      used.add(id);
+    }
+    return map;
+  }
+  // --- anchor-ids:end ---
+
+  // Capture initial landing target synchronously before installRouter() strips #home/<anchor>
+  // and before HighlightToShare.install() strips ?hl=.
+  const initRawHash = (location.hash || '').replace(/^#\/?/, '');
+  const initSlash = initRawHash.indexOf('/');
+  const initRoute = (initSlash > 0 ? initRawHash.slice(0, initSlash) : initRawHash) || 'home';
+  let pendingHomeAnchor = '';
+  let pendingHomeHl = '';
+  if (initRoute === 'home') {
+    if (initSlash > 0) {
+      const seg = initRawHash.slice(initSlash + 1).split('/')[0];
+      try { pendingHomeAnchor = decodeURIComponent(seg || ''); } catch { pendingHomeAnchor = seg || ''; }
+    }
+    try {
+      const rawHl = new URLSearchParams(location.search).get('hl');
+      if (rawHl) pendingHomeHl = rawHl.replace(/\s+/g, ' ').trim();
+    } catch {}
+  }
+  let activeHomeHl = '';
+  let activeHomeAnchorId = '';
+  let activeHomeHlUntil = 0;
+  let homeLandingGen = 0;
+  let homeLandingTimer = 0;
+
+  function clearActiveHomeLanding() {
+    homeLandingGen++;
+    if (homeLandingTimer) {
+      clearTimeout(homeLandingTimer);
+      homeLandingTimer = 0;
+    }
+    pendingHomeAnchor = '';
+    pendingHomeHl = '';
+    activeHomeHl = '';
+    activeHomeAnchorId = '';
+    activeHomeHlUntil = 0;
+  }
 
   const SVG = {
     arrowRight: '<svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
@@ -521,7 +607,7 @@
     }).join('')}</div>`;
   }
 
-  function renderCardHTML(rawCard, col, zone, idx, zoneLen) {
+  function renderCardHTML(rawCard, col, zone, idx, zoneLen, anchorId) {
     const c = resolveCard(rawCard);
     const isMobileOrder = col === 'mobile';
     const isBehind = zone === 'more' || zone === 'mobile-more';
@@ -547,7 +633,8 @@
 
     const isHidden = Boolean(c.hidden);
     const eyeLabel = isHidden ? 'Show on public homepage' : 'Hide from public homepage';
-    const shareId = c.galleryRef === 'works-emerge' ? ' id="home-art"' : '';
+    const cid = anchorId || '';
+    const shareId = cid ? ` id="${escAttr(cid)}"` : '';
     const adminFoldBar = foldable && isAdmin
       ? `<div class="hf-fold-cut-bar" role="group" aria-label="Move Expand full story fold">
           <span class="hf-fold-cut-label">▸ Expand full story</span>
@@ -674,19 +761,20 @@
     const showV02 = homeVer === 'v02' && !!state.feed;
     v01.hidden = showV02;
     v02.hidden = !showV02;
-    const v01Art = v01.querySelector('#home-art, [data-v01-id="home-art"]');
-    if (v01Art) {
+    for (const legacyId of V01_SWAP_IDS) {
+      const v01El = v01.querySelector('#' + legacyId + ', [data-v01-id="' + legacyId + '"]');
+      if (!v01El) continue;
       if (showV02) {
-        if (v01Art.id === 'home-art') {
-          v01Art.dataset.v01Id = 'home-art';
-          v01Art.removeAttribute('id');
+        if (v01El.id === legacyId) {
+          v01El.dataset.v01Id = legacyId;
+          v01El.removeAttribute('id');
         }
       } else {
-        const v02Art = v02.querySelector('#home-art');
-        if (v02Art) v02Art.removeAttribute('id');
-        if (v01Art.dataset.v01Id === 'home-art') {
-          v01Art.id = 'home-art';
-          delete v01Art.dataset.v01Id;
+        const v02El = v02.querySelector('#' + legacyId);
+        if (v02El) v02El.removeAttribute('id');
+        if (v01El.dataset.v01Id === legacyId) {
+          v01El.id = legacyId;
+          delete v01El.dataset.v01Id;
         }
       }
     }
@@ -694,6 +782,7 @@
 
     if (!showV02) return;
 
+    const hadLiveMark = Boolean(v02.querySelector('mark.hts-hl'));
     const isAdmin = isAdminActive();
     const layout = activeLayout();
     v02.classList.toggle('is-admin', isAdmin);
@@ -701,6 +790,7 @@
 
     const feed = state.feed;
     ensureMobileOrder(feed);
+    const anchorIds = buildCardAnchorMap(feed);
     const vis = list => isAdmin ? (list || []) : (list || []).filter(c => !c.hidden);
     const showMore = isAdmin || state.expanded;
 
@@ -710,10 +800,10 @@
       const moreCards = vis((feed.mobile.more || []).map(id => byId[id]).filter(Boolean));
       const moreCount = moreCards.length;
       const topHTML = topCards.length
-        ? topCards.map((c, i) => renderCardHTML(c, 'mobile', 'mobile-top', i, topCards.length)).join('')
+        ? topCards.map((c, i) => renderCardHTML(c, 'mobile', 'mobile-top', i, topCards.length, anchorIds[c.id])).join('')
         : (isAdmin ? 'Drop card here' : '');
       const botHTML = moreCards.length
-        ? moreCards.map((c, i) => renderCardHTML(c, 'mobile', 'mobile-more', i, moreCards.length)).join('')
+        ? moreCards.map((c, i) => renderCardHTML(c, 'mobile', 'mobile-more', i, moreCards.length, anchorIds[c.id])).join('')
         : (isAdmin ? 'Drop card below ∞' : '');
       v02.innerHTML = `
         <div class="hf-grid hf-grid-mobile">
@@ -732,43 +822,263 @@
           </button>
         </div>
       `;
-      return;
-    }
+    } else {
+      const moreCount = vis(feed.more.left).length + vis(feed.more.right).length;
 
-    const moreCount = vis(feed.more.left).length + vis(feed.more.right).length;
+      const renderCol = col => {
+        const top = vis(feed.columns[col]);
+        const bot = vis(feed.more[col]);
+        const topHTML = top.length
+          ? top.map((c, i) => renderCardHTML(c, col, 'columns', i, top.length, anchorIds[c.id])).join('')
+          : (isAdmin ? 'Drop card here' : '');
+        const botHTML = bot.length
+          ? bot.map((c, i) => renderCardHTML(c, col, 'more', i, bot.length, anchorIds[c.id])).join('')
+          : (isAdmin ? 'Drop card below ∞' : '');
+        return `
+          <div class="hf-col" data-col="${col}">
+            ${isAdmin ? `<div class="hf-col-label">${col === 'left' ? 'Left column' : 'Right column'}</div>` : ''}
+            <div class="hf-zone hf-zone-top${!top.length && isAdmin ? ' is-empty' : ''}" data-col="${col}" data-zone="columns">${topHTML}</div>
+            ${isAdmin ? `<div class="hf-fold-sep">${SVG.foldInf}<span>Below ∞</span></div>` : ''}
+            <div class="hf-zone hf-zone-more${!bot.length && isAdmin ? ' is-empty' : ''}" data-col="${col}" data-zone="more"${showMore && (bot.length || isAdmin) ? '' : ' hidden'}>${botHTML}</div>
+          </div>
+        `;
+      };
 
-    const renderCol = col => {
-      const top = vis(feed.columns[col]);
-      const bot = vis(feed.more[col]);
-      const topHTML = top.length
-        ? top.map((c, i) => renderCardHTML(c, col, 'columns', i, top.length)).join('')
-        : (isAdmin ? 'Drop card here' : '');
-      const botHTML = bot.length
-        ? bot.map((c, i) => renderCardHTML(c, col, 'more', i, bot.length)).join('')
-        : (isAdmin ? 'Drop card below ∞' : '');
-      return `
-        <div class="hf-col" data-col="${col}">
-          ${isAdmin ? `<div class="hf-col-label">${col === 'left' ? 'Left column' : 'Right column'}</div>` : ''}
-          <div class="hf-zone hf-zone-top${!top.length && isAdmin ? ' is-empty' : ''}" data-col="${col}" data-zone="columns">${topHTML}</div>
-          ${isAdmin ? `<div class="hf-fold-sep">${SVG.foldInf}<span>Below ∞</span></div>` : ''}
-          <div class="hf-zone hf-zone-more${!bot.length && isAdmin ? ' is-empty' : ''}" data-col="${col}" data-zone="more"${showMore && (bot.length || isAdmin) ? '' : ' hidden'}>${botHTML}</div>
+      v02.innerHTML = `
+        <div class="hf-grid">
+          ${renderCol('left')}
+          ${renderCol('right')}
+        </div>
+        <div class="hf-reveal"${isAdmin || !moreCount ? ' hidden' : ''}>
+          <button type="button" class="hf-reveal-btn" data-act="toggle-more" aria-expanded="${String(state.expanded)}">
+            ${SVG.infinity}
+            <span class="hf-reveal-label">${state.expanded ? 'Show fewer' : 'More loose notes'}</span>
+            ${SVG.chevronDown}
+          </button>
         </div>
       `;
-    };
+    }
+    if (hadLiveMark && activeHomeHl && Date.now() < activeHomeHlUntil && currentRoute() === 'home') {
+      const liveCard = activeHomeAnchorId ? document.getElementById(activeHomeAnchorId) : null;
+      const restoreRoot = activeHomeAnchorId
+        ? (liveCard && v02.contains(liveCard) ? liveCard : null)
+        : v02;
+      if (restoreRoot && !restoreRoot.querySelector('mark.hts-hl')) {
+        markQuoteIn(restoreRoot, activeHomeHl);
+      }
+    }
+  }
 
-    v02.innerHTML = `
-      <div class="hf-grid">
-        ${renderCol('left')}
-        ${renderCol('right')}
-      </div>
-      <div class="hf-reveal"${isAdmin || !moreCount ? ' hidden' : ''}>
-        <button type="button" class="hf-reveal-btn" data-act="toggle-more" aria-expanded="${String(state.expanded)}">
-          ${SVG.infinity}
-          <span class="hf-reveal-label">${state.expanded ? 'Show fewer' : 'More loose notes'}</span>
-          ${SVG.chevronDown}
-        </button>
-      </div>
-    `;
+  function setMoreExpanded(open) {
+    state.expanded = Boolean(open);
+    const v02 = document.getElementById('home-v02');
+    if (!v02) return;
+    v02.querySelectorAll('.hf-zone-more').forEach(z => {
+      const hasCards = z.children.length > 0;
+      z.hidden = !(state.expanded && hasCards);
+    });
+    const btn = v02.querySelector('.hf-reveal-btn');
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(state.expanded));
+      const lbl = btn.querySelector('.hf-reveal-label');
+      if (lbl) lbl.textContent = state.expanded ? 'Show fewer' : 'More loose notes';
+    }
+  }
+
+  function setCardFoldOpen(cardEl, open) {
+    if (!cardEl) return;
+    const id = cardEl.dataset.cardId;
+    const isOpen = Boolean(open);
+    if (id) state.openFolds[id] = isOpen;
+    const rest = cardEl.querySelector('.hf-prose-rest');
+    const topBtn = cardEl.querySelector('.hf-fold-btn:not(.hf-fold-btn-end)');
+    const endBtn = cardEl.querySelector('.hf-fold-btn-end');
+    if (rest) rest.hidden = !isOpen;
+    if (topBtn) {
+      topBtn.setAttribute('aria-expanded', String(isOpen));
+      const lbl = topBtn.querySelector('span:last-child');
+      if (lbl) lbl.textContent = isOpen ? 'Collapse story' : 'Expand full story';
+    }
+    if (endBtn) {
+      endBtn.hidden = !isOpen;
+      endBtn.setAttribute('aria-expanded', String(isOpen));
+    }
+  }
+
+  function revealHomeTarget(el, { openFold = true } = {}) {
+    if (!el) return;
+    const v02 = document.getElementById('home-v02');
+    if (!v02 || !v02.contains(el)) return;
+    if (el.closest('.hf-zone-more')) setMoreExpanded(true);
+    if (openFold) {
+      const cardEl = el.closest('.hf-card');
+      if (cardEl && cardEl.querySelector('.hf-prose-rest[hidden]')) setCardFoldOpen(cardEl, true);
+    }
+  }
+
+  const normalizeQuote = str => String(str || '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+  function collectText(root, { includeHidden = false } = {}) {
+    if (!root) return { flat: '', map: [] };
+    const skip = includeHidden
+      ? 'script, style, noscript, .hts-pop, .hf-ctrls, .hf-fold-btn, .hf-fold-cut-bar, .hf-reveal'
+      : 'script, style, noscript, .hts-pop, .hf-ctrls, .hf-fold-btn, .hf-fold-cut-bar, .hf-reveal, [hidden]';
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (n.parentElement && !n.parentElement.closest(skip)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+    });
+    let flat = '';
+    const map = [];
+    let prevSpace = true;
+    for (let n; (n = walk.nextNode());) {
+      const t = n.nodeValue;
+      for (let i = 0; i < t.length; i++) {
+        const sp = /\s/.test(t[i]);
+        if (sp && prevSpace) continue;
+        flat += sp ? ' ' : t[i].toLowerCase();
+        map.push([n, i]);
+        prevSpace = sp;
+      }
+    }
+    return { flat, map };
+  }
+
+  function markQuoteIn(root, quote) {
+    const want = normalizeQuote(quote);
+    if (!want || !root || root.querySelector('mark.hts-hl')) return null;
+    const { flat, map } = collectText(root, { includeHidden: false });
+    const at = flat.indexOf(want);
+    if (at < 0) return null;
+    const end = at + want.length - 1;
+    const parts = new Map();
+    for (let i = at; i <= end; i++) {
+      const [n, off] = map[i];
+      const r = parts.get(n);
+      if (r) r[1] = off + 1;
+      else parts.set(n, [off, off + 1]);
+    }
+    let first = null;
+    for (const [n, [a, b]] of parts) {
+      const rg = document.createRange();
+      rg.setStart(n, a);
+      rg.setEnd(n, b);
+      const m = document.createElement('mark');
+      m.className = 'hts-hl';
+      try {
+        rg.surroundContents(m);
+        first = first || m;
+      } catch {}
+    }
+    return first;
+  }
+
+  function unwrapStrayMarks(keepRoot) {
+    document.querySelectorAll('mark.hts-hl').forEach(m => {
+      if (keepRoot && keepRoot.contains(m)) return;
+      const parent = m.parentNode;
+      if (!parent) return;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+  }
+
+  function applyPendingHomeLanding() {
+    const anchor = pendingHomeAnchor;
+    const hl = pendingHomeHl;
+    pendingHomeAnchor = '';
+    pendingHomeHl = '';
+    if (!anchor && !hl) return;
+    if (currentRoute() !== 'home') return;
+    const v02 = document.getElementById('home-v02');
+    if (!v02 || v02.hidden) return;
+
+    const scrollBehavior = () => (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth';
+
+    let targetEl = null;
+    if (anchor) {
+      const found = document.getElementById(anchor);
+      if (found && v02.contains(found)) {
+        targetEl = found;
+        revealHomeTarget(found, { openFold: true });
+        if (window.PTB && window.PTB.holdSnap) window.PTB.holdSnap(2500);
+        if (!hl) {
+          requestAnimationFrame(() => {
+            found.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+            if (window.PTB && window.PTB.settleOn) window.PTB.settleOn(found);
+          });
+          return;
+        }
+      }
+    }
+
+    if (!hl) return;
+    const want = normalizeQuote(hl);
+    if (!want) return;
+
+    let searchRoot = targetEl ? (targetEl.closest('.hf-card') || targetEl) : null;
+    if (!searchRoot) {
+      const topCards = [...v02.querySelectorAll('.hf-zone-top .hf-card')].filter(c => !c.closest('[hidden]'));
+      const moreCards = [...v02.querySelectorAll('.hf-zone-more .hf-card')];
+      for (const card of topCards) {
+        if (collectText(card, { includeHidden: false }).flat.includes(want)) {
+          searchRoot = card;
+          break;
+        }
+      }
+      if (!searchRoot && collectText(v02, { includeHidden: false }).flat.includes(want)) {
+        searchRoot = v02;
+      }
+      if (!searchRoot) {
+        for (const card of [...topCards, ...moreCards]) {
+          if (collectText(card, { includeHidden: true }).flat.includes(want)) {
+            if (card.closest('.hf-zone-more')) setMoreExpanded(true);
+            if (!collectText(card, { includeHidden: false }).flat.includes(want)) setCardFoldOpen(card, true);
+            searchRoot = card;
+            if (window.PTB && window.PTB.holdSnap) window.PTB.holdSnap(2500);
+            break;
+          }
+        }
+      }
+    }
+    if (!searchRoot) return;
+
+    const targetAnchorId = (searchRoot && searchRoot !== v02 && searchRoot.id) ? searchRoot.id : '';
+    activeHomeHl = hl;
+    activeHomeAnchorId = targetAnchorId;
+    activeHomeHlUntil = Date.now() + 5000;
+    const gen = ++homeLandingGen;
+    if (homeLandingTimer) {
+      clearTimeout(homeLandingTimer);
+      homeLandingTimer = 0;
+    }
+    const ensureHighlighted = () => {
+      homeLandingTimer = 0;
+      if (gen !== homeLandingGen || currentRoute() !== 'home') return;
+      const liveV02 = document.getElementById('home-v02');
+      if (!liveV02 || liveV02.hidden) return;
+      const liveEl = targetAnchorId ? document.getElementById(targetAnchorId) : null;
+      const liveRoot = targetAnchorId
+        ? (liveEl && liveV02.contains(liveEl) ? liveEl : null)
+        : liveV02;
+      if (!liveRoot) return;
+      if (liveRoot.querySelector('mark.hts-hl')) {
+        unwrapStrayMarks(liveRoot);
+        return;
+      }
+      unwrapStrayMarks(liveRoot);
+      const hit = markQuoteIn(liveRoot, hl);
+      if (hit) {
+        if (window.PTB && window.PTB.cancelSettle) window.PTB.cancelSettle();
+        if (window.PTB && window.PTB.holdSnap) window.PTB.holdSnap(2500);
+        requestAnimationFrame(() => {
+          if (gen !== homeLandingGen || !hit.isConnected) return;
+          hit.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
+        });
+      }
+    };
+    const hasStray = [...document.querySelectorAll('mark.hts-hl')].some(m => !searchRoot.contains(m));
+    if (hasStray) ensureHighlighted();
+    else homeLandingTimer = setTimeout(ensureHighlighted, 650);
   }
 
   function markDirty() {
@@ -1027,41 +1337,14 @@
     if (!actEl) return;
     const act = actEl.dataset.act;
     if (act === 'toggle-more') {
-      state.expanded = !state.expanded;
-      const v02 = document.getElementById('home-v02');
-      if (v02) {
-        v02.querySelectorAll('.hf-zone-more').forEach(z => {
-          const hasCards = z.children.length > 0;
-          z.hidden = !(state.expanded && hasCards);
-        });
-        const btn = v02.querySelector('.hf-reveal-btn');
-        if (btn) {
-          btn.setAttribute('aria-expanded', String(state.expanded));
-          const lbl = btn.querySelector('.hf-reveal-label');
-          if (lbl) lbl.textContent = state.expanded ? 'Show fewer' : 'More loose notes';
-        }
-      }
+      setMoreExpanded(!state.expanded);
       return;
     }
     const cardEl = actEl.closest('.hf-card');
     if (!cardEl) return;
     const id = cardEl.dataset.cardId;
     if (act === 'story-fold') {
-      const open = !state.openFolds[id];
-      state.openFolds[id] = open;
-      const rest = cardEl.querySelector('.hf-prose-rest');
-      const topBtn = cardEl.querySelector('.hf-fold-btn:not(.hf-fold-btn-end)');
-      const endBtn = cardEl.querySelector('.hf-fold-btn-end');
-      if (rest) rest.hidden = !open;
-      if (topBtn) {
-        topBtn.setAttribute('aria-expanded', String(open));
-        const lbl = topBtn.querySelector('span:last-child');
-        if (lbl) lbl.textContent = open ? 'Collapse story' : 'Expand full story';
-      }
-      if (endBtn) {
-        endBtn.hidden = !open;
-        endBtn.setAttribute('aria-expanded', String(open));
-      }
+      setCardFoldOpen(cardEl, !state.openFolds[id]);
       return;
     }
     if (!state.adminMode) return;
@@ -1131,7 +1414,7 @@
   });
 
   // Update anchored Admin bar dropdown when navigating across pages (#home, #works, #blog, ...)
-  window.addEventListener('hashchange', () => { renderAdminBar(); });
+  window.addEventListener('hashchange', () => { clearActiveHomeLanding(); renderAdminBar(); });
   window.addEventListener('resize', syncTopOffsets);
   if (MOBILE_MQ && typeof MOBILE_MQ.addEventListener === 'function') {
     MOBILE_MQ.addEventListener('change', () => {
@@ -1209,12 +1492,15 @@
 
   // Sync with Tailscale footer Admin on/off toggle
   window.addEventListener('ptb-tailscale-state', e => {
+    const prevAdmin = isAdminActive();
     const d = (e && e.detail) || {};
     state.tailscale = Boolean(d.tailscale);
     state.adminEnabled = d.adminOn !== undefined ? Boolean(d.adminOn) : readAdminEnabled();
     if (!state.tailscale || !state.adminEnabled) state.adminMode = false;
     else state.adminMode = readInitialAdminMode();
-    renderHome();
+    const nextAdmin = isAdminActive();
+    if (prevAdmin === nextAdmin) renderAdminBar();
+    else renderHome();
   });
 
   function setPageVersion(page, version) {
@@ -1222,6 +1508,7 @@
     if (!list.some(v => v.id === version)) return false;
     state.pageVersions[page] = version;
     if (page === 'home') {
+      if (version !== 'v02') clearActiveHomeLanding();
       try { localStorage.setItem(VERSION_KEY, version); } catch {}
       renderHome();
       return true;
@@ -1231,8 +1518,9 @@
     return true;
   }
 
-  // Expose site-wide Design / Skin API on window.PTB.designs
+  // Expose site-wide Design / Skin API and deep-link reveal helper on window.PTB
   window.PTB = window.PTB || {};
+  window.PTB.revealHomeTarget = el => revealHomeTarget(el, { openFold: true });
   window.PTB.designs = {
     list: page => page ? (designs[state.design]?.pages?.[page] || []) : Object.values(designs),
     current: () => ({ design: state.design, pages: { ...state.pageVersions } }),
@@ -1273,6 +1561,9 @@
       }
     } catch {}
     renderHome();
+    if (state.feed && state.pageVersions.home === 'v02' && currentRoute() === 'home') {
+      applyPendingHomeLanding();
+    }
   }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { ensureBackPillMounted(); observeCrumbs(); boot(); });
