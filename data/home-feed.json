@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "defaultDesign": "design-01",
+  "defaultHomeVersion": "v02",
+  "columns": {
+    "left": [
+      {
+        "id": "kd-sessions",
+        "ref": "works-the-k-d-sessions-dj-mix",
+        "kicker": "DJ Mixes (A&R)",
+        "meta": "Kruder & Dorfmeister",
+        "foldAfter": 1,
+        "links": [
+          {
+            "label": "Explore more DJ Mixes (A&R)",
+            "page": "works",
+            "section": "sec-dj-mixes-a-r"
+          }
+        ]
+      },
+      {
+        "id": "music-rights",
+        "kicker": "Music & Rights",
+        "body": "At Apple Music, I helped build a way to identify the records in a DJ Mix so the people who made them could get paid. Years later, I made a cover of *It Ain’t All Flowers* by Sturgill Simpson with AI. That put me on the other side of a familiar question. Whose work went into what I’d made, and how should they get credit?",
+        "play": "works-it-aint-all-flowers",
+        "links": [
+          {
+            "label": "Explore Work in Progress Music",
+            "page": "tech",
+            "section": "sec-work-in-progress-music"
+          }
+        ]
+      },
+      {
+        "id": "clvr",
+        "ref": "tech-clvr",
+        "kicker": "Technology",
+        "title": "CLVR (klōvər)",
+        "foldAfter": 2,
+        "body": "I’ve spent a good part of my life making copies of files and adding dates to their names. My memory likes to tell me I’ve wanted my Mac to do this for me since the first time I hit ⌘D on my 512K.\n\nCLVR was the first Mac app I built with AI and the first app I published on the App Store. I started it in July 2024. I built most of it with Claude in a command-line agent called Claude Engineer. A conversation would fill up while we were still working on a bug. Or worse, the CLI would crash with an API error and I’d have to start clean. The next session could read the code, but how would it know what we’d already tried?\n\nSo I had the AI write a progress summary at the end of each session. I’d start the next one by telling it to read that summary and “review all files before we do anything.” I saved the transcripts, numbered the progress notes, and kept the errors in Markdown, along with a running list of next steps.\n\nWhen the app wouldn’t start in the background, I wrote a prompt that told the next session which files to read and where we’d left off. Then I made a version I could use on any project, so any model could pick up where the last one stopped.",
+        "video": {
+          "lead": "See how CLVR works:",
+          "ref": "works-clvr-score",
+          "open": true,
+          "caption": "CLVR · September 20, 2024 · CLVR walkthrough"
+        },
+        "links": [
+          {
+            "label": "Explore all the products I’ve made in Technology",
+            "page": "tech"
+          }
+        ]
+      },
+      {
+        "id": "paul-kalkbrenner",
+        "ref": "works-lxm-festival-paul-kalkbrenner-in-lisbon-dec-14-2019",
+        "kicker": "DJ Mixes (A&R)",
+        "title": "LXM Festival in Lisbon",
+        "meta": "Paul Kalkbrenner",
+        "foldAfter": 1,
+        "links": [
+          {
+            "label": "Explore more DJ Mixes (A&R)",
+            "page": "works",
+            "section": "sec-dj-mixes-a-r"
+          }
+        ]
+      }
+    ],
+    "right": [
+      {
+        "id": "art-emerge",
+        "kicker": "Art",
+        "title": "The Fitting Room",
+        "meta": "From *Emerge (Hyper-media-ocrity?)*",
+        "body": "Just like with *It Ain’t All Flowers (Cover)*, I am not sure what to call this other than it looks like magick to me.",
+        "galleryRef": "works-emerge",
+        "image": {
+          "src": "media/images/art/thumbs/emergent-2-the-fitting-room.jpg",
+          "width": 600,
+          "height": 450,
+          "alt": "The Fitting Room, from Emerge: a woman in an orange coat seated in a lilac tiled room, holding a mask"
+        },
+        "links": [
+          {
+            "label": "Explore more Art in Works",
+            "page": "works",
+            "section": "sec-art"
+          }
+        ]
+      },
+      {
+        "id": "wip-computer",
+        "kicker": "WIP Computer",
+        "title": "Memory Crystal",
+        "body": "Two years ago I was just trying to get the next chat to remember which fixes we’d already tried while building CLVR. Still wild to me that this is where it led.\n\nI started thinking about what it would mean to have a record of every interaction I’d ever had with AI. And what if I could give each new AI I worked with access to that history?\n\nThe handoff system I started building with CLVR became CONSTRUCT. That work grew into Memory Crystal.\n\nSomewhere along the way I realized I was just as interested in being able to remember all of this myself.\n\nThat’s how WIP Computer started for me.\n\nWe’re getting ready to release Kaleidoscope for Mac and iPhone. A home for your memories, with Memory Crystal built in. Yours to keep, explore and share with whichever AI you choose to work with.",
+        "video": {
+          "lead": "*An early experiment with memory. July 18, 2024.*",
+          "ref": "works-memory-crystal-score",
+          "open": true
+        },
+        "links": [
+          {
+            "label": "Explore WIP Computer",
+            "page": "tech",
+            "section": "sec-wip-computer"
+          }
+        ]
+      }
+    ]
+  },
+  "more": {
+    "left": [],
+    "right": [
+      {
+        "id": "infinite-ui",
+        "kicker": "∞ Infinite UI",
+        "body": "I wanted every interaction on this site to feel effortless. Put on a record and the music stays with you as you browse. Open a photo and swipe through the gallery, or tap ∞ and keep going through the whole notebook. I thought about where your thumb naturally lands, so opening the player, swiping the shelf away, or closing a photo feels as easy as turning the page. I keep adding things I’ve always wanted my own site to do, and we’re sharing the tools we build at WIP Computer so you can use them on yours.",
+        "links": [
+          {
+            "label": "Explore all of the open-source software I made for this site in Technology",
+            "page": "tech",
+            "section": "sec-on-this-site"
+          }
+        ]
+      }
+    ]
+  }
+}
