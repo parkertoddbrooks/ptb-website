@@ -3777,18 +3777,29 @@ function linkLabel(url) {
         return el.querySelector(':scope > .ht-line-1');
       });
 
+      const homePage = heroTitle ? heroTitle.closest('[data-page]') : null;
+      const sectionEntries = sectionWrapped.map(el => ({ el, page: el.closest('[data-page]') }));
+
       let ticking = false;
       function update() {
-        const y = Math.max(0, (window.scrollY || window.pageYOffset || 0) - ((window.PTB && window.PTB.pageTop) ? window.PTB.pageTop() : 0));   // above the page (in the runway): titles stay put
-        if (heroLine1) heroLine1.style.transform = `translate3d(0, ${(-y * HERO_RATE_TOP).toFixed(1)}px, 0)`;
-        if (heroLine2) heroLine2.style.transform = `translate3d(0, ${(-y * HERO_RATE_BOTTOM).toFixed(1)}px, 0)`;
-        const sectionT = `translate3d(0, ${(-y * BASE_RATE).toFixed(1)}px, 0)`;
-        for (const el of sectionWrapped) el.style.transform = sectionT;
         ticking = false;
+        // Freeze title parallax during page-to-page transitions so incoming
+        // titles stay attached to their body instead of pulling ahead and snapping back.
+        const activePages = document.querySelectorAll('[data-page].is-active');
+        if (activePages.length !== 1 || activePages[0].style.position === 'fixed') return;
+        const active = activePages[0];
+        const y = Math.max(0, (window.scrollY || window.pageYOffset || 0) - ((window.PTB && window.PTB.pageTop) ? window.PTB.pageTop() : 0));   // above the page (in the runway): titles stay put
+        if (heroLine1) heroLine1.style.transform = active === homePage ? `translate3d(0, ${(-y * HERO_RATE_TOP).toFixed(1)}px, 0)` : 'translate3d(0, 0, 0)';
+        if (heroLine2) heroLine2.style.transform = active === homePage ? `translate3d(0, ${(-y * HERO_RATE_BOTTOM).toFixed(1)}px, 0)` : 'translate3d(0, 0, 0)';
+        const sectionT = `translate3d(0, ${(-y * BASE_RATE).toFixed(1)}px, 0)`;
+        for (const { el, page } of sectionEntries) {
+          el.style.transform = page === active ? sectionT : 'translate3d(0, 0, 0)';
+        }
       }
       window.addEventListener('scroll', () => {
         if (!ticking) { requestAnimationFrame(update); ticking = true; }
       }, { passive: true });
+      window.addEventListener('hashchange', () => requestAnimationFrame(update));
       update();
     })();
 
