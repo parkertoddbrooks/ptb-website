@@ -7,12 +7,19 @@
   const VERSION_KEY = 'ptb:home-version';
   const DESIGN_KEY = 'ptb:site-design';
   const ADMIN_MODE_KEY = 'ptb:home-admin-mode';
+  const ADMIN_LAYOUT_KEY = 'ptb:home-admin-layout';
   const ADMIN_OFF_KEY = 'ptb:admin-hidden';
   const ADMIN_COLLAPSED_KEY = 'ptb:admin-nav-collapsed';
+  const MOBILE_MQ = window.matchMedia ? window.matchMedia('(max-width: 833px)') : null;
+  const isMobileViewport = () => Boolean(MOBILE_MQ ? MOBILE_MQ.matches : window.innerWidth <= 833);
 
   const esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const escAttr = t => esc(t).replace(/"/g, '&quot;');
   const safeHref = u => (/^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '');
+  const strongEtag = v => {
+    const s = String(v || '').trim();
+    return /^"[^"\r\n]+"$/.test(s) ? s : '';
+  };
   const inlineMd = t => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>');
   const slugify = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const jumpHref = l => '#' + l.page + (l.section ? '/' + l.section : '');
@@ -64,9 +71,11 @@
     adminEnabled: true,    // footer "Admin on / off"
     adminCollapsed: false, // top bar "Hide / Admin"
     adminMode: false,      // top bar "Public / Admin"
+    adminLayout: 'desktop', // top bar "Desktop / Mobile" in Admin mode
     expanded: false,
     openFolds: Object.create(null),
     feed: null,
+    feedEtag: '',
     savedSnapshot: '',
     dirty: false,
     saving: false,
@@ -112,6 +121,81 @@
   const readInitialAdminMode = () => {
     try { return localStorage.getItem(ADMIN_MODE_KEY) === '1'; } catch { return false; }
   };
+
+  const readInitialAdminLayout = () => {
+    try {
+      const saved = localStorage.getItem(ADMIN_LAYOUT_KEY);
+      if (saved === 'desktop' || saved === 'mobile') return saved;
+    } catch {}
+    return isMobileViewport() ? 'mobile' : 'desktop';
+  };
+
+  const isAdminActive = () => Boolean(state.tailscale && state.adminEnabled && !state.adminCollapsed && state.adminMode);
+  const activeLayout = () => (isAdminActive() ? state.adminLayout : (isMobileViewport() ? 'mobile' : 'desktop'));
+
+  function cardMap(feed) {
+    const map = Object.create(null);
+    if (!feed) return map;
+    for (const grp of [feed.columns, feed.more]) {
+      if (!grp) continue;
+      for (const side of ['left', 'right']) {
+        for (const c of (grp[side] || [])) {
+          if (c && c.id) map[c.id] = c;
+        }
+      }
+    }
+    return map;
+  }
+
+  function interleaveIds(grp) {
+    const L = (grp && grp.left) || [];
+    const R = (grp && grp.right) || [];
+    const out = [];
+    const n = Math.max(L.length, R.length);
+    for (let i = 0; i < n; i++) {
+      if (L[i]?.id) out.push(L[i].id);
+      if (R[i]?.id) out.push(R[i].id);
+    }
+    return out;
+  }
+
+  function ensureMobileOrder(feed) {
+    if (!feed) return;
+    const byId = cardMap(feed);
+    const seen = new Set();
+    const top = [];
+    const more = [];
+    const existing = feed.mobile && typeof feed.mobile === 'object' ? feed.mobile : null;
+    if (existing && Array.isArray(existing.top)) {
+      for (const id of existing.top) {
+        if (typeof id === 'string' && byId[id] && !seen.has(id)) {
+          seen.add(id);
+          top.push(id);
+        }
+      }
+    }
+    if (existing && Array.isArray(existing.more)) {
+      for (const id of existing.more) {
+        if (typeof id === 'string' && byId[id] && !seen.has(id)) {
+          seen.add(id);
+          more.push(id);
+        }
+      }
+    }
+    for (const id of interleaveIds(feed.columns)) {
+      if (!seen.has(id)) {
+        seen.add(id);
+        top.push(id);
+      }
+    }
+    for (const id of interleaveIds(feed.more)) {
+      if (!seen.has(id)) {
+        seen.add(id);
+        more.push(id);
+      }
+    }
+    feed.mobile = { top, more };
+  }
 
   // Mount the anchored Tailscale Admin nav + collapsed Show tab + public Back pill inside sticky .topbar
   let navEl = null;
@@ -439,8 +523,9 @@
 
   function renderCardHTML(rawCard, col, zone, idx, zoneLen) {
     const c = resolveCard(rawCard);
-    const isBehind = zone === 'more';
-    const isAdmin = state.tailscale && state.adminEnabled && !state.adminCollapsed && state.adminMode;
+    const isMobileOrder = col === 'mobile';
+    const isBehind = zone === 'more' || zone === 'mobile-more';
+    const isAdmin = isAdminActive();
     const hasTrailing = Boolean(c.resolvedVideo || c.resolvedJump);
     const canFold = c.paragraphs.length > 1 || (c.paragraphs.length >= 1 && hasTrailing);
     const maxCut = hasTrailing ? c.paragraphs.length : Math.max(1, c.paragraphs.length - 1);
@@ -477,11 +562,11 @@
       <div class="hf-head">
         <div class="kicker">${esc(c.kicker || '')}${isHidden ? ' <span class="hf-hidden-tag">Hidden</span>' : ''}</div>
         <div class="hf-ctrls" aria-label="Curate ${escAttr(c.resolvedTitle || c.kicker || c.id)}">
-          <span class="hf-grip" title="Drag to reorder or move between columns" aria-hidden="true">${SVG.grip}</span>
+          <span class="hf-grip" title="${isMobileOrder ? 'Drag to reorder for mobile' : 'Drag to reorder or move between columns'}" aria-hidden="true">${SVG.grip}</span>
           <button type="button" class="hf-ctrl-btn" data-act="toggle-hidden" aria-pressed="${String(isHidden)}" title="${escAttr(eyeLabel)}" aria-label="${escAttr(eyeLabel)}">${isHidden ? SVG.eyeOff : SVG.eye}</button>
           ${canFold ? `<button type="button" class="hf-ctrl-btn" data-act="toggle-fold-cut" aria-pressed="${String(foldable)}" title="${escAttr(foldBtnLabel)}" aria-label="${escAttr(foldBtnLabel)}">${foldable ? SVG.foldOn : SVG.foldOff}</button>` : ''}
           <button type="button" class="hf-ctrl-btn" data-act="fold-toggle" aria-pressed="${String(!isBehind)}" title="${escAttr(pinLabel)}" aria-label="${escAttr(pinLabel)}">${SVG.pin}</button>
-          <button type="button" class="hf-ctrl-btn" data-act="swap-col" title="${escAttr(moveColLabel)}" aria-label="${escAttr(moveColLabel)}">${moveColIcon}</button>
+          ${isMobileOrder ? '' : `<button type="button" class="hf-ctrl-btn" data-act="swap-col" title="${escAttr(moveColLabel)}" aria-label="${escAttr(moveColLabel)}">${moveColIcon}</button>`}
           <button type="button" class="hf-ctrl-btn" data-act="move-up" ${canUp ? '' : 'disabled'} title="Move up" aria-label="Move up">${SVG.up}</button>
           <button type="button" class="hf-ctrl-btn" data-act="move-down" ${canDown ? '' : 'disabled'} title="Move down" aria-label="Move down">${SVG.down}</button>
         </div>
@@ -524,8 +609,14 @@
     const pageList = designs[state.design]?.pages?.[route] || [{ id: 'v01', label: 'v01 ' + route }];
     const activeVer = state.pageVersions[route] || pageList[0]?.id || 'v01';
     const onHomeV02 = route === 'home' && activeVer === 'v02';
-    const aboveCount = state.feed ? ((state.feed.columns.left?.length || 0) + (state.feed.columns.right?.length || 0)) : 0;
-    const moreCount = state.feed ? ((state.feed.more.left?.length || 0) + (state.feed.more.right?.length || 0)) : 0;
+    const layout = activeLayout();
+    const isMobLayout = layout === 'mobile';
+    const aboveCount = state.feed
+      ? (isMobLayout ? (state.feed.mobile?.top?.length || 0) : ((state.feed.columns.left?.length || 0) + (state.feed.columns.right?.length || 0)))
+      : 0;
+    const moreCount = state.feed
+      ? (isMobLayout ? (state.feed.mobile?.more?.length || 0) : ((state.feed.more.left?.length || 0) + (state.feed.more.right?.length || 0)))
+      : 0;
 
     navEl.innerHTML = `
       <div class="ptb-admin-nav-inner">
@@ -534,6 +625,12 @@
             <button type="button" data-admin-mode="public" aria-pressed="${String(!state.adminMode)}">Public</button>
             <button type="button" data-admin-mode="admin" aria-pressed="${String(state.adminMode)}">Admin</button>
           </div>
+          ${state.adminMode && onHomeV02 ? `
+            <div class="home-seg" role="group" aria-label="Order layout">
+              <button type="button" data-admin-layout="desktop" aria-pressed="${String(state.adminLayout === 'desktop')}">Desktop</button>
+              <button type="button" data-admin-layout="mobile" aria-pressed="${String(state.adminLayout === 'mobile')}">Mobile</button>
+            </div>
+          ` : ''}
           <label class="ptb-select-wrap" aria-label="Site design">
             <select class="ptb-select" data-design-select>
               ${designList.map(d => `<option value="${escAttr(d.id)}"${d.id === state.design ? ' selected' : ''}>${esc(d.label)}</option>`).join('')}
@@ -597,13 +694,48 @@
 
     if (!showV02) return;
 
-    const isAdmin = state.tailscale && state.adminEnabled && !state.adminCollapsed && state.adminMode;
+    const isAdmin = isAdminActive();
+    const layout = activeLayout();
     v02.classList.toggle('is-admin', isAdmin);
+    v02.dataset.orderLayout = layout;
 
     const feed = state.feed;
+    ensureMobileOrder(feed);
     const vis = list => isAdmin ? (list || []) : (list || []).filter(c => !c.hidden);
-    const moreCount = vis(feed.more.left).length + vis(feed.more.right).length;
     const showMore = isAdmin || state.expanded;
+
+    if (layout === 'mobile') {
+      const byId = cardMap(feed);
+      const topCards = vis((feed.mobile.top || []).map(id => byId[id]).filter(Boolean));
+      const moreCards = vis((feed.mobile.more || []).map(id => byId[id]).filter(Boolean));
+      const moreCount = moreCards.length;
+      const topHTML = topCards.length
+        ? topCards.map((c, i) => renderCardHTML(c, 'mobile', 'mobile-top', i, topCards.length)).join('')
+        : (isAdmin ? 'Drop card here' : '');
+      const botHTML = moreCards.length
+        ? moreCards.map((c, i) => renderCardHTML(c, 'mobile', 'mobile-more', i, moreCards.length)).join('')
+        : (isAdmin ? 'Drop card below ∞' : '');
+      v02.innerHTML = `
+        <div class="hf-grid hf-grid-mobile">
+          <div class="hf-col" data-col="mobile">
+            ${isAdmin ? '<div class="hf-layout-note">Mobile order (single column)</div>' : ''}
+            <div class="hf-zone hf-zone-top${!topCards.length && isAdmin ? ' is-empty' : ''}" data-col="mobile" data-zone="mobile-top">${topHTML}</div>
+            ${isAdmin ? `<div class="hf-fold-sep">${SVG.foldInf}<span>Below ∞</span></div>` : ''}
+            <div class="hf-zone hf-zone-more${!moreCards.length && isAdmin ? ' is-empty' : ''}" data-col="mobile" data-zone="mobile-more"${showMore && (moreCards.length || isAdmin) ? '' : ' hidden'}>${botHTML}</div>
+          </div>
+        </div>
+        <div class="hf-reveal"${isAdmin || !moreCount ? ' hidden' : ''}>
+          <button type="button" class="hf-reveal-btn" data-act="toggle-more" aria-expanded="${String(state.expanded)}">
+            ${SVG.infinity}
+            <span class="hf-reveal-label">${state.expanded ? 'Show fewer' : 'More loose notes'}</span>
+            ${SVG.chevronDown}
+          </button>
+        </div>
+      `;
+      return;
+    }
+
+    const moreCount = vis(feed.more.left).length + vis(feed.more.right).length;
 
     const renderCol = col => {
       const top = vis(feed.columns[col]);
@@ -616,6 +748,7 @@
         : (isAdmin ? 'Drop card below ∞' : '');
       return `
         <div class="hf-col" data-col="${col}">
+          ${isAdmin ? `<div class="hf-col-label">${col === 'left' ? 'Left column' : 'Right column'}</div>` : ''}
           <div class="hf-zone hf-zone-top${!top.length && isAdmin ? ' is-empty' : ''}" data-col="${col}" data-zone="columns">${topHTML}</div>
           ${isAdmin ? `<div class="hf-fold-sep">${SVG.foldInf}<span>Below ∞</span></div>` : ''}
           <div class="hf-zone hf-zone-more${!bot.length && isAdmin ? ' is-empty' : ''}" data-col="${col}" data-zone="more"${showMore && (bot.length || isAdmin) ? '' : ' hidden'}>${botHTML}</div>
@@ -645,6 +778,8 @@
   }
 
   function listOf(zone, col) {
+    if (zone === 'mobile-top') return state.feed.mobile.top;
+    if (zone === 'mobile-more') return state.feed.mobile.more;
     return state.feed[zone][col];
   }
 
@@ -659,7 +794,29 @@
     return null;
   }
 
+  function findMobilePos(id) {
+    ensureMobileOrder(state.feed);
+    for (const zone of ['mobile-top', 'mobile-more']) {
+      const arr = listOf(zone, 'mobile');
+      const idx = arr.indexOf(id);
+      if (idx !== -1) return { zone, idx, arr };
+    }
+    return null;
+  }
+
   function moveCardTo(id, targetZone, targetCol, targetIdx) {
+    if (targetZone === 'mobile-top' || targetZone === 'mobile-more') {
+      const mpos = findMobilePos(id);
+      if (!mpos) return;
+      mpos.arr.splice(mpos.idx, 1);
+      const dest = listOf(targetZone, 'mobile');
+      let idx = typeof targetIdx === 'number' ? targetIdx : dest.length;
+      if (mpos.arr === dest && mpos.idx < idx) idx--;
+      idx = Math.max(0, Math.min(dest.length, idx));
+      dest.splice(idx, 0, id);
+      markDirty();
+      return;
+    }
     const pos = findCardPos(id);
     if (!pos) return;
     const [card] = pos.arr.splice(pos.idx, 1);
@@ -673,6 +830,26 @@
 
   function adjustCutoff(delta) {
     if (!state.feed) return;
+    if (activeLayout() === 'mobile') {
+      ensureMobileOrder(state.feed);
+      const top = state.feed.mobile.top;
+      const more = state.feed.mobile.more;
+      if (delta < 0) {
+        if (top.length <= 1) return;
+        const id = top.pop();
+        if (id) {
+          more.unshift(id);
+          markDirty();
+        }
+      } else if (delta > 0) {
+        const id = more.shift();
+        if (id) {
+          top.push(id);
+          markDirty();
+        }
+      }
+      return;
+    }
     const cols = state.feed.columns;
     const more = state.feed.more;
     if (delta < 0) {
@@ -705,22 +882,42 @@
       return;
     }
     const submitted = JSON.stringify(state.feed);
+    const headers = {
+      'Content-Type': 'application/json',
+      'X-PTB-Local': '1',
+    };
+    if (state.feedEtag) headers['If-Match'] = state.feedEtag;
     state.saving = true;
     state.statusText = '';
     renderAdminBar();
     try {
       const r = await fetch(endpoint, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-PTB-Local': '1',
-        },
+        credentials: 'omit',
+        redirect: 'error',
+        headers,
         body: submitted,
       });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      state.savedSnapshot = submitted;
-      state.dirty = JSON.stringify(state.feed) !== state.savedSnapshot;
-      state.statusText = state.dirty ? 'Saved earlier edits' : 'Saved';
+      if (r.status === 412) {
+        state.statusText = 'Changed elsewhere. Reload first.';
+      } else if (r.status === 428) {
+        state.statusText = 'Missing version. Reload first.';
+      } else if (r.status === 400) {
+        state.statusText = 'Invalid layout';
+      } else if (!r.ok) {
+        state.statusText = 'Save failed';
+      } else {
+        const resJson = await r.json().catch(() => null);
+        if (!resJson || resJson.ok !== true) {
+          state.statusText = 'Save failed';
+        } else {
+          const nextEtag = strongEtag(r.headers && r.headers.get('ETag'));
+          if (nextEtag) state.feedEtag = nextEtag;
+          state.savedSnapshot = submitted;
+          state.dirty = JSON.stringify(state.feed) !== state.savedSnapshot;
+          state.statusText = state.dirty ? 'Saved earlier edits' : 'Saved';
+        }
+      }
     } catch {
       state.statusText = 'Save failed';
     } finally {
@@ -793,6 +990,16 @@
       state.adminMode = modeBtn.dataset.adminMode === 'admin';
       try { localStorage.setItem(ADMIN_MODE_KEY, state.adminMode ? '1' : '0'); } catch {}
       renderHome();
+      return;
+    }
+    const layoutBtn = e.target.closest('[data-admin-layout]');
+    if (layoutBtn) {
+      const next = layoutBtn.dataset.adminLayout;
+      if (next === 'desktop' || next === 'mobile') {
+        state.adminLayout = next;
+        try { localStorage.setItem(ADMIN_LAYOUT_KEY, next); } catch {}
+        renderHome();
+      }
       return;
     }
     const adminAct = e.target.closest('[data-admin-act]');
@@ -889,21 +1096,48 @@
       const otherCol = pos.col === 'left' ? 'right' : 'left';
       moveCardTo(id, pos.zone, otherCol, listOf(pos.zone, otherCol).length);
     } else if (act === 'fold-toggle') {
-      const otherZone = pos.zone === 'columns' ? 'more' : 'columns';
-      const targetIdx = otherZone === 'more' ? 0 : listOf(otherZone, pos.col).length;
-      moveCardTo(id, otherZone, pos.col, targetIdx);
+      if (activeLayout() === 'mobile') {
+        const mpos = findMobilePos(id);
+        if (!mpos) return;
+        const otherZone = mpos.zone === 'mobile-top' ? 'mobile-more' : 'mobile-top';
+        const targetIdx = otherZone === 'mobile-more' ? 0 : listOf(otherZone, 'mobile').length;
+        moveCardTo(id, otherZone, 'mobile', targetIdx);
+      } else {
+        const otherZone = pos.zone === 'columns' ? 'more' : 'columns';
+        const targetIdx = otherZone === 'more' ? 0 : listOf(otherZone, pos.col).length;
+        moveCardTo(id, otherZone, pos.col, targetIdx);
+      }
     } else if (act === 'move-up') {
-      if (pos.idx > 0) moveCardTo(id, pos.zone, pos.col, pos.idx - 1);
-      else if (pos.zone === 'more') moveCardTo(id, 'columns', pos.col, listOf('columns', pos.col).length);
+      if (activeLayout() === 'mobile') {
+        const mpos = findMobilePos(id);
+        if (!mpos) return;
+        if (mpos.idx > 0) moveCardTo(id, mpos.zone, 'mobile', mpos.idx - 1);
+        else if (mpos.zone === 'mobile-more') moveCardTo(id, 'mobile-top', 'mobile', listOf('mobile-top', 'mobile').length);
+      } else {
+        if (pos.idx > 0) moveCardTo(id, pos.zone, pos.col, pos.idx - 1);
+        else if (pos.zone === 'more') moveCardTo(id, 'columns', pos.col, listOf('columns', pos.col).length);
+      }
     } else if (act === 'move-down') {
-      if (pos.idx < pos.arr.length - 1) moveCardTo(id, pos.zone, pos.col, pos.idx + 2);
-      else if (pos.zone === 'columns') moveCardTo(id, 'more', pos.col, 0);
+      if (activeLayout() === 'mobile') {
+        const mpos = findMobilePos(id);
+        if (!mpos) return;
+        if (mpos.idx < mpos.arr.length - 1) moveCardTo(id, mpos.zone, 'mobile', mpos.idx + 2);
+        else if (mpos.zone === 'mobile-top') moveCardTo(id, 'mobile-more', 'mobile', 0);
+      } else {
+        if (pos.idx < pos.arr.length - 1) moveCardTo(id, pos.zone, pos.col, pos.idx + 2);
+        else if (pos.zone === 'columns') moveCardTo(id, 'more', pos.col, 0);
+      }
     }
   });
 
   // Update anchored Admin bar dropdown when navigating across pages (#home, #works, #blog, ...)
   window.addEventListener('hashchange', () => { renderAdminBar(); });
   window.addEventListener('resize', syncTopOffsets);
+  if (MOBILE_MQ && typeof MOBILE_MQ.addEventListener === 'function') {
+    MOBILE_MQ.addEventListener('change', () => {
+      if (!isAdminActive()) renderHome();
+    });
+  }
 
   // Drag-and-drop across any column and across the infinity fold
   let dragId = null;
@@ -1015,6 +1249,7 @@
     state.adminEnabled = readAdminEnabled();
     state.adminCollapsed = readAdminCollapsed();
     state.adminMode = readInitialAdminMode();
+    state.adminLayout = readInitialAdminLayout();
     if (window.PTB_TAILSCALE_STATE) {
       state.tailscale = Boolean(window.PTB_TAILSCALE_STATE.tailscale);
       state.adminEnabled = Boolean(window.PTB_TAILSCALE_STATE.adminOn);
@@ -1026,8 +1261,10 @@
       ]);
       if (prevRes && prevRes.ok) state.previews = await prevRes.json().catch(() => null);
       if (feedRes && feedRes.ok) {
+        state.feedEtag = strongEtag(feedRes.headers && feedRes.headers.get('ETag'));
         const data = await feedRes.json();
         if (data && data.columns && data.more) {
+          ensureMobileOrder(data);
           state.feed = data;
           state.savedSnapshot = JSON.stringify(data);
           state.design = readInitialDesign(data.defaultDesign || 'design-01');

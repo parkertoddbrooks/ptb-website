@@ -334,6 +334,31 @@ html.has-prev-offset .ptb-back-pill {
   padding-top: 48px;
   border-top: 1px solid var(--border);
 }
+.hf-grid-mobile {
+  display: block;
+}
+.home-v02.is-admin .hf-grid-mobile {
+  max-width: 430px;
+  margin: 0 auto;
+}
+.hf-layout-note {
+  margin: 0 0 24px;
+  font-family: var(--font-mono);
+  font-size: calc(10.5px * var(--ts));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  text-align: center;
+}
+.hf-col-label {
+  display: none;
+  margin: 0 0 20px;
+  font-family: var(--font-mono);
+  font-size: calc(10.5px * var(--ts));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
 .hf-col {
   flex: 1 1 0;
   min-width: 0;
@@ -890,6 +915,9 @@ html.has-prev-offset .ptb-back-pill {
     flex-direction: column;
     gap: 48px;
     padding-top: 36px;
+  }
+  .home-v02.is-admin .hf-col-label {
+    display: block;
   }
   .hf-col { width: 100%; flex: auto; }
   .hf-reveal { margin-top: 40px; }
