@@ -1783,7 +1783,7 @@
   <script src="./js/lesa-orb.js?v=6a402ac8"></script>
   <script src="./js/content.js?v=e2fd0d3d"></script>
   <script src="./js/highlight-to-share.js?v=624e8f39"></script>
-  <script src="./js/site-shell.js?v=eb19519d"></script>
+  <script src="./js/site-shell.js?v=bf4a4a18"></script>
   <script src="./js/ai-disclosure.js?v=ecedff97"></script>
   <script src="./js/musickit-config.js?v=ff6d10f1"></script>
   <script src="./js/aptik-player.js?v=7f492cac"></script>
@@ -2316,15 +2316,22 @@ function linkLabel(url) {
         if (!h) return;
         if (!sec.id) sec.id = 'sec-' + h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
         const a = document.createElement('a');
-        a.className = box.dataset.linkClass || 'mm-sublink'; a.href = '#' + route; a.textContent = h.dataset.navLabel || h.textContent;  // a heading can carry a shorter name for the menus
+        a.className = box.dataset.linkClass || 'mm-sublink';
+        a.href = '#' + route + (i ? '/' + sec.id : '');
+        a.textContent = h.dataset.navLabel || h.textContent;  // a heading can carry a shorter name for the menus
         if (h.classList.contains('is-sub')) a.classList.add('is-subhead');  // Tech sub-heads sit indented under their section
         a.addEventListener('click', e => {
           e.preventDefault();
-          // Desktop dropdown: the first section (Writing, Discography, WIP Computer) opens the page at its
-          // very top, title and all, since people will reach for it instead of the top-level name.
-          const toTop = i === 0 && box.classList.contains('nav-panel');
-          const go = () => requestAnimationFrame(() => { if (toTop) window.scrollTo({ top: window.PTB && window.PTB.pageTop ? window.PTB.pageTop() : 0, behavior: 'smooth' }); else {   /* the page's own top, past the Previous runway above it */ sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); settleOn(sec); } });
-          const here = (location.hash || '').replace(/^#\/?/, '') === route;
+          if (window.PTB && window.PTB.holdSnap) window.PTB.holdSnap(2500);
+          // The first section (Writing, Discography, On This Site) opens the page at its
+          // very top, title and all, on both desktop dropdowns and the mobile menu.
+          const toTop = i === 0;
+          const here = ((location.hash || '').replace(/^#\/?/, '').split('/')[0] || 'home') === route;
+          const behavior = here ? 'smooth' : 'instant';
+          const go = () => requestAnimationFrame(() => {
+            if (toTop) window.scrollTo({ top: window.PTB && window.PTB.pageTop ? window.PTB.pageTop() : 0, behavior });
+            else { sec.scrollIntoView({ behavior, block: 'start' }); settleOn(sec); }
+          });
           if (here) go();
           else { window.addEventListener('hashchange', go, { once: true }); location.hash = '#' + route; }
         });
