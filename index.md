@@ -426,23 +426,36 @@ Use any of these tools on your own site. Point your AI at the WIP Computer Dev K
 
 Use it with your AI: [setup guide](https://parkertoddbrooks.com/skills.md)
 
+- Live - Highlight to Share - Select any sentence on this site and copy a deep link that opens straight to that exact passage, highlighted. Zero dependencies and MIT licensed so you can drop it into your own site.
+  - Use it with your AI: [setup guide](https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/highlight-to-share/SKILL.md)
+  - [Written & Spoken Words](https://parkertoddbrooks.com/#blog)
+- Live - Lēsa Web Orb - A floating 3D Dymaxion crystal orb: highlight text and tap it to copy a link, send a note to the owner, or jump to graph connections; tap alone for playful guide bubbles. MIT licensed.
+  - Use it with your AI: [setup guide](https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/lesa/SKILL.md)
+  - [Home](https://parkertoddbrooks.com/#home)
 - Live - Aptik Music Player - Plays the records, DJ mixes and playlists on this site: a track list with a play button on each track, a small player that stays with you as you browse, and a big one. Previews play for everyone; connect to Apple Music for the full tracks. It's MIT licensed, so you can add it to your own site.
+  - Use it with your AI: [setup guide](https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/apple/tools/web-player/SKILL.md)
   - [Playlists](https://parkertoddbrooks.com/#playlists)
   - Discography
 - Live - Network Graph - A map of everything on this site and how it connects: people, records, films, photos, places and playlists, each line with its source. Point at a dot to bring its connections forward, click to follow them, and scrub the timeline to see a year. It's MIT licensed, so you can add it to your own site.
 
 Questions is the other half. The graph only knows what's written down, so each day the model asks about the gaps it finds: who is in a photo, how two people met, what a credit really was. You answer by voice or by typing, on the Mac or the iPhone. The answers stay on your own machine, and nothing goes on the map until you approve it. Questions runs locally and comes in the same repo, with Playlist Insights.
+  - Use it with your AI: [setup guide](https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/network-graph/SKILL.md)
   - [Network Graph (Page)](https://parkertoddbrooks.com/#connections)
 - Live - Playlist Insights - Stats for every playlist on this site: top artists, labels and records, genres, eras, how new the music was, and what lasts year after year. My playlists (taste) and Apple Music Replay (listening) are always counted apart. Built from the public playlist pages and open music databases; no account needed. Part of WIP Network Graph, MIT licensed.
+  - Use it with your AI: [setup guide](https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/network-graph/docs/use/playlist-insights.md)
   - [Playlist Insights (Page)](https://parkertoddbrooks.com/#playlist-insights)
 - Live - WIP Writer - The GitHub diff viewer for writing. For prose, not code. Every folder is a piece and every commit is a revision, so you can read any two side by side, leave notes on a paragraph, and work through the piece with an AI without copying and pasting. Built to work with any model; it runs on Claude today.
   - Project note: Started the night of October 21, 2026, when the WIP Music manifesto went through twelve revisions with Claude, GPT, Grok and an outside reviewer, and the copying and pasting between them became the problem. Today it's a working sketch I use every day: revisions side by side, notes and edits sent to the model with replies under each paragraph, and a reader page. The app itself comes later.
 - Live - ∞ Infinite UI - I wanted moving through this notebook to feel effortless, so you can put on a record and swipe through the photos while it plays.
+  - Use it with your AI: [setup guide](https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web/infinite-ui/SKILL.md)
 - Live - Ask Parker. - Were you there? Chances are you remember something I've forgotten. Highlight a passage and send me a correction or your recollection of what happened. Or just ask me a question, leave a comment or connect your own AI agent if you prefer. I'll write back personally, and you'll have a link to the conversation you can share.
+  - Use it with your AI: [setup guide](https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/ask/SKILL.md)
   - [Ask Parker.](https://parkertoddbrooks.com/ask)
 - Live - MCP Server - I wanted to be able to ask this website questions. Who have I worked with on more than one record? Where did we meet? Connect your AI to the notebook and explore the people, places, projects and relationships documented here. Every answer can point you back to the source.
+  - Use it with your AI: [setup guide](https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web-mcp/SKILL.md)
   - [MCP](https://parkertoddbrooks.com/mcp)
 - Live - Markdown - This entire website in a single text file. This one's for your AI. Give it the file and it can explain what everything on this site is, how it works and how to use it.
+  - Use it with your AI: [setup guide](https://raw.githubusercontent.com/wipcomputer/wip-dev-kit/main/web-mcp/SKILL.md)
   - [Markdown](https://parkertoddbrooks.com/index.md)
 
 ### WIP Computer

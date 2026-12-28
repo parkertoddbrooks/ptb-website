@@ -122,6 +122,10 @@
     eyeOff: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>',
     foldOn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg>',
     foldOff: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>',
+    menuOn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>',
+    menuOff: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5"/><path d="M13 7h7"/><path d="M4 12h8"/><path d="M16 12h4"/><path d="M4 17h11"/><path d="m2 2 20 20"/></svg>',
+    drawerOpen: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 10h18"/><path d="m9 15 3 2.5 3-2.5"/></svg>',
+    drawerClosed: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 15h18"/><path d="m9 10 3-2.5 3 2.5"/></svg>',
     closeX: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
     pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>',
     up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>',
@@ -451,11 +455,16 @@
   function coverOfWork(item) {
     if (!item) return '';
     const aid = appleIdOf(item.href);
-    if (aid && state.previews && state.previews[aid]?.art) {
-      return state.previews[aid].art;
-    }
+    const albArt = aid && (state.previews?.albums?.[aid]?.art || state.previews?.[aid]?.art);
+    if (albArt) return albArt;
     if (aid) return 'media/images/covers/512/' + aid + '.jpg';
     return item.image || '';
+  }
+
+  function fmtTrackLen(ms) {
+    if (!ms) return '';
+    const s = Math.round(ms / 1000);
+    return `<span class="tp-len">${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</span>`;
   }
 
   function resolveCard(card) {
@@ -477,11 +486,30 @@
     if (playRef) {
       const target = findSiteEntry(playRef)?.item || item;
       if (target) {
+        const aid = appleIdOf(target.href);
+        const album = aid && state.previews?.albums?.[aid];
+        const tracks = Array.isArray(album?.tracks) ? album.tracks : [];
+        const hasTracks = Boolean(aid && tracks.length >= 2);
+        const releaseLinesHTML = hasTracks && window.PTB_RB
+          ? window.PTB_RB.html(target, state.previews, { part: 'lines' })
+          : '';
+        const releaseLinksHTML = hasTracks && window.PTB_RB
+          ? window.PTB_RB.html({ ...target, off: ['gallery', 'notes'] }, state.previews, { part: 'links' })
+          : '';
         play = {
           id: playRef,
+          entryId: hasTracks ? ('home-play-' + slugify(card.id || target.title || 'mix')) : playRef,
+          albumId: aid,
+          tracks,
+          hasTracks,
+          open: typeof card.playerOpen === 'boolean' ? card.playerOpen : Boolean(target.tracklistOpen),
+          menu: card.playerMenu !== false,
+          href: safeHref(target.href),
           title: (target.audio && target.audio.name) || target.title || title,
           artist: target.artist || '',
           art: coverOfWork(target),
+          releaseLinesHTML,
+          releaseLinksHTML,
         };
       }
     }
@@ -503,6 +531,7 @@
         }
         video = {
           entryId: 'home-video-' + slugify(card.id || vEntry.title || 'clip'),
+          workId: card.video.ref || '',
           lead: card.video.lead || '',
           title: card.video.title || vEntry.title || title,
           artist: card.video.artist !== undefined ? card.video.artist : (vEntry.artist || ''),
@@ -513,7 +542,8 @@
           quality: vMeta.quality || '',
           caption: card.video.caption || vMeta.caption || vEntry.title || title,
           alt: card.video.alt || vMeta.alt || vEntry.title || title,
-          open: Boolean(card.video.open),
+          open: typeof card.playerOpen === 'boolean' ? card.playerOpen : Boolean(card.video.open),
+          menu: card.playerMenu !== false,
           lines: [dateLine, durLine].filter(Boolean),
         };
       }
@@ -535,7 +565,34 @@
     const art = play.art
       ? `<span class="hm-art"><img src="${escAttr(play.art)}" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>`
       : '';
-    return `<button type="button" class="home-mini" data-play-now="${escAttr(play.id)}" aria-label="Play ${escAttr(play.title)}">${art}<span class="hm-text"><span class="hm-title">${esc(play.title)}</span><span class="hm-artist">${esc(play.artist)}</span></span><span class="hm-pp">${SVG.play}</span></button>`;
+    if (!play.hasTracks) {
+      return `<button type="button" class="home-mini" data-play-now="${escAttr(play.id)}" aria-label="Play ${escAttr(play.title)}">${art}<span class="hm-text"><span class="hm-title">${esc(play.title)}</span><span class="hm-artist">${esc(play.artist)}</span></span><span class="hm-pp">${SVG.play}</span></button>`;
+    }
+    const tpSvg = '<svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.7v14.6c0 1 1.1 1.6 1.9 1.1l11.4-7.3c.8-.5.8-1.7 0-2.2L9.1 3.6c-.8-.5-1.9.1-1.9 1.1z"/></svg><svg class="pz" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.6" y="4" width="4.6" height="16" rx="1.6"/><rect x="13.8" y="4" width="4.6" height="16" rx="1.6"/></svg>';
+    const tracksHTML = play.tracks.map((t, i) => {
+      const prev = safeHref(t.preview);
+      const artAttr = t.art ? ` data-art="${escAttr(t.art)}"` : '';
+      const trackNum = String(Number.isInteger(t.n) && t.n > 0 ? t.n : i + 1).padStart(2, '0');
+      return `<li${t.id ? ` data-id="${escAttr(t.id)}"` : ''}${artAttr}><span class="n">${trackNum}</span>${prev ? `<button type="button" class="tp" data-src="${escAttr(prev)}" aria-label="Play a preview of ${escAttr(t.name)}">${tpSvg}</button>` : '<span class="tp-gap"></span>'}<span class="tp-name">${esc(t.name)}${t.artist ? `<span class="tp-artist"> · ${esc(t.artist)}</span>` : ''}</span>${fmtTrackLen(t.ms)}</li>`;
+    }).join('');
+    const hamSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    return `<div class="credit-entry is-card hf-player-entry" id="${escAttr(play.entryId)}"${play.id ? ` data-share-work="${escAttr(play.id)}"` : ''}>
+      <span class="ce-title sr-only">${esc(play.title)}</span>
+      <button type="button" class="play-card mix-card" data-play-now="${escAttr(play.entryId)}" data-album="${escAttr(play.albumId)}" aria-label="Play ${escAttr(play.title)}">
+        ${art}
+        <span class="hm-text"><span class="hm-title">${esc(play.title)}</span><span class="hm-artist">${esc(play.artist)}</span></span>
+        ${play.menu ? `<span class="hm-list" role="button" tabindex="0" aria-label="${play.open ? 'Hide the tracks' : 'Show the tracks'}" aria-expanded="${play.open ? 'true' : 'false'}">${hamSvg}</span>` : ''}
+        <span class="hm-pp">${SVG.play}</span>
+      </button>
+      <div class="ce-tl ce-tl-quiet ce-tray-drawer"${play.open ? '' : ' hidden'}>
+        <div class="ce-audio-tray">
+          <button type="button" class="ce-connect"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span>Connect to Apple Music</span></button>
+          <ol class="ce-tracks ce-previews tp-list" data-album="${escAttr(play.albumId)}" data-collapsed="1"${play.open ? ' data-open="1"' : ''}${play.open ? '' : ' hidden'}>${tracksHTML}</ol>
+          ${play.releaseLinesHTML ? `<div class="ce-release ce-release-tray">${play.releaseLinesHTML}</div>` : ''}
+        </div>
+        ${play.releaseLinksHTML ? `<div class="ce-release ce-release-tl">${play.releaseLinksHTML}</div>` : (play.href ? `<p class="ce-tl-links"><a href="${escAttr(play.href)}" target="_blank" rel="noopener">Apple Music&nbsp;${SVG.arrowUpRight}</a></p>` : '')}
+      </div>
+    </div>`;
   }
 
   function renderArtPhotoHTML(card) {
@@ -565,12 +622,12 @@
       : '';
     return `<div class="hf-video-block">
       ${v.lead ? `<p class="hf-video-lead">${inlineMd(v.lead)}</p>` : ''}
-      <div class="credit-entry is-card hf-video-entry" id="${escAttr(v.entryId)}">
+      <div class="credit-entry is-card hf-video-entry" id="${escAttr(v.entryId)}"${v.workId ? ` data-share-work="${escAttr(v.workId)}"` : ''}>
         <span class="ce-title sr-only">${esc(v.title)}</span>
         <button type="button" class="play-card mix-card is-video-card" data-play-now="${escAttr(v.entryId)}" aria-label="Play ${escAttr(v.title)}">
           <span class="hm-art">${v.poster ? `<img src="${escAttr(v.poster)}" alt="" aria-hidden="true" loading="lazy" decoding="async">` : ''}</span>
           <span class="hm-text"><span class="hm-title">${esc(v.title)}</span><span class="hm-artist">${esc(v.artist)}</span></span>
-          <span class="hm-list" role="button" tabindex="0" aria-label="${v.open ? 'Hide video' : 'Show video'}" aria-expanded="${v.open ? 'true' : 'false'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          ${v.menu ? `<span class="hm-list" role="button" tabindex="0" aria-label="${v.open ? 'Hide video' : 'Show video'}" aria-expanded="${v.open ? 'true' : 'false'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>` : ''}
           <span class="hm-pp">${SVG.play}</span>
         </button>
         <div class="ce-tl ce-tl-quiet ce-video-drawer"${v.open ? '' : ' hidden'}>
@@ -607,17 +664,68 @@
     }).join('')}</div>`;
   }
 
+  function renderWritingSourceHTML(post) {
+    const first = (post.links && post.links[0]) || null;
+    if (first && first.page) {
+      return `<a class="hf-lw-source" href="${escAttr(jumpHref(first))}"${first.section ? ` data-jump="${escAttr(first.section)}"` : ''}>${inlineMd(first.label || 'Read')}&nbsp;${SVG.arrowRight}</a>`;
+    }
+    const href = safeHref((first && first.href) || post.href);
+    if (!href) return '';
+    const label = (first && first.label) || 'Read';
+    return `<a class="hf-lw-source" href="${escAttr(href)}" target="_blank" rel="noopener">${inlineMd(label)}&nbsp;${SVG.arrowUpRight}</a>`;
+  }
+
+  function renderLatestWritingHTML(card) {
+    const count = Math.max(1, Math.min(10, parseInt(card.count, 10) || 3));
+    const posts = (S.blog || []).slice(0, count);
+    if (!posts.length) return '';
+    const lead = posts[0];
+    const leadHref = safeHref((lead.links && lead.links[0] && lead.links[0].href) || lead.href);
+    const leadMeta = [lead.date, lead.kind].filter(Boolean).join(' · ');
+    const leadTitle = leadHref
+      ? `<a class="hf-lw-title-link" href="${escAttr(leadHref)}" target="_blank" rel="noopener">${esc(lead.title)}</a>`
+      : esc(lead.title);
+    const rest = posts.slice(1);
+    const restHTML = rest.length
+      ? `<div class="hf-lw-list">${rest.map(p => {
+          const meta = [p.date, p.kind].filter(Boolean).join(' · ');
+          return `<details class="hf-lw-item">
+            <summary class="hf-lw-sum">
+              <span class="hf-lw-item-title">${esc(p.title)}</span>
+              <span class="hf-lw-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="hf-lw-body">
+              ${meta ? `<div class="hf-lw-meta">${esc(meta)}</div>` : ''}
+              ${p.sub ? `<p class="hf-lw-sub">${inlineMd(p.sub)}</p>` : ''}
+              ${p.desc ? `<div class="hf-prose"><p>${inlineMd(p.desc)}</p></div>` : ''}
+              ${p.credit ? `<div class="hf-lw-credit">${esc(p.credit)}</div>` : ''}
+              ${renderWritingSourceHTML(p)}
+            </div>
+          </details>`;
+        }).join('')}</div>`
+      : '';
+    return `<div class="hf-lw-lead">
+      <h2 class="hf-title">${leadTitle}</h2>
+      ${leadMeta ? `<div class="hf-lw-meta">${esc(leadMeta)}</div>` : ''}
+      ${lead.sub ? `<p class="hf-lw-sub">${inlineMd(lead.sub)}</p>` : ''}
+      ${lead.desc ? `<div class="hf-prose"><p>${inlineMd(lead.desc)}</p></div>` : ''}
+      ${lead.credit ? `<div class="hf-lw-credit">${esc(lead.credit)}</div>` : ''}
+      ${renderWritingSourceHTML(lead)}
+    </div>${restHTML}`;
+  }
+
   function renderCardHTML(rawCard, col, zone, idx, zoneLen, anchorId) {
     const c = resolveCard(rawCard);
+    const isLatestWriting = c.type === 'latest-writing';
     const isMobileOrder = col === 'mobile';
     const isBehind = zone === 'more' || zone === 'mobile-more';
     const isAdmin = isAdminActive();
     const hasTrailing = Boolean(c.resolvedVideo || c.resolvedJump);
-    const canFold = c.paragraphs.length > 1 || (c.paragraphs.length >= 1 && hasTrailing);
+    const canFold = !isLatestWriting && (c.paragraphs.length > 1 || (c.paragraphs.length >= 1 && hasTrailing));
     const maxCut = hasTrailing ? c.paragraphs.length : Math.max(1, c.paragraphs.length - 1);
     const foldCut = Number.isInteger(c.foldAfter) ? Math.min(Math.max(1, c.foldAfter), maxCut) : 0;
     const foldable = canFold && foldCut > 0;
-    const isOpen = isAdmin || !!state.openFolds[c.id];
+    const isOpen = !!state.openFolds[c.id];
     const leadParas = foldable ? c.paragraphs.slice(0, foldCut) : c.paragraphs;
     const restParas = foldable ? c.paragraphs.slice(foldCut) : [];
     const jumpHTML = c.resolvedJump
@@ -633,11 +741,20 @@
 
     const isHidden = Boolean(c.hidden);
     const eyeLabel = isHidden ? 'Show on public homepage' : 'Hide from public homepage';
+    const hasDrawer = Boolean(c.resolvedPlay?.hasTracks || c.resolvedVideo);
+    const drawerOpen = c.resolvedPlay?.hasTracks ? Boolean(c.resolvedPlay.open) : Boolean(c.resolvedVideo?.open);
+    const drawerMenu = c.resolvedPlay?.hasTracks ? Boolean(c.resolvedPlay.menu) : Boolean(c.resolvedVideo?.menu);
+    const menuLabel = drawerMenu
+      ? 'Hamburger button is shown (click to hide hamburger)'
+      : 'Hamburger button is hidden (click to show hamburger)';
+    const drawerLabel = drawerOpen
+      ? 'Player drawer opens on load (click to start closed)'
+      : 'Player drawer starts closed on load (click to open on load)';
     const cid = anchorId || '';
     const shareId = cid ? ` id="${escAttr(cid)}"` : '';
     const adminFoldBar = foldable && isAdmin
-      ? `<div class="hf-fold-cut-bar" role="group" aria-label="Move Expand full story fold">
-          <span class="hf-fold-cut-label">▸ Expand full story</span>
+      ? `<div class="hf-fold-cut-bar" role="group" aria-label="Expand or move story fold">
+          <button type="button" class="hf-fold-cut-toggle" data-act="story-fold" aria-expanded="${String(isOpen)}"><span class="hf-fold-tri" aria-hidden="true">▸</span><span>${isOpen ? 'Collapse story' : 'Expand full story'}</span></button>
           <span class="hf-fold-cut-btns">
             <button type="button" class="hf-ctrl-btn" data-act="fold-cut-up" ${foldCut > 1 ? '' : 'disabled'} title="Move fold up one paragraph" aria-label="Move fold up one paragraph">${SVG.up}</button>
             <button type="button" class="hf-ctrl-btn" data-act="fold-cut-down" ${foldCut < maxCut ? '' : 'disabled'} title="Move fold down one paragraph" aria-label="Move fold down one paragraph">${SVG.down}</button>
@@ -651,6 +768,8 @@
         <div class="hf-ctrls" aria-label="Curate ${escAttr(c.resolvedTitle || c.kicker || c.id)}">
           <span class="hf-grip" title="${isMobileOrder ? 'Drag to reorder for mobile' : 'Drag to reorder or move between columns'}" aria-hidden="true">${SVG.grip}</span>
           <button type="button" class="hf-ctrl-btn" data-act="toggle-hidden" aria-pressed="${String(isHidden)}" title="${escAttr(eyeLabel)}" aria-label="${escAttr(eyeLabel)}">${isHidden ? SVG.eyeOff : SVG.eye}</button>
+          ${hasDrawer ? `<button type="button" class="hf-ctrl-btn" data-act="toggle-player-menu" aria-pressed="${String(drawerMenu)}" title="${escAttr(menuLabel)}" aria-label="${escAttr(menuLabel)}">${drawerMenu ? SVG.menuOn : SVG.menuOff}</button>` : ''}
+          ${hasDrawer ? `<button type="button" class="hf-ctrl-btn" data-act="toggle-player-open" aria-pressed="${String(drawerOpen)}" title="${escAttr(drawerLabel)}" aria-label="${escAttr(drawerLabel)}">${drawerOpen ? SVG.drawerOpen : SVG.drawerClosed}</button>` : ''}
           ${canFold ? `<button type="button" class="hf-ctrl-btn" data-act="toggle-fold-cut" aria-pressed="${String(foldable)}" title="${escAttr(foldBtnLabel)}" aria-label="${escAttr(foldBtnLabel)}">${foldable ? SVG.foldOn : SVG.foldOff}</button>` : ''}
           <button type="button" class="hf-ctrl-btn" data-act="fold-toggle" aria-pressed="${String(!isBehind)}" title="${escAttr(pinLabel)}" aria-label="${escAttr(pinLabel)}">${SVG.pin}</button>
           ${isMobileOrder ? '' : `<button type="button" class="hf-ctrl-btn" data-act="swap-col" title="${escAttr(moveColLabel)}" aria-label="${escAttr(moveColLabel)}">${moveColIcon}</button>`}
@@ -658,13 +777,15 @@
           <button type="button" class="hf-ctrl-btn" data-act="move-down" ${canDown ? '' : 'disabled'} title="Move down" aria-label="Move down">${SVG.down}</button>
         </div>
       </div>
+      ${isLatestWriting ? renderLatestWritingHTML(c) : `
       ${c.resolvedTitle ? `<h2 class="hf-title">${esc(c.resolvedTitle)}</h2>` : ''}
       ${c.resolvedMeta ? `<div class="hf-meta">${inlineMd(c.resolvedMeta)}</div>` : ''}
       ${!c.playAfterProse ? renderPlayerHTML(c.resolvedPlay) : ''}
       ${c.image ? renderArtPhotoHTML(c) : ''}
       <div class="hf-prose">${leadParas.map(p => `<p>${inlineMd(p)}</p>`).join('')}${!foldable ? jumpHTML + videoHTML : ''}</div>
       ${c.playAfterProse ? renderPlayerHTML(c.resolvedPlay) : ''}
-      ${foldable ? (isAdmin ? `${adminFoldBar}<div class="hf-prose hf-prose-rest hf-prose-rest-admin">${restParas.map(p => `<p>${inlineMd(p)}</p>`).join('')}${jumpHTML}${videoHTML}</div>` : `<button type="button" class="hf-fold-btn" data-act="story-fold" aria-expanded="${String(isOpen)}"><span class="hf-fold-tri" aria-hidden="true">▸</span><span>${isOpen ? 'Collapse story' : 'Expand full story'}</span></button><div class="hf-prose hf-prose-rest"${isOpen ? '' : ' hidden'}>${restParas.map(p => `<p>${inlineMd(p)}</p>`).join('')}${jumpHTML}${videoHTML}</div><button type="button" class="hf-fold-btn hf-fold-btn-end" data-act="story-fold" aria-expanded="${String(isOpen)}"${isOpen ? '' : ' hidden'}><span class="hf-fold-tri" aria-hidden="true">▸</span><span>Collapse story</span></button>`) : ''}
+      ${foldable ? (isAdmin ? `${adminFoldBar}<div class="hf-prose hf-prose-rest hf-prose-rest-admin"${isOpen ? '' : ' hidden'}>${restParas.map(p => `<p>${inlineMd(p)}</p>`).join('')}${jumpHTML}${videoHTML}</div>` : `<button type="button" class="hf-fold-btn" data-act="story-fold" aria-expanded="${String(isOpen)}"><span class="hf-fold-tri" aria-hidden="true">▸</span><span>${isOpen ? 'Collapse story' : 'Expand full story'}</span></button><div class="hf-prose hf-prose-rest"${isOpen ? '' : ' hidden'}>${restParas.map(p => `<p>${inlineMd(p)}</p>`).join('')}${jumpHTML}${videoHTML}</div><button type="button" class="hf-fold-btn hf-fold-btn-end" data-act="story-fold" aria-expanded="${String(isOpen)}"${isOpen ? '' : ' hidden'}><span class="hf-fold-tri" aria-hidden="true">▸</span><span>Collapse story</span></button>`) : ''}
+      `}
       ${renderLinksHTML(c.links)}
     </article>`;
   }
@@ -864,7 +985,8 @@
         ? (liveCard && v02.contains(liveCard) ? liveCard : null)
         : v02;
       if (restoreRoot && !restoreRoot.querySelector('mark.hts-hl')) {
-        markQuoteIn(restoreRoot, activeHomeHl);
+        const hit = markQuoteIn(restoreRoot, activeHomeHl);
+        if (hit) openContainingDetails(hit);
       }
     }
   }
@@ -891,7 +1013,7 @@
     const isOpen = Boolean(open);
     if (id) state.openFolds[id] = isOpen;
     const rest = cardEl.querySelector('.hf-prose-rest');
-    const topBtn = cardEl.querySelector('.hf-fold-btn:not(.hf-fold-btn-end)');
+    const topBtn = cardEl.querySelector('.hf-fold-btn:not(.hf-fold-btn-end), .hf-fold-cut-toggle');
     const endBtn = cardEl.querySelector('.hf-fold-btn-end');
     if (rest) rest.hidden = !isOpen;
     if (topBtn) {
@@ -905,11 +1027,19 @@
     }
   }
 
+  function openContainingDetails(el) {
+    if (!el || typeof el.closest !== 'function') return;
+    for (let d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) {
+      d.open = true;
+    }
+  }
+
   function revealHomeTarget(el, { openFold = true } = {}) {
     if (!el) return;
     const v02 = document.getElementById('home-v02');
     if (!v02 || !v02.contains(el)) return;
     if (el.closest('.hf-zone-more')) setMoreExpanded(true);
+    openContainingDetails(el);
     if (openFold) {
       const cardEl = el.closest('.hf-card');
       if (cardEl && cardEl.querySelector('.hf-prose-rest[hidden]')) setCardFoldOpen(cardEl, true);
@@ -1061,13 +1191,22 @@
         ? (liveEl && liveV02.contains(liveEl) ? liveEl : null)
         : liveV02;
       if (!liveRoot) return;
-      if (liveRoot.querySelector('mark.hts-hl')) {
+      const existingMark = liveRoot.querySelector('mark.hts-hl');
+      if (existingMark) {
+        openContainingDetails(existingMark);
         unwrapStrayMarks(liveRoot);
+        if (window.PTB && window.PTB.cancelSettle) window.PTB.cancelSettle();
+        if (window.PTB && window.PTB.holdSnap) window.PTB.holdSnap(2500);
+        requestAnimationFrame(() => {
+          if (gen !== homeLandingGen || !existingMark.isConnected) return;
+          existingMark.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
+        });
         return;
       }
       unwrapStrayMarks(liveRoot);
       const hit = markQuoteIn(liveRoot, hl);
       if (hit) {
+        openContainingDetails(hit);
         if (window.PTB && window.PTB.cancelSettle) window.PTB.cancelSettle();
         if (window.PTB && window.PTB.holdSnap) window.PTB.holdSnap(2500);
         requestAnimationFrame(() => {
@@ -1355,6 +1494,24 @@
       if (card.hidden) delete card.hidden;
       else card.hidden = true;
       markDirty();
+    } else if (act === 'toggle-player-menu') {
+      const card = pos.arr[pos.idx];
+      const resolved = resolveCard(card);
+      const hasDrawer = Boolean(resolved.resolvedPlay?.hasTracks || resolved.resolvedVideo);
+      if (!hasDrawer) return;
+      if (card.playerMenu === false) delete card.playerMenu;
+      else card.playerMenu = false;
+      markDirty();
+    } else if (act === 'toggle-player-open') {
+      const card = pos.arr[pos.idx];
+      const resolved = resolveCard(card);
+      const hasDrawer = Boolean(resolved.resolvedPlay?.hasTracks || resolved.resolvedVideo);
+      if (!hasDrawer) return;
+      const currentlyOpen = resolved.resolvedPlay?.hasTracks
+        ? Boolean(resolved.resolvedPlay.open)
+        : Boolean(resolved.resolvedVideo?.open);
+      card.playerOpen = !currentlyOpen;
+      markDirty();
     } else if (act === 'toggle-fold-cut') {
       const card = pos.arr[pos.idx];
       const resolved = resolveCard(card);
@@ -1373,6 +1530,7 @@
       const next = Math.min(maxCut, Math.max(1, cur + (act === 'fold-cut-down' ? 1 : -1)));
       if (next !== cur) {
         card.foldAfter = next;
+        state.openFolds[id] = true;
         markDirty();
       }
     } else if (act === 'swap-col') {

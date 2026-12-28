@@ -192,8 +192,10 @@ A notebook by Parker Todd Brooks: a personal, chronological archive of writing, 
 - [Topspin](https://parkertoddbrooks.com/#tech/sec-topspin) [direct-to-fan] - Product integrations connecting Topspin Media's direct-to-fan platform into major streaming services.
 - [Topspin Labs](https://parkertoddbrooks.com/#tech/sec-topspin-labs) [direct-to-fan] - Direct-to-fan campaign utilities built at Topspin Media (2010-2014) powering thousands of artist campaigns.
 
-### Project (51)
+### Project (53)
 
+- [Highlight to Share](https://parkertoddbrooks.com/#tech/tech-site-highlight-to-share)
+- [Lēsa Web Orb](https://parkertoddbrooks.com/#tech/tech-site-lesa-orb)
 - [Aptik Music Player](https://parkertoddbrooks.com/#tech/tech-site-aptik-music) [web-tools, creative-practice] - Reusable MIT web audio player and handoff sheet UI powering playback across Works and Playlists.
 - [Ask Parker.](https://parkertoddbrooks.com/#tech/tech-site-ask-parker)
 - [MCP Server](https://parkertoddbrooks.com/#tech/tech-site-mcp-server)

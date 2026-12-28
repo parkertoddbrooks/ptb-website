@@ -16,7 +16,9 @@
             "page": "works",
             "section": "sec-dj-mixes-a-r"
           }
-        ]
+        ],
+        "playerOpen": false,
+        "playerMenu": false
       },
       {
         "id": "music-rights",
@@ -49,22 +51,28 @@
             "label": "Explore all the products I’ve made in Technology",
             "page": "tech"
           }
-        ]
+        ],
+        "playerOpen": true,
+        "playerMenu": false
       },
       {
-        "id": "paul-kalkbrenner",
-        "ref": "works-lxm-festival-paul-kalkbrenner-in-lisbon-dec-14-2019",
-        "kicker": "DJ Mixes (A&R)",
-        "title": "LXM Festival in Lisbon",
-        "meta": "Paul Kalkbrenner",
-        "foldAfter": 1,
+        "id": "wip-computer",
+        "kicker": "WIP Computer",
+        "title": "Memory Crystal",
+        "body": "Two years ago I was just trying to get the next chat to remember which fixes we’d already tried while building CLVR. Still wild to me that this is where it led.\n\nI started thinking about what it would mean to have a record of every interaction I’d ever had with AI. And what if I could give each new AI I worked with access to that history?\n\nThe handoff system I started building with CLVR became CONSTRUCT. That work grew into Memory Crystal.\n\nSomewhere along the way I realized I was just as interested in being able to remember all of this myself.\n\nThat’s how WIP Computer started for me.\n\nWe’re getting ready to release Kaleidoscope for Mac and iPhone. A home for your memories, with Memory Crystal built in. Yours to keep, explore and share with whichever AI you choose to work with.",
+        "video": {
+          "lead": "*An early experiment with memory. July 18, 2024.*",
+          "ref": "works-memory-crystal-score",
+          "open": true
+        },
         "links": [
           {
-            "label": "Explore more DJ Mixes (A&R)",
-            "page": "works",
-            "section": "sec-dj-mixes-a-r"
+            "label": "Explore WIP Computer",
+            "page": "tech",
+            "section": "sec-wip-computer"
           }
-        ]
+        ],
+        "playerOpen": true
       }
     ],
     "right": [
@@ -90,28 +98,38 @@
         ]
       },
       {
-        "id": "wip-computer",
-        "kicker": "WIP Computer",
-        "title": "Memory Crystal",
-        "body": "Two years ago I was just trying to get the next chat to remember which fixes we’d already tried while building CLVR. Still wild to me that this is where it led.\n\nI started thinking about what it would mean to have a record of every interaction I’d ever had with AI. And what if I could give each new AI I worked with access to that history?\n\nThe handoff system I started building with CLVR became CONSTRUCT. That work grew into Memory Crystal.\n\nSomewhere along the way I realized I was just as interested in being able to remember all of this myself.\n\nThat’s how WIP Computer started for me.\n\nWe’re getting ready to release Kaleidoscope for Mac and iPhone. A home for your memories, with Memory Crystal built in. Yours to keep, explore and share with whichever AI you choose to work with.",
-        "video": {
-          "lead": "*An early experiment with memory. July 18, 2024.*",
-          "ref": "works-memory-crystal-score",
-          "open": true
-        },
+        "id": "latest-writing",
+        "type": "latest-writing",
+        "kicker": "Latest Writing",
+        "count": 3,
         "links": [
           {
-            "label": "Explore WIP Computer",
-            "page": "tech",
-            "section": "sec-wip-computer"
+            "label": "Explore all writing",
+            "page": "blog"
           }
         ]
+      },
+      {
+        "id": "paul-kalkbrenner",
+        "ref": "works-lxm-festival-paul-kalkbrenner-in-lisbon-dec-14-2019",
+        "kicker": "DJ Mixes (A&R)",
+        "title": "LXM Festival in Lisbon",
+        "meta": "Paul Kalkbrenner",
+        "foldAfter": 1,
+        "links": [
+          {
+            "label": "Explore more DJ Mixes (A&R)",
+            "page": "works",
+            "section": "sec-dj-mixes-a-r"
+          }
+        ],
+        "playerOpen": false,
+        "playerMenu": false
       }
     ]
   },
   "more": {
-    "left": [],
-    "right": [
+    "left": [
       {
         "id": "infinite-ui",
         "kicker": "∞ Infinite UI",
@@ -124,7 +142,8 @@
           }
         ]
       }
-    ]
+    ],
+    "right": []
   },
   "mobile": {
     "top": [
@@ -132,6 +151,7 @@
       "art-emerge",
       "music-rights",
       "wip-computer",
+      "latest-writing",
       "clvr",
       "paul-kalkbrenner"
     ],

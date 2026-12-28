@@ -181,7 +181,7 @@ export function renderShell(site, { standalone = false, jumps = {} } = {}) {
             <a href="/mcp">MCP</a>
           </div>
         </nav>`;
-  const infoLink = label => `<a class="footer-info" href="#tech/sec-on-this-site" aria-label="About ${escape(label)}" title="About ${escape(label)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></a>`;
+  const infoLink = (label, href) => `<a class="footer-info" href="${href}" aria-label="About ${escape(label)}" title="About ${escape(label)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></a>`;
   const localLinks = standalone ? "" : `
 `.trimEnd();
   const orb = `          <button class="nav-orb" type="button" aria-pressed="false" aria-label="Show Lēsa &amp; Bucky" title="Lēsa &amp; Bucky"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2 20.66,7 20.66,17 12,22 3.34,17 3.34,7"/><polygon points="12,6.4 16.85,14.8 7.15,14.8"/><path d="M12 2v4.4M20.66 7 12 6.4M20.66 7l-3.81 7.8M20.66 17l-3.81-2.2M12 22l4.85-7.2M12 22l-4.85-7.2M3.34 17l3.81-2.2M3.34 7l3.81 7.8M3.34 7 12 6.4"/></svg></button>`;
@@ -222,8 +222,8 @@ ${tools("machine ")}
           <a href="/ask" data-ask-link>Ask Parker.</a>
           <a href="#connections">Network Graph</a>
           <a href="#playlist-insights">Playlist Insights</a>
-          <div class="footer-app-row"><div class="hts-slot"></div>${infoLink('Highlight to share')}</div>
-          <div class="footer-app-row"><div class="lesa-slot"></div>${infoLink('Lēsa & Bucky')}</div>
+          <div class="footer-app-row"><div class="hts-slot"></div>${infoLink('Highlight to share', '#tech/tech-site-highlight-to-share')}</div>
+          <div class="footer-app-row"><div class="lesa-slot"></div>${infoLink('Lēsa & Bucky', '#tech/tech-site-lesa-orb')}</div>
 ${localLinks}
         </nav>
       </div>

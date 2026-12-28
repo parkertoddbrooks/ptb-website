@@ -171,19 +171,20 @@ line('## Technology & Research');
 line();
 if (S.intros.tech) { line(S.intros.tech); line(); }
 if (S.techBackground) { line(`**${S.techBackground.label}.** ${esc(S.techBackground.text)}`); line(); }
+const promptGuideUrl = md => /^https?:\/\//i.test(md) ? md : `${SITE_URL}/${String(md || '').replace(/^\/+/, '')}`;
 for (const g of S.techGroups) {
   line(`${g.sub === 2 ? '#####' : g.sub ? '####' : '###'} ${g.label}`);
   line();
   if (g.intro) for (const para of g.intro.split('\n\n')) { line(esc(para)); line(); }
   if (g.introLinks) { line(links(g.introLinks)); line(); }
-  if (g.aiPrompt) { line(`Use it with your AI: ${link('setup guide', `${SITE_URL}/${g.aiPrompt.md}`)}`); line(); }
+  if (g.aiPrompt) { line(`Use it with your AI: ${link('setup guide', promptGuideUrl(g.aiPrompt.md))}`); line(); }
   for (const t of g.items) {
     const shown = (t.links || []).filter(x => !x.pending && !x.localOnly);   // pending: not public yet; localOnly: local preview only
     const soon = shown.filter(x => !x.href).map(x => x.label);
     const l = shown.filter(x => x.href).map(x => ({ label: x.label, href: /^https?:\/\//i.test(x.href) ? x.href : `${SITE_URL}/${x.href.replace(/^\/+/, '')}` }));
     line(`- ${t.when ? t.when + (t.status ? ' (' + t.status + ')' : '') + ' — ' : ''}${esc(t.name)}${t.desc ? ' — ' + esc(t.desc) : ''}`);
     if (t.credit) line(`  - Credit: ${esc([t.company, ...[].concat(t.credit)].filter(Boolean).join(' · '))}`);
-    if (t.aiPrompt) line(`  - Use it with your AI: ${link('setup guide', `${SITE_URL}/${t.aiPrompt.md}`)}`);
+    if (t.aiPrompt) line(`  - Use it with your AI: ${link('setup guide', promptGuideUrl(t.aiPrompt.md))}`);
     if (t.jumpLink) line(`  - ${link(t.jumpLink.label, `${SITE_URL}/#${t.jumpLink.page}`)}`);
     if (t.note) {
       // keep [text](url) links and *italics*; escape the rest
