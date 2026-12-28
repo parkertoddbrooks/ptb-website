@@ -1,0 +1,55 @@
+/* Reading pages use the Notebook's section headings and shell gutters. */
+.shell { grid-template-columns: minmax(0, 1fr); }
+main {
+  padding: 48px max(64px, calc(50% - 576px)) 96px;
+  overflow-wrap: anywhere;
+}
+main nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+main [aria-current] { color: var(--fg); }
+main p a, .photos figcaption a { font: .8125rem/1.7 var(--font-mono); color: var(--fg); }
+main p a::after, .photos figcaption a::after { content: " →"; color: var(--fg-muted); }
+main p a[href^="http"]::after, .photos figcaption a[href^="http"]::after { content: " ↗"; }
+main p a[href^="https://parkertoddbrooks.com/"]::after { content: " →"; }
+main h1, main h2 {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--fg-heading);
+  font-weight: 400;
+  text-wrap: balance;
+}
+main h1 {
+  margin: 40px 0 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: .95;
+  letter-spacing: -.035em;
+}
+main h2 { margin: 48px 0 12px; text-align: center; font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; }
+main h2::after { content: ""; display: block; margin: 12px auto 32px; width: 32px; border-bottom: 1px solid; }
+main p { max-width: 58ch; margin: 0 0 16px; font-size: .96875rem; line-height: 1.6; }
+main .intro { margin-left: auto; max-width: 440px; text-align: right; text-wrap: pretty; }
+.intro, .meta, .photos figcaption, .tracks span, .notebook {
+  font: .8125rem/1.7 var(--font-mono);
+  color: var(--fg-muted);
+}
+.entries { list-style: none; padding: 0; }
+.entries li, .tracks li { border-top: 1px solid var(--border); }
+.entries a { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; text-decoration: none; }
+.entries a > :first-child { font: italic 1.5rem/1.2 var(--font-serif); }
+.entries .meta { flex: none; }
+.tracks { padding-left: 2rem; max-width: var(--reading-max); }
+.tracks li { padding: 8px 0; }
+.tracks span { display: block; }
+.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px 24px; }
+.photos figure { margin: 0; max-width: var(--reading-max); }
+.photos img { width: 100%; height: auto; margin-bottom: 12px; }
+.notebook { margin-top: 48px; }
+@media (max-width: 1023px) {
+  main { padding-inline: 40px; }
+}
+@media (max-width: 599px) {
+  main { padding: 32px 20px 64px; }
+  main .intro { text-align: left; }
+  .entries a { flex-direction: column; gap: 4px; }
+}
