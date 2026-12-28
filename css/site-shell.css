@@ -153,6 +153,27 @@ footer.site .footer-app-row {
 footer.site .footer-app-row .hts-slot,
 footer.site .footer-app-row .lesa-slot { display: inline-flex; align-items: center; }
 footer.site .footer-app-row .hts-toggle { white-space: nowrap; }
+footer.site .footer-app-row .hts-label {
+  display: inline-grid;
+  text-align: left;
+}
+footer.site .footer-app-row .hts-slot .hts-label::after,
+footer.site .footer-app-row .lesa-slot .hts-label::after {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+footer.site .footer-app-row .hts-slot .hts-label::after {
+  content: "Highlight to share off";
+  content: "Highlight to share off" / "";
+}
+footer.site .footer-app-row .lesa-slot .hts-label::after {
+  content: "Lēsa & Bucky off";
+  content: "Lēsa & Bucky off" / "";
+}
 footer.site .footer-apps a.footer-info {
   display: inline-flex; align-items: center; justify-content: center; flex: none;
   color: var(--fg-muted); padding: 3px; margin: -3px; line-height: 0;
