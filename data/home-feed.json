@@ -18,6 +18,7 @@
           }
         ],
         "playerOpen": false,
+        "playerTracks": 3,
         "playerMenu": false
       },
       {
@@ -31,7 +32,8 @@
             "page": "tech",
             "section": "sec-work-in-progress-music"
           }
-        ]
+        ],
+        "playerMenu": false
       },
       {
         "id": "clvr",
@@ -72,7 +74,8 @@
             "section": "sec-wip-computer"
           }
         ],
-        "playerOpen": true
+        "playerOpen": false,
+        "playerMenu": false
       }
     ],
     "right": [
@@ -124,7 +127,8 @@
           }
         ],
         "playerOpen": false,
-        "playerMenu": false
+        "playerMenu": false,
+        "playerTracks": 3
       }
     ]
   },

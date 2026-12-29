@@ -1404,7 +1404,7 @@
       .orb-sent-url:hover { text-decoration: underline; }
       /* Keep the transition runway borderless under the footer while preserving gestures.css padding. */
       html .next-runway { border-top: 0; }
-    </style><link rel="stylesheet" href="./css/home-feed.css?v=329e1388"><style data-designer-overlay="1"></style></head>
+    </style><link rel="stylesheet" href="./css/home-feed.css?v=f1532025"><style data-designer-overlay="1"></style></head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
   <div class="shell">
@@ -1802,7 +1802,7 @@
   <script src="./js/shared.js?v=d935584c"></script>
   <script src="./js/waves.js?v=8eeb1f8f"></script>
   <script src="./js/network-graph.js?v=c304eebe"></script>
-  <script src="./js/home-feed.js?v=d2ccf999"></script>
+  <script src="./js/home-feed.js?v=ffa1c3d2"></script>
   <script>
     const S = window.SITE;
 
@@ -1994,9 +1994,10 @@ function linkLabel(url) {
        An entry turns it on with block: true (In Country first, then album by album). It turns single items or places off
        with off: [...] (a label such as "Bandcamp", a group "gallery" / "notes" / "services", or a place "rightCol",
        "embedded", "popup"); text of its own under the player is underPlayer, never automatic. */
-    function releaseInfo(item, P) {
+    function releaseInfo(item, P, opt = {}) {
+      if (item && item._canonical) item = item._canonical;
       const key = item.appleTracks ? item.appleTracks.key : item.song ? item.song.album : (JSON.stringify(item).match(/music\.apple\.com\/[a-z]{2}\/album\/[^\/"]+\/(\d+)/) || [])[1];
-      const al = key && P && P.albums && P.albums[key], off = new Set((item.off || []).map(x => String(x).toLowerCase()));
+      const al = key && P && P.albums && P.albums[key], off = new Set([...(item.off || []), ...(opt.off || [])].map(x => String(x).toLowerCase()));
       const date = d => { try { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return d; } };
       const span = mins => { const h = Math.floor(mins / 60), m = mins % 60; return h ? `${h} ${h === 1 ? 'hour' : 'hours'}${m ? ` ${m} ${m === 1 ? 'minute' : 'minutes'}` : ''}` : `${mins} ${mins === 1 ? 'minute' : 'minutes'}`; };
       const lines = [];
@@ -2022,7 +2023,7 @@ function linkLabel(url) {
       return { lines, gallery, notes, services, off, licenses: item.licenses || [] };
     }
     function releaseHTML(item, P, opt = {}) {
-      const r = releaseInfo(item, P), e = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+      const r = releaseInfo(item, P, opt), e = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
       const wantLines = opt.part !== 'links' && opt.lines !== false, wantLinks = opt.part !== 'lines';
       const lic = r.licenses.length && wantLines
         ? r.licenses.map(l => `<div class="rb-lic"><div class="rb-lic-h">${e(l.heading)}</div><a class="rb-lic-a" href="${e(l.href)}" target="_blank" rel="noopener">${e(l.label)}\u00a0${lucide('arrow-up-right')}</a></div>`).join('')
@@ -2038,7 +2039,15 @@ function linkLabel(url) {
       /* the gallery and notes first, then the services, each group its own list */
       return g1 + (site.length ? `<div class="rb-group">${site.join('')}</div>` : '') + (out.length ? `<div class="rb-group rb-services"><div class="rb-also">Also on</div>${out.join('')}</div>` : '');   /* no lines (the right column): the first group starts at the top; "Also on" over the services shows in the inline track list, pop-up and pop-out */
     }
-    window.PTB_RB = { info: releaseInfo, html: releaseHTML, item: id => [...(S.works.discography || []), ...(S.works.scores || []), ...(S.works.soundtracks || []), ...(S.works.djMixes || [])].find(it => autoAnchor(it, 'works-', it.title) === id) };
+    window.PTB_RB = {
+      info: releaseInfo,
+      html: releaseHTML,
+      item: id => {
+        const mapped = id && id.startsWith('home-') ? (document.getElementById(id)?.dataset.shareWork || '') : '';
+        const want = mapped || id;
+        return [...(S.works.discography || []), ...(S.works.scores || []), ...(S.works.soundtracks || []), ...(S.works.djMixes || [])].find(it => autoAnchor(it, 'works-', it.title) === want);
+      },
+    };
 
     function renderCover(item, isWide, hasOverlay) {
       const cls = `ce-cover${isWide ? ' is-wide' : ''}${item.lead ? ' is-lead' : ''}`;
@@ -2271,9 +2280,18 @@ function linkLabel(url) {
     // The Aptik Music Player: js/aptik-player.js, the same file as WIP Apple Kit's. A play button on each track that has
     // a 30-second preview from Apple (data/previews.json), the Discography albums on Apple Music and every playlist's
     // tracklist; the desktop bar, the phone pill and pop-out, sign-in. Here it gets this site's data and hooks.
+    const withHomeAliases = list => {
+      const base = list || [];
+      const extras = [];
+      document.querySelectorAll('#home-v02 .credit-entry[id][data-share-work]').forEach(el => {
+        const src = base.find(it => autoAnchor(it, 'works-', it.title) === el.dataset.shareWork);
+        if (src) extras.push({ ...src, anchor: el.id, _canonical: src });
+      });
+      return extras.length ? [...base, ...extras] : base;
+    };
     AptikPlayer.mount({
       global: 'PTB',   // window.PTB: the player's functions (openPlayer, miniPlay, cueTrack...), as before
-      data: () => ({ albums: window.SITE.works.discography, scores: window.SITE.works.scores, mixes: window.SITE.works.djMixes, soundtracks: window.SITE.works.soundtracks, playlists: window.SITE.playlists }),
+      data: () => ({ albums: withHomeAliases(window.SITE.works.discography), scores: withHomeAliases(window.SITE.works.scores), mixes: withHomeAliases(window.SITE.works.djMixes), soundtracks: withHomeAliases(window.SITE.works.soundtracks), playlists: window.SITE.playlists }),
       idOf: autoAnchor,
       owner: 'Parker Todd Brooks',
       appName: 'Parker Todd Brooks',
@@ -2291,6 +2309,36 @@ function linkLabel(url) {
       },
       popoutUrl: './?popout',
     });
+    if (window.PTB && typeof window.PTB.paintAbout === 'function') {
+      const origPaintAbout = window.PTB.paintAbout;
+      window.PTB.paintAbout = function (li) {
+        origPaintAbout.call(this, li);
+        const shareWork = li && li.closest && li.closest('.credit-entry')?.dataset.shareWork;
+        if (!shareWork) return;
+        const box = document.querySelector('.p-sheet .ps-albums');
+        if (!box) return;
+        const hadMix = !box.querySelector('.ps-amix')?.hidden;
+        let removed = false;
+        box.querySelectorAll('.ps-acard').forEach(card => {
+          if (card._id === shareWork) { card.remove(); removed = true; }
+        });
+        if (!removed) return;
+        const sets = [...box.querySelectorAll(':scope > .ps-aset')];
+        sets.forEach(set => { set.hidden = !set.querySelector('.ps-arow .ps-acard'); });
+        const also = box.querySelector(':scope > .ps-aalso-label');
+        const hasOther = ['.ps-adisc', '.ps-ascores', '.ps-asnd'].some(sel => !box.querySelector(sel)?.hidden);
+        if (also) also.hidden = hadMix || !hasOther;
+        box.hidden = sets.every(s => s.hidden);
+        let prev = null;
+        for (const el of box.children) {
+          if (el.hidden) continue;
+          el.classList.toggle('is-after', !!prev && prev.classList.contains('ps-aset') && el.classList.contains('ps-aset'));
+          if (!prev && el.classList.contains('ps-aalso-label')) el.style.marginTop = '0px';
+          else if (el.classList.contains('ps-aalso-label')) el.style.marginTop = '';
+          prev = el;
+        }
+      };
+    }
     // A smooth scroll is aimed once, when it starts; pictures, track lists and folds filling in above the section can
     // move it while the page travels, so it lands short or long. Once the scroll comes to rest, put the section back
     // at the top (instantly), and keep it there while the page settles, unless the reader scrolls or changes page first.
