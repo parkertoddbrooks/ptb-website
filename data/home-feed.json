@@ -75,7 +75,10 @@
           }
         ],
         "playerOpen": false,
-        "playerMenu": false
+        "playerMenu": false,
+        "foldAfter": 2,
+        "playerPos": 2,
+        "playerInFold": false
       }
     ],
     "right": [

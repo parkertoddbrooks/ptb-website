@@ -595,13 +595,68 @@
     };
   }
 
-  function renderPlayerHTML(play, isAdmin = false) {
+  function resolvePlayerPlacement(c, foldCut, foldable) {
+    const hasPlayer = Boolean(c.resolvedPlay || c.resolvedVideo);
+    if (!hasPlayer) return null;
+    const total = c.paragraphs.length;
+    const defaultAtEnd = Boolean(c.resolvedVideo || c.playAfterProse);
+    const rawPos = Number.isInteger(c.playerPos) ? c.playerPos : (defaultAtEnd ? total : 0);
+    const pos = Math.min(Math.max(0, rawPos), total);
+    let inFold = false;
+    if (foldable) {
+      if (pos > foldCut) inFold = true;
+      else if (pos < foldCut) inFold = false;
+      else inFold = typeof c.playerInFold === 'boolean' ? c.playerInFold : defaultAtEnd;
+    }
+    return { pos, inFold, total };
+  }
+
+  function playerPosLabel(placement, foldCut, foldable) {
+    if (!placement) return '';
+    if (placement.pos === 0) return 'Under title';
+    if (foldable && placement.pos === foldCut) {
+      return placement.inFold ? 'Inside fold' : 'Above fold';
+    }
+    if (foldable && placement.inFold) {
+      return placement.pos === placement.total ? 'End of fold' : `In fold · para ${placement.pos}`;
+    }
+    if (placement.pos === placement.total) return 'Below story';
+    return `After para ${placement.pos}`;
+  }
+
+  function renderPlayerAdminBar(placement, foldCut, foldable, play) {
+    if (!placement) return '';
+    const canUp = placement.pos > 0 || (foldable && placement.pos === foldCut && placement.inFold);
+    const canDown = placement.pos < placement.total || (foldable && placement.pos === foldCut && !placement.inFold);
+    let tracksHTML = '';
+    if (play && play.hasTracks && play.maxTracks >= 2) {
+      const opts = [`<option value=""${!play.trackCap ? ' selected' : ''}>All (${play.maxTracks})</option>`];
+      for (let n = 1; n < play.maxTracks; n++) {
+        opts.push(`<option value="${n}"${play.trackCap === n ? ' selected' : ''}>${n} ${n === 1 ? 'track' : 'tracks'}</option>`);
+      }
+      tracksHTML = `<span class="ptb-select-wrap hf-track-cap-wrap">
+        <select class="ptb-select hf-track-cap-select" data-act="set-player-tracks" aria-label="Visible tracks when player is open">${opts.join('')}</select>
+        ${SVG.selectChev}
+      </span>`;
+    }
+    const posText = playerPosLabel(placement, foldCut, foldable);
+    return `<div class="hf-track-cap-bar hf-player-pos-bar" role="group" aria-label="Player placement and options">
+      <span class="hf-track-cap-label">Player · ${esc(posText)}</span>
+      <span class="hf-player-bar-ctrls">
+        ${tracksHTML}
+        <button type="button" class="hf-ctrl-btn" data-act="player-pos-up" ${canUp ? '' : 'disabled'} title="Move player up" aria-label="Move player up">${SVG.up}</button>
+        <button type="button" class="hf-ctrl-btn" data-act="player-pos-down" ${canDown ? '' : 'disabled'} title="Move player down" aria-label="Move player down">${SVG.down}</button>
+      </span>
+    </div>`;
+  }
+
+  function renderPlayerHTML(play, isAdmin = false, adminBarHTML = '') {
     if (!play) return '';
     const art = play.art
       ? `<span class="hm-art"><img src="${escAttr(play.art)}" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>`
       : '';
     if (!play.hasTray) {
-      return `<button type="button" class="home-mini" data-play-now="${escAttr(play.id)}" aria-label="Play ${escAttr(play.title)}">${art}<span class="hm-text"><span class="hm-title">${esc(play.title)}</span><span class="hm-artist">${esc(play.artist)}</span></span><span class="hm-pp">${SVG.play}</span></button>`;
+      return `${adminBarHTML}<button type="button" class="home-mini" data-play-now="${escAttr(play.id)}" aria-label="Play ${escAttr(play.title)}">${art}<span class="hm-text"><span class="hm-title">${esc(play.title)}</span><span class="hm-artist">${esc(play.artist)}</span></span><span class="hm-pp">${SVG.play}</span></button>`;
     }
     const tpSvg = '<svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.7v14.6c0 1 1.1 1.6 1.9 1.1l11.4-7.3c.8-.5.8-1.7 0-2.2L9.1 3.6c-.8-.5-1.9.1-1.9 1.1z"/></svg><svg class="pz" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.6" y="4" width="4.6" height="16" rx="1.6"/><rect x="13.8" y="4" width="4.6" height="16" rx="1.6"/></svg>';
     const hamSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -623,20 +678,6 @@
     const connectBtn = isHosted
       ? ''
       : '<button type="button" class="ce-connect"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span>Connect to Apple Music</span></button>';
-    let adminCapBar = '';
-    if (isAdmin && play.hasTracks && play.maxTracks >= 2) {
-      const opts = [`<option value=""${!play.trackCap ? ' selected' : ''}>All (${play.maxTracks} tracks)</option>`];
-      for (let n = 1; n < play.maxTracks; n++) {
-        opts.push(`<option value="${n}"${play.trackCap === n ? ' selected' : ''}>${n} ${n === 1 ? 'track' : 'tracks'}</option>`);
-      }
-      adminCapBar = `<div class="hf-track-cap-bar" role="group" aria-label="Visible tracks when player opens">
-        <span class="hf-track-cap-label">Visible tracks</span>
-        <span class="ptb-select-wrap hf-track-cap-wrap">
-          <select class="ptb-select hf-track-cap-select" data-act="set-player-tracks" aria-label="Visible tracks when player is open">${opts.join('')}</select>
-          ${SVG.selectChev}
-        </span>
-      </div>`;
-    }
     const cueHidden = Boolean(cueState.get(play.entryId)?.hidden);
     const pullerHTML = play.puller
       ? `<div class="hf-drawer-puller" aria-hidden="true"></div><button type="button" class="hf-drawer-puller-hit" data-act="toggle-drawer-puller" aria-label="${play.open ? 'Close tracklist tray' : 'Open tracklist tray'}" aria-expanded="${play.open ? 'true' : 'false'}"></button>`
@@ -644,8 +685,7 @@
     return `<div class="credit-entry is-card hf-player-entry" id="${escAttr(play.entryId)}"${play.id ? ` data-share-work="${escAttr(play.id)}"` : ''}>
       <span class="ce-title sr-only">${esc(play.title)}</span>
       ${play.artist ? `<span class="ce-meta sr-only"><strong>${esc(play.artist)}</strong></span>` : ''}
-      ${isHosted && play.art ? `<span class="ce-cover sr-only" aria-hidden="true"><img src="${escAttr(play.art)}" alt=""></span>` : ''}
-      ${adminCapBar}
+      ${isAdmin ? adminBarHTML : ''}
       <div class="hf-player-shell${play.puller ? '' : ' is-puller-off'}${cueHidden ? ' is-cue-hidden' : ''}">
         <button type="button" class="play-card mix-card" data-play-now="${escAttr(play.entryId)}"${!isHosted && play.albumId ? ` data-album="${escAttr(play.albumId)}"` : ''} aria-label="Play ${escAttr(play.title)}">
           ${art}
@@ -689,7 +729,7 @@
     return `<a ${mainAttrs} aria-label="Open the gallery: ${escAttr(card.resolvedTitle || 'Art')}"><img src="${escAttr(img.src)}" width="${imgW}" height="${imgH}" alt="${escAttr(img.alt || '')}" loading="lazy" decoding="async">${badge}</a>${hiddenShots}`;
   }
 
-  function renderVideoCardHTML(v) {
+  function renderVideoCardHTML(v, isAdmin = false, adminBarHTML = '') {
     if (!v) return '';
     const tpSvg = '<svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.7v14.6c0 1 1.1 1.6 1.9 1.1l11.4-7.3c.8-.5.8-1.7 0-2.2L9.1 3.6c-.8-.5-1.9.1-1.9 1.1z"/></svg><svg class="pz" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.6" y="4" width="4.6" height="16" rx="1.6"/><rect x="13.8" y="4" width="4.6" height="16" rx="1.6"/></svg>';
     const linesHTML = v.lines.length
@@ -700,6 +740,7 @@
       ? `<div class="hf-drawer-puller" aria-hidden="true"></div><button type="button" class="hf-drawer-puller-hit" data-act="toggle-drawer-puller" aria-label="${v.open ? 'Close video tray' : 'Open video tray'}" aria-expanded="${v.open ? 'true' : 'false'}"></button>`
       : '';
     return `<div class="hf-video-block">
+      ${isAdmin ? adminBarHTML : ''}
       ${v.lead ? `<p class="hf-video-lead">${inlineMd(v.lead)}</p>` : ''}
       <div class="credit-entry is-card hf-video-entry" id="${escAttr(v.entryId)}"${v.workId ? ` data-share-work="${escAttr(v.workId)}"` : ''}>
         <span class="ce-title sr-only">${esc(v.title)}</span>
@@ -806,18 +847,55 @@
     const isMobileOrder = col === 'mobile';
     const isBehind = zone === 'more' || zone === 'mobile-more';
     const isAdmin = isAdminActive();
-    const hasTrailing = Boolean(c.resolvedVideo || c.resolvedJump);
-    const canFold = !isLatestWriting && (c.paragraphs.length > 1 || (c.paragraphs.length >= 1 && hasTrailing));
-    const maxCut = hasTrailing ? c.paragraphs.length : Math.max(1, c.paragraphs.length - 1);
+    const totalParas = c.paragraphs.length;
+    const hasPlayer = Boolean(c.resolvedPlay || c.resolvedVideo);
+    const playerEndInFold = hasPlayer && (Number.isInteger(c.playerPos)
+      ? (c.playerPos >= totalParas && (c.playerPos > (c.foldAfter || 0) || c.playerInFold !== false))
+      : Boolean(c.resolvedVideo));
+    const hasTrailing = Boolean(playerEndInFold || c.resolvedJump);
+    const canFold = !isLatestWriting && (totalParas > 1 || (totalParas >= 1 && hasTrailing));
+    const maxCut = hasTrailing ? totalParas : Math.max(1, totalParas - 1);
     const foldCut = Number.isInteger(c.foldAfter) ? Math.min(Math.max(1, c.foldAfter), maxCut) : 0;
     const foldable = canFold && foldCut > 0;
     const isOpen = !!state.openFolds[c.id];
     const leadParas = foldable ? c.paragraphs.slice(0, foldCut) : c.paragraphs;
     const restParas = foldable ? c.paragraphs.slice(foldCut) : [];
+    const placement = resolvePlayerPlacement(c, foldCut, foldable);
+    const adminPlayerBar = isAdmin && placement ? renderPlayerAdminBar(placement, foldCut, foldable, c.resolvedPlay) : '';
     const jumpHTML = c.resolvedJump
       ? `<p class="hf-jump"><a href="${escAttr(jumpHref(c.resolvedJump))}" data-jump="${escAttr(c.resolvedJump.section)}"><strong>${esc(c.resolvedJump.lead)}</strong> ${inlineMd(c.resolvedJump.text)}&nbsp;${SVG.arrowRight}</a></p>`
       : '';
-    const videoHTML = renderVideoCardHTML(c.resolvedVideo);
+    const playerHTML = c.resolvedPlay
+      ? renderPlayerHTML(c.resolvedPlay, isAdmin, adminPlayerBar)
+      : renderVideoCardHTML(c.resolvedVideo, isAdmin, adminPlayerBar);
+    const leadSectionHTML = (() => {
+      const renderP = list => list.map(p => `<p>${inlineMd(p)}</p>`).join('');
+      if (playerHTML && placement && !placement.inFold) {
+        const at = Math.min(placement.pos, leadParas.length);
+        const before = leadParas.slice(0, at);
+        const after = leadParas.slice(at);
+        if (!foldable && at === leadParas.length) {
+          return `${before.length || jumpHTML ? `<div class="hf-prose">${renderP(before)}${jumpHTML}</div>` : ''}${playerHTML}`;
+        }
+        const beforeHTML = before.length ? `<div class="hf-prose">${renderP(before)}</div>` : '';
+        const afterHTML = (after.length || (!foldable && jumpHTML)) ? `<div class="hf-prose">${renderP(after)}${!foldable ? jumpHTML : ''}</div>` : '';
+        return `${beforeHTML}${playerHTML}${afterHTML}`;
+      }
+      return `<div class="hf-prose">${renderP(leadParas)}${!foldable ? jumpHTML : ''}</div>`;
+    })();
+    const restSectionHTML = (() => {
+      if (!foldable) return '';
+      const renderP = list => list.map(p => `<p>${inlineMd(p)}</p>`).join('');
+      if (playerHTML && placement && placement.inFold) {
+        const rel = Math.min(Math.max(0, placement.pos - foldCut), restParas.length);
+        const before = restParas.slice(0, rel);
+        const after = restParas.slice(rel);
+        return rel === restParas.length
+          ? `${renderP(before)}${jumpHTML}${playerHTML}`
+          : `${renderP(before)}${playerHTML}${renderP(after)}${jumpHTML}`;
+      }
+      return `${renderP(restParas)}${jumpHTML}`;
+    })();
     const canUp = idx > 0 || (isBehind && idx === 0);
     const canDown = idx < zoneLen - 1 || (!isBehind && idx === zoneLen - 1);
     const moveColIcon = col === 'left' ? SVG.toRight : SVG.toLeft;
@@ -877,11 +955,9 @@
       ${isLatestWriting ? renderLatestWritingHTML(c) : `
       ${c.resolvedTitle ? `<h2 class="hf-title">${esc(c.resolvedTitle)}</h2>` : ''}
       ${c.resolvedMeta ? `<div class="hf-meta">${inlineMd(c.resolvedMeta)}</div>` : ''}
-      ${!c.playAfterProse ? renderPlayerHTML(c.resolvedPlay, isAdmin) : ''}
       ${c.image ? renderArtPhotoHTML(c) : ''}
-      <div class="hf-prose">${leadParas.map(p => `<p>${inlineMd(p)}</p>`).join('')}${!foldable ? jumpHTML + videoHTML : ''}</div>
-      ${c.playAfterProse ? renderPlayerHTML(c.resolvedPlay, isAdmin) : ''}
-      ${foldable ? (isAdmin ? `${adminFoldBar}<div class="hf-prose hf-prose-rest hf-prose-rest-admin"${isOpen ? '' : ' hidden'}>${restParas.map(p => `<p>${inlineMd(p)}</p>`).join('')}${jumpHTML}${videoHTML}</div>` : `<button type="button" class="hf-fold-btn" data-act="story-fold" aria-expanded="${String(isOpen)}"><span class="hf-fold-tri" aria-hidden="true">▸</span><span>${isOpen ? 'Collapse story' : 'Expand full story'}</span></button><div class="hf-prose hf-prose-rest"${isOpen ? '' : ' hidden'}>${restParas.map(p => `<p>${inlineMd(p)}</p>`).join('')}${jumpHTML}${videoHTML}</div><button type="button" class="hf-fold-btn hf-fold-btn-end" data-act="story-fold" aria-expanded="${String(isOpen)}"${isOpen ? '' : ' hidden'}><span class="hf-fold-tri" aria-hidden="true">▸</span><span>Collapse story</span></button>`) : ''}
+      ${leadSectionHTML}
+      ${foldable ? (isAdmin ? `${adminFoldBar}<div class="hf-prose hf-prose-rest hf-prose-rest-admin"${isOpen ? '' : ' hidden'}>${restSectionHTML}</div>` : `<button type="button" class="hf-fold-btn" data-act="story-fold" aria-expanded="${String(isOpen)}"><span class="hf-fold-tri" aria-hidden="true">▸</span><span>${isOpen ? 'Collapse story' : 'Expand full story'}</span></button><div class="hf-prose hf-prose-rest"${isOpen ? '' : ' hidden'}>${restSectionHTML}</div><button type="button" class="hf-fold-btn hf-fold-btn-end" data-act="story-fold" aria-expanded="${String(isOpen)}"${isOpen ? '' : ' hidden'}><span class="hf-fold-tri" aria-hidden="true">▸</span><span>Collapse story</span></button>`) : ''}
       `}
       ${renderLinksHTML(c.links)}
     </article>`;
@@ -1091,11 +1167,154 @@
     }
     syncCappedTracklists(v02);
     syncPlayerCues(v02);
+    syncVideoHoverPreviews(v02);
   }
 
   const CUE_RETURN_MS = 15000;
   const cueState = new Map();
   let playerCueObs = null;
+  const activeHoverHosts = new Set();
+  const FINE_HOVER_MQ = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const REDUCED_MOTION_MQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let hoverGlobalBound = false;
+
+  function stopHoverPreview(host) {
+    if (!host) return;
+    delete host.dataset.hfHoverActive;
+    activeHoverHosts.delete(host);
+    const vid = host.querySelector('video.hf-hover-video');
+    if (!vid) return;
+    vid.classList.remove('is-ready');
+    try { vid.pause(); } catch {}
+    setTimeout(() => {
+      if (!host.dataset.hfHoverActive) {
+        try { vid.currentTime = 0; } catch {}
+      }
+    }, 200);
+  }
+
+  function stopEntryHoverPreviews(entry) {
+    if (!entry) return;
+    entry.querySelectorAll('.hm-art.is-wide, .ce-video-slot').forEach(stopHoverPreview);
+  }
+
+  function stopAllHoverPreviews() {
+    [...activeHoverHosts].forEach(stopHoverPreview);
+  }
+
+  function isAptikPlaying() {
+    const mini = document.querySelector('.mini-player');
+    if (mini && mini.classList.contains('is-on') && !mini.classList.contains('is-paused')) return true;
+    if (window.PTB && window.PTB.player && window.PTB.player.audio && !window.PTB.player.audio.paused) return true;
+    return Boolean(document.querySelector('#home-v02 .play-card.is-playing'));
+  }
+
+  function hoverBlocked() {
+    if (!FINE_HOVER_MQ.matches || REDUCED_MOTION_MQ.matches) return true;
+    const de = document.documentElement;
+    if (de.classList.contains('is-pic-open') || de.classList.contains('is-sheet-open')) return true;
+    return isAptikPlaying();
+  }
+
+  let miniHoverObs = null;
+
+  function startHoverPreview(host) {
+    if (!host || hoverBlocked()) return;
+    const entry = host.closest('.hf-video-entry');
+    if (!entry) return;
+    const cardBtn = entry.querySelector('.play-card[data-play-now]');
+    if (cardBtn && cardBtn.classList.contains('is-playing')) return;
+    if (host.classList.contains('ce-video-slot') && host.classList.contains('has-video')) return;
+    const src = entry.querySelector('ol[data-video]')?.dataset.video;
+    if (!src) return;
+    let vid = host.querySelector('video.hf-hover-video');
+    if (!vid) {
+      vid = document.createElement('video');
+      vid.className = 'hf-hover-video';
+      vid.muted = true;
+      vid.defaultMuted = true;
+      vid.volume = 0;
+      vid.loop = true;
+      vid.playsInline = true;
+      vid.preload = 'auto';
+      vid.setAttribute('muted', '');
+      vid.setAttribute('playsinline', '');
+      vid.setAttribute('aria-hidden', 'true');
+      vid.src = src;
+      const markReady = () => {
+        if (host.dataset.hfHoverActive === '1' && !hoverBlocked()) vid.classList.add('is-ready');
+      };
+      vid.addEventListener('playing', markReady);
+      vid.addEventListener('loadeddata', markReady);
+      const before = host.classList.contains('ce-video-slot') ? host.querySelector('.ce-video-hit') : null;
+      if (before) host.insertBefore(vid, before);
+      else host.appendChild(vid);
+    }
+    vid.muted = true;
+    vid.volume = 0;
+    host.dataset.hfHoverActive = '1';
+    activeHoverHosts.add(host);
+    if (vid.readyState >= 2) vid.classList.add('is-ready');
+    const p = vid.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  }
+
+  function syncVideoHoverPreviews(v02) {
+    stopAllHoverPreviews();
+    if (!v02) return;
+    v02.querySelectorAll('.hf-video-entry').forEach(entry => {
+      const thumb = entry.querySelector('.play-card.is-video-card .hm-art.is-wide');
+      const slot = entry.querySelector('.ce-video-slot');
+      [thumb, slot].forEach(host => {
+        if (!host || host.dataset.hfHoverBound) return;
+        host.dataset.hfHoverBound = '1';
+        host.addEventListener('pointerenter', e => {
+          if (e.pointerType && e.pointerType !== 'mouse') return;
+          startHoverPreview(host);
+        });
+        host.addEventListener('pointerleave', () => stopHoverPreview(host));
+      });
+      if (!entry.dataset.hfHoverStopBound) {
+        entry.dataset.hfHoverStopBound = '1';
+        const stopOnActivate = e => {
+          if (e.target.closest('.play-card, .ce-video-hit, .ce-video-open')) stopAllHoverPreviews();
+        };
+        entry.addEventListener('pointerdown', stopOnActivate, true);
+        entry.addEventListener('click', stopOnActivate, true);
+      }
+    });
+    if (!miniHoverObs && typeof MutationObserver === 'function') {
+      const mini = document.querySelector('.mini-player');
+      if (mini) {
+        miniHoverObs = new MutationObserver(() => {
+          if (isAptikPlaying()) stopAllHoverPreviews();
+        });
+        miniHoverObs.observe(mini, { attributes: true, attributeFilter: ['class'] });
+      }
+    }
+    if (!hoverGlobalBound) {
+      hoverGlobalBound = true;
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAllHoverPreviews();
+      });
+      window.addEventListener('hashchange', stopAllHoverPreviews);
+      REDUCED_MOTION_MQ.addEventListener('change', () => {
+        if (REDUCED_MOTION_MQ.matches) stopAllHoverPreviews();
+      });
+      FINE_HOVER_MQ.addEventListener('change', () => {
+        if (!FINE_HOVER_MQ.matches) stopAllHoverPreviews();
+      });
+      if (typeof MutationObserver === 'function') {
+        const htmlObs = new MutationObserver(() => {
+          const de = document.documentElement;
+          if (de.classList.contains('is-pic-open') || de.classList.contains('is-sheet-open')) {
+            stopAllHoverPreviews();
+          }
+        });
+        htmlObs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+      }
+    }
+  }
 
   function syncCardCueFromButton(btn) {
     if (!btn || !btn.matches('.play-card[data-play-now]')) return;
@@ -1154,8 +1373,12 @@
           if (!t || t.nodeType !== 1) continue;
           if (r.attributeName === 'class' && t.matches('.play-card[data-play-now]')) {
             syncCardCueFromButton(t);
+            if (t.classList.contains('is-playing')) stopAllHoverPreviews();
+          } else if (r.attributeName === 'class' && t.matches('.ce-video-slot')) {
+            if (t.classList.contains('has-video')) stopHoverPreview(t);
           } else if (r.attributeName === 'hidden' && t.matches('.ce-tray-drawer, .ce-video-drawer')) {
             syncPullerState(t);
+            if (t.hidden) stopEntryHoverPreviews(t.closest('.hf-video-entry'));
           }
         }
       });
@@ -1828,24 +2051,106 @@
         : Boolean(resolved.resolvedVideo?.open);
       card.playerOpen = !currentlyOpen;
       markDirty();
+    } else if (act === 'player-pos-up' || act === 'player-pos-down') {
+      const card = pos.arr[pos.idx];
+      const resolved = resolveCard(card);
+      const total = resolved.paragraphs.length;
+      const hasPlayer = Boolean(resolved.resolvedPlay || resolved.resolvedVideo);
+      if (!hasPlayer) return;
+      const playerEndInFold = Number.isInteger(card.playerPos)
+        ? (card.playerPos >= total && (card.playerPos > (card.foldAfter || 0) || card.playerInFold !== false))
+        : Boolean(resolved.resolvedVideo);
+      const hasTrailing = Boolean(playerEndInFold || resolved.resolvedJump);
+      const canFold = total > 1 || (total >= 1 && hasTrailing);
+      const maxCut = hasTrailing ? total : Math.max(1, total - 1);
+      const foldCut = Number.isInteger(card.foldAfter) ? Math.min(Math.max(1, card.foldAfter), maxCut) : 0;
+      const foldable = canFold && foldCut > 0;
+      const placement = resolvePlayerPlacement(resolved, foldCut, foldable);
+      if (!placement) return;
+      const wasDrawerOpen = Boolean(cardEl.querySelector('.ce-tray-drawer:not([hidden]), .ce-video-drawer:not([hidden])'));
+      let nextPos = placement.pos;
+      let nextInFold = placement.inFold;
+      if (act === 'player-pos-up') {
+        if (foldable && placement.pos === foldCut && placement.inFold) {
+          nextInFold = false;
+        } else if (placement.pos > 0) {
+          nextPos = placement.pos - 1;
+          nextInFold = foldable && nextPos >= foldCut;
+        } else {
+          return;
+        }
+      } else {
+        if (foldable && placement.pos === foldCut && !placement.inFold) {
+          nextInFold = true;
+          state.openFolds[id] = true;
+        } else if (placement.pos < total) {
+          nextPos = placement.pos + 1;
+          nextInFold = foldable && nextPos > foldCut;
+        } else {
+          return;
+        }
+      }
+      card.playerPos = nextPos;
+      if (foldable && nextPos === foldCut) card.playerInFold = nextInFold;
+      else delete card.playerInFold;
+      if (foldable && !nextInFold && foldCut >= total && !resolved.resolvedJump) {
+        if (total > 1) card.foldAfter = total - 1;
+        else delete card.foldAfter;
+      }
+      markDirty();
+      if (wasDrawerOpen) {
+        const nextCard = [...document.querySelectorAll('#home-v02 .hf-card')].find(c => c.dataset.cardId === id);
+        const drawer = nextCard && nextCard.querySelector('.ce-tray-drawer, .ce-video-drawer');
+        const ol = drawer && drawer.querySelector('.ce-previews');
+        const hm = nextCard && nextCard.querySelector('.play-card .hm-list');
+        if (drawer && drawer.hidden) {
+          drawer.hidden = false;
+          if (ol && drawer.classList.contains('ce-tray-drawer')) ol.hidden = false;
+          if (hm) {
+            hm.setAttribute('aria-expanded', 'true');
+            hm.setAttribute('aria-label', drawer.classList.contains('ce-video-drawer') ? 'Hide video' : 'Hide the tracks');
+          }
+          syncCappedTracklists(nextCard);
+          syncPullerState(drawer);
+        }
+      }
     } else if (act === 'toggle-fold-cut') {
       const card = pos.arr[pos.idx];
       const resolved = resolveCard(card);
-      const hasTrailing = Boolean(resolved.resolvedVideo || resolved.resolvedJump);
-      const canFold = resolved.paragraphs.length > 1 || (resolved.paragraphs.length >= 1 && hasTrailing);
+      const total = resolved.paragraphs.length;
+      const hasPlayer = Boolean(resolved.resolvedPlay || resolved.resolvedVideo);
+      const playerEndInFold = hasPlayer && (Number.isInteger(card.playerPos)
+        ? (card.playerPos >= total && card.playerInFold !== false)
+        : Boolean(resolved.resolvedVideo));
+      const hasTrailing = Boolean(playerEndInFold || resolved.resolvedJump);
+      const canFold = total > 1 || (total >= 1 && hasTrailing);
       if (!canFold) return;
-      if (Number.isInteger(card.foldAfter) && card.foldAfter >= 1) delete card.foldAfter;
-      else card.foldAfter = 1;
+      if (Number.isInteger(card.foldAfter) && card.foldAfter >= 1) {
+        delete card.foldAfter;
+        delete card.playerInFold;
+      } else {
+        card.foldAfter = 1;
+      }
       markDirty();
     } else if (act === 'fold-cut-up' || act === 'fold-cut-down') {
       const card = pos.arr[pos.idx];
       const resolved = resolveCard(card);
-      const hasTrailing = Boolean(resolved.resolvedVideo || resolved.resolvedJump);
-      const maxCut = hasTrailing ? resolved.paragraphs.length : Math.max(1, resolved.paragraphs.length - 1);
+      const total = resolved.paragraphs.length;
+      const hasPlayer = Boolean(resolved.resolvedPlay || resolved.resolvedVideo);
+      const playerEndInFold = hasPlayer && (Number.isInteger(card.playerPos)
+        ? (card.playerPos >= total && (card.playerPos > (card.foldAfter || 0) || card.playerInFold !== false))
+        : Boolean(resolved.resolvedVideo));
+      const hasTrailing = Boolean(playerEndInFold || resolved.resolvedJump);
+      const maxCut = hasTrailing ? total : Math.max(1, total - 1);
       const cur = Number.isInteger(card.foldAfter) ? card.foldAfter : 1;
       const next = Math.min(maxCut, Math.max(1, cur + (act === 'fold-cut-down' ? 1 : -1)));
       if (next !== cur) {
         card.foldAfter = next;
+        if (Number.isInteger(card.playerPos) && card.playerPos === next) {
+          card.playerInFold = act === 'fold-cut-up' || (next >= total && !resolved.resolvedJump);
+        } else {
+          delete card.playerInFold;
+        }
         state.openFolds[id] = true;
         markDirty();
       }
