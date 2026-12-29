@@ -124,8 +124,14 @@
     foldOff: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>',
     menuOn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>',
     menuOff: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5"/><path d="M13 7h7"/><path d="M4 12h8"/><path d="M16 12h4"/><path d="M4 17h11"/><path d="m2 2 20 20"/></svg>',
+    pullerOn: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="4" rx="2"/><path d="M8 15v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2"/><path d="M10.5 17.2h3"/></svg>',
+    pullerOff: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-1"/><path d="M13 15H5a2 2 0 0 1-2-2V6"/><path d="M8 15v2a2 2 0 0 0 2 2h4a2 2 0 0 0 1.7-1"/><path d="m2 2 20 20"/></svg>',
     drawerOpen: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 10h18"/><path d="m9 15 3 2.5 3-2.5"/></svg>',
     drawerClosed: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 15h18"/><path d="m9 10 3-2.5 3 2.5"/></svg>',
+    notesOn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',
+    notesOff: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-1.4.6"/><path d="M4 8v12a2 2 0 0 0 2 2h12a2 2 0 0 0 1.4-.6"/><path d="M20 16V7l-5-5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m2 2 20 20"/></svg>',
+    mediaAudio: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+    mediaVideo: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10.5l6-3.5v10l-6-3.5z"/></svg>',
     closeX: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
     pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>',
     up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>',
@@ -361,14 +367,19 @@
         crumbsObs.observe(header, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
         window.addEventListener('scroll', schedulePrevSync, { passive: true });
         window.addEventListener('resize', schedulePrevSync, { passive: true });
-        window.addEventListener('hashchange', () => setTimeout(syncTopOffsets, 60));
+        window.addEventListener('hashchange', () => setTimeout(() => { syncTopOffsets(); if (currentRoute() === 'home') syncCappedTracklists(); }, 60));
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncCappedTracklists());
         syncTopOffsets();
       }
     }
     if (!pageObs && typeof MutationObserver === 'function') {
       const pages = document.querySelectorAll('#main > [data-page]');
       if (pages.length) {
-        pageObs = new MutationObserver(() => { renderAdminBar(); syncPrevRunwayOffset(); });
+        pageObs = new MutationObserver(() => {
+          renderAdminBar();
+          syncPrevRunwayOffset();
+          if (currentRoute() === 'home') requestAnimationFrame(() => syncCappedTracklists());
+        });
         pages.forEach(p => pageObs.observe(p, { attributes: true, attributeFilter: ['class'] }));
       }
     }
@@ -467,6 +478,13 @@
     return `<span class="tp-len">${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</span>`;
   }
 
+  function buildPlayerLinksHTML(target, off = ['gallery']) {
+    if (!target || !window.PTB_RB) return '';
+    const html = window.PTB_RB.html(target, state.previews, { part: 'links', off });
+    if (!html) return '';
+    return html.replace('<div class="rb-group">', '<div class="rb-group rb-notes"><div class="rb-also">Liner notes</div>');
+  }
+
   function resolveCard(card) {
     const found = card.ref ? findSiteEntry(card.ref) : null;
     const item = found?.item || null;
@@ -490,20 +508,32 @@
         const album = aid && state.previews?.albums?.[aid];
         const tracks = Array.isArray(album?.tracks) ? album.tracks : [];
         const hasTracks = Boolean(aid && tracks.length >= 2);
-        const releaseLinesHTML = hasTracks && window.PTB_RB
+        const audio = target.audio && target.audio.src ? target.audio : null;
+        const hasTray = Boolean(hasTracks || audio);
+        const maxTracks = hasTracks ? tracks.length : 0;
+        const rawCap = Number.isInteger(card.playerTracks) ? card.playerTracks : 0;
+        const trackCap = hasTracks && rawCap >= 1 && rawCap < maxTracks ? rawCap : 0;
+        const releaseLinesHTML = hasTray && window.PTB_RB
           ? window.PTB_RB.html(target, state.previews, { part: 'lines' })
           : '';
-        const releaseLinksHTML = hasTracks && window.PTB_RB
-          ? window.PTB_RB.html({ ...target, off: ['gallery', 'notes'] }, state.previews, { part: 'links' })
+        const releaseLinksHTML = hasTray
+          ? buildPlayerLinksHTML(target, audio && !hasTracks ? ['gallery', 'Work in Progress Music'] : ['gallery'])
           : '';
         play = {
           id: playRef,
-          entryId: hasTracks ? ('home-play-' + slugify(card.id || target.title || 'mix')) : playRef,
+          entryId: hasTray ? ('home-play-' + slugify(card.id || target.title || 'mix')) : playRef,
           albumId: aid,
+          audio,
           tracks,
           hasTracks,
+          hasTray,
+          maxTracks,
+          trackCap,
           open: typeof card.playerOpen === 'boolean' ? card.playerOpen : Boolean(target.tracklistOpen),
           menu: card.playerMenu !== false,
+          puller: card.playerPuller !== false,
+          notes: card.playerNotes === true,
+          hasReleaseLinks: Boolean(releaseLinksHTML),
           href: safeHref(target.href),
           title: (target.audio && target.audio.name) || target.title || title,
           artist: target.artist || '',
@@ -529,6 +559,7 @@
             dateLine = vEntry.released;
           }
         }
+        const vReleaseLinksHTML = buildPlayerLinksHTML(vEntry, ['gallery']);
         video = {
           entryId: 'home-video-' + slugify(card.id || vEntry.title || 'clip'),
           workId: card.video.ref || '',
@@ -544,6 +575,10 @@
           alt: card.video.alt || vMeta.alt || vEntry.title || title,
           open: typeof card.playerOpen === 'boolean' ? card.playerOpen : Boolean(card.video.open),
           menu: card.playerMenu !== false,
+          puller: card.playerPuller !== false,
+          notes: card.playerNotes === true,
+          hasReleaseLinks: Boolean(vReleaseLinksHTML),
+          releaseLinksHTML: vReleaseLinksHTML,
           lines: [dateLine, durLine].filter(Boolean),
         };
       }
@@ -560,38 +595,78 @@
     };
   }
 
-  function renderPlayerHTML(play) {
+  function renderPlayerHTML(play, isAdmin = false) {
     if (!play) return '';
     const art = play.art
       ? `<span class="hm-art"><img src="${escAttr(play.art)}" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>`
       : '';
-    if (!play.hasTracks) {
+    if (!play.hasTray) {
       return `<button type="button" class="home-mini" data-play-now="${escAttr(play.id)}" aria-label="Play ${escAttr(play.title)}">${art}<span class="hm-text"><span class="hm-title">${esc(play.title)}</span><span class="hm-artist">${esc(play.artist)}</span></span><span class="hm-pp">${SVG.play}</span></button>`;
     }
     const tpSvg = '<svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.7v14.6c0 1 1.1 1.6 1.9 1.1l11.4-7.3c.8-.5.8-1.7 0-2.2L9.1 3.6c-.8-.5-1.9.1-1.9 1.1z"/></svg><svg class="pz" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.6" y="4" width="4.6" height="16" rx="1.6"/><rect x="13.8" y="4" width="4.6" height="16" rx="1.6"/></svg>';
-    const tracksHTML = play.tracks.map((t, i) => {
-      const prev = safeHref(t.preview);
-      const artAttr = t.art ? ` data-art="${escAttr(t.art)}"` : '';
-      const trackNum = String(Number.isInteger(t.n) && t.n > 0 ? t.n : i + 1).padStart(2, '0');
-      return `<li${t.id ? ` data-id="${escAttr(t.id)}"` : ''}${artAttr}><span class="n">${trackNum}</span>${prev ? `<button type="button" class="tp" data-src="${escAttr(prev)}" aria-label="Play a preview of ${escAttr(t.name)}">${tpSvg}</button>` : '<span class="tp-gap"></span>'}<span class="tp-name">${esc(t.name)}${t.artist ? `<span class="tp-artist"> · ${esc(t.artist)}</span>` : ''}</span>${fmtTrackLen(t.ms)}</li>`;
-    }).join('');
     const hamSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    const isHosted = Boolean(play.audio && !play.hasTracks);
+    const hostedArtAttr = play.art ? ` data-art="${escAttr(play.art)}"` : '';
+    const tracksHTML = isHosted
+      ? `<li${hostedArtAttr}><span class="n">01</span><button type="button" class="tp" data-src="${escAttr(play.audio.src)}" aria-label="Play ${escAttr(play.audio.name || play.title)}">${tpSvg}</button><span class="tp-name">${esc(play.audio.name || play.title)}</span>${fmtTrackLen((play.audio.seconds || 0) * 1000)}</li>`
+      : play.tracks.map((t, i) => {
+          const prev = safeHref(t.preview);
+          const artAttr = t.art ? ` data-art="${escAttr(t.art)}"` : '';
+          const trackNum = String(Number.isInteger(t.n) && t.n > 0 ? t.n : i + 1).padStart(2, '0');
+          return `<li${t.id ? ` data-id="${escAttr(t.id)}"` : ''}${artAttr}><span class="n">${trackNum}</span>${prev ? `<button type="button" class="tp" data-src="${escAttr(prev)}" aria-label="Play a preview of ${escAttr(t.name)}">${tpSvg}</button>` : '<span class="tp-gap"></span>'}<span class="tp-name">${esc(t.name)}${t.artist ? `<span class="tp-artist"> · ${esc(t.artist)}</span>` : ''}</span>${fmtTrackLen(t.ms)}</li>`;
+        }).join('');
+    const listAttrs = isHosted
+      ? `data-audio="${escAttr(play.audio.src)}" data-name="${escAttr(play.audio.name || play.title)}"${play.audio.quality ? ` data-quality="${escAttr(play.audio.quality)}"` : ''} data-collapsed="1" data-whole="1"`
+      : `data-album="${escAttr(play.albumId)}" data-collapsed="1"`;
+    const capClass = play.trackCap > 0 ? ' hf-tracks-capped' : '';
+    const capAttrs = play.trackCap > 0 ? ` data-track-cap="${play.trackCap}" style="--hf-track-cap:${play.trackCap}"` : '';
+    const connectBtn = isHosted
+      ? ''
+      : '<button type="button" class="ce-connect"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span>Connect to Apple Music</span></button>';
+    let adminCapBar = '';
+    if (isAdmin && play.hasTracks && play.maxTracks >= 2) {
+      const opts = [`<option value=""${!play.trackCap ? ' selected' : ''}>All (${play.maxTracks} tracks)</option>`];
+      for (let n = 1; n < play.maxTracks; n++) {
+        opts.push(`<option value="${n}"${play.trackCap === n ? ' selected' : ''}>${n} ${n === 1 ? 'track' : 'tracks'}</option>`);
+      }
+      adminCapBar = `<div class="hf-track-cap-bar" role="group" aria-label="Visible tracks when player opens">
+        <span class="hf-track-cap-label">Visible tracks</span>
+        <span class="ptb-select-wrap hf-track-cap-wrap">
+          <select class="ptb-select hf-track-cap-select" data-act="set-player-tracks" aria-label="Visible tracks when player is open">${opts.join('')}</select>
+          ${SVG.selectChev}
+        </span>
+      </div>`;
+    }
+    const cueHidden = Boolean(cueState.get(play.entryId)?.hidden);
+    const pullerHTML = play.puller
+      ? `<div class="hf-drawer-puller" aria-hidden="true"></div><button type="button" class="hf-drawer-puller-hit" data-act="toggle-drawer-puller" aria-label="${play.open ? 'Close tracklist tray' : 'Open tracklist tray'}" aria-expanded="${play.open ? 'true' : 'false'}"></button>`
+      : '';
     return `<div class="credit-entry is-card hf-player-entry" id="${escAttr(play.entryId)}"${play.id ? ` data-share-work="${escAttr(play.id)}"` : ''}>
       <span class="ce-title sr-only">${esc(play.title)}</span>
-      <button type="button" class="play-card mix-card" data-play-now="${escAttr(play.entryId)}" data-album="${escAttr(play.albumId)}" aria-label="Play ${escAttr(play.title)}">
-        ${art}
-        <span class="hm-text"><span class="hm-title">${esc(play.title)}</span><span class="hm-artist">${esc(play.artist)}</span></span>
-        ${play.menu ? `<span class="hm-list" role="button" tabindex="0" aria-label="${play.open ? 'Hide the tracks' : 'Show the tracks'}" aria-expanded="${play.open ? 'true' : 'false'}">${hamSvg}</span>` : ''}
-        <span class="hm-pp">${SVG.play}</span>
-      </button>
-      <div class="ce-tl ce-tl-quiet ce-tray-drawer"${play.open ? '' : ' hidden'}>
-        <div class="ce-audio-tray">
-          <button type="button" class="ce-connect"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span>Connect to Apple Music</span></button>
-          <ol class="ce-tracks ce-previews tp-list" data-album="${escAttr(play.albumId)}" data-collapsed="1"${play.open ? ' data-open="1"' : ''}${play.open ? '' : ' hidden'}>${tracksHTML}</ol>
-          ${play.releaseLinesHTML ? `<div class="ce-release ce-release-tray">${play.releaseLinesHTML}</div>` : ''}
+      ${play.artist ? `<span class="ce-meta sr-only"><strong>${esc(play.artist)}</strong></span>` : ''}
+      ${isHosted && play.art ? `<span class="ce-cover sr-only" aria-hidden="true"><img src="${escAttr(play.art)}" alt=""></span>` : ''}
+      ${adminCapBar}
+      <div class="hf-player-shell${play.puller ? '' : ' is-puller-off'}${cueHidden ? ' is-cue-hidden' : ''}">
+        <button type="button" class="play-card mix-card" data-play-now="${escAttr(play.entryId)}"${!isHosted && play.albumId ? ` data-album="${escAttr(play.albumId)}"` : ''} aria-label="Play ${escAttr(play.title)}">
+          ${art}
+          <span class="hm-text"><span class="hm-title">${esc(play.title)}</span><span class="hm-artist">${esc(play.artist)}</span></span>
+          <span class="hf-play-ctrls">
+            <span class="hf-media-pill" title="Audio" aria-hidden="true">${SVG.mediaAudio}</span>
+            ${play.menu ? `<span class="hm-list" role="button" tabindex="0" aria-label="${play.open ? 'Hide the tracks' : 'Show the tracks'}" aria-expanded="${play.open ? 'true' : 'false'}">${hamSvg}</span>` : ''}
+            <span class="hm-pp">${SVG.play}</span>
+          </span>
+        </button>
+        <div class="ce-tl ce-tl-quiet ce-tray-drawer"${play.open ? '' : ' hidden'}>
+          <div class="ce-audio-tray">
+            ${connectBtn}
+            <ol class="ce-tracks ce-previews tp-list${capClass}" ${listAttrs}${capAttrs}${play.open ? ' data-open="1"' : ''}${play.open ? '' : ' hidden'}>${tracksHTML}</ol>
+            ${play.trackCap > 0 ? '<span class="hf-scroll-thumb" aria-hidden="true"></span>' : ''}
+            ${play.releaseLinesHTML ? `<div class="ce-release ce-release-tray">${play.releaseLinesHTML}</div>` : ''}
+          </div>
         </div>
-        ${play.releaseLinksHTML ? `<div class="ce-release ce-release-tl">${play.releaseLinksHTML}</div>` : (play.href ? `<p class="ce-tl-links"><a href="${escAttr(play.href)}" target="_blank" rel="noopener">Apple Music&nbsp;${SVG.arrowUpRight}</a></p>` : '')}
+        ${pullerHTML}
       </div>
+      ${play.notes && play.releaseLinksHTML ? `<div class="ce-release ce-release-tl">${play.releaseLinksHTML}</div>` : ''}
     </div>`;
   }
 
@@ -620,30 +695,41 @@
     const linesHTML = v.lines.length
       ? `<div class="ce-release ce-release-tray"><div class="rb-lines">${v.lines.map(l => `<div>${esc(l)}</div>`).join('')}</div></div>`
       : '';
+    const cueHidden = Boolean(cueState.get(v.entryId)?.hidden);
+    const pullerHTML = v.puller
+      ? `<div class="hf-drawer-puller" aria-hidden="true"></div><button type="button" class="hf-drawer-puller-hit" data-act="toggle-drawer-puller" aria-label="${v.open ? 'Close video tray' : 'Open video tray'}" aria-expanded="${v.open ? 'true' : 'false'}"></button>`
+      : '';
     return `<div class="hf-video-block">
       ${v.lead ? `<p class="hf-video-lead">${inlineMd(v.lead)}</p>` : ''}
       <div class="credit-entry is-card hf-video-entry" id="${escAttr(v.entryId)}"${v.workId ? ` data-share-work="${escAttr(v.workId)}"` : ''}>
         <span class="ce-title sr-only">${esc(v.title)}</span>
-        <button type="button" class="play-card mix-card is-video-card" data-play-now="${escAttr(v.entryId)}" aria-label="Play ${escAttr(v.title)}">
-          <span class="hm-art">${v.poster ? `<img src="${escAttr(v.poster)}" alt="" aria-hidden="true" loading="lazy" decoding="async">` : ''}</span>
-          <span class="hm-text"><span class="hm-title">${esc(v.title)}</span><span class="hm-artist">${esc(v.artist)}</span></span>
-          ${v.menu ? `<span class="hm-list" role="button" tabindex="0" aria-label="${v.open ? 'Hide video' : 'Show video'}" aria-expanded="${v.open ? 'true' : 'false'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>` : ''}
-          <span class="hm-pp">${SVG.play}</span>
-        </button>
-        <div class="ce-tl ce-tl-quiet ce-video-drawer"${v.open ? '' : ' hidden'}>
-          <div class="ce-video-tray">
-            <div class="ce-video-slot" style="--va:${escAttr(v.aspect)}">
-              ${v.poster ? `<img class="ce-video-poster" src="${escAttr(v.poster)}" alt="${escAttr(v.title)}" loading="lazy" decoding="async">` : ''}
-              <button type="button" class="ce-video-hit" data-play-now="${escAttr(v.entryId)}" aria-label="Play ${escAttr(v.title)}">
-                <span class="ce-video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.7v14.6c0 1 1.1 1.6 1.9 1.1l11.4-7.3c.8-.5.8-1.7 0-2.2L9.1 3.6c-.8-.5-1.9.1-1.9 1.1z"/></svg></span>
-              </button>
-              <a class="ce-video-open pic-link" href="${escAttr(v.src)}" data-pic="${escAttr(v.poster)}" data-motion="${escAttr(v.src)}" data-controls="1" data-caption="${escAttr(v.caption)}" data-alt="${escAttr(v.alt)}" aria-label="View ${escAttr(v.title)} full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-6.6 6.6M10 20H4v-6M4 20l6.6-6.6"/></svg></a>
-              <span class="ce-video-bar" aria-hidden="true"><i></i></span>
+        <div class="hf-player-shell${v.puller ? '' : ' is-puller-off'}${cueHidden ? ' is-cue-hidden' : ''}">
+          <button type="button" class="play-card mix-card is-video-card" data-play-now="${escAttr(v.entryId)}" aria-label="Play ${escAttr(v.title)}">
+            <span class="hm-art is-wide">${v.poster ? `<img src="${escAttr(v.poster)}" alt="" aria-hidden="true" loading="lazy" decoding="async">` : ''}</span>
+            <span class="hm-text"><span class="hm-title">${esc(v.title)}</span><span class="hm-artist">${esc(v.artist)}</span></span>
+            <span class="hf-play-ctrls">
+              <span class="hf-media-pill" title="Video" aria-hidden="true">${SVG.mediaVideo}</span>
+              ${v.menu ? `<span class="hm-list" role="button" tabindex="0" aria-label="${v.open ? 'Hide video' : 'Show video'}" aria-expanded="${v.open ? 'true' : 'false'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>` : ''}
+              <span class="hm-pp">${SVG.play}</span>
+            </span>
+          </button>
+          <div class="ce-tl ce-tl-quiet ce-video-drawer"${v.open ? '' : ' hidden'}>
+            <div class="ce-video-tray">
+              <div class="ce-video-slot" style="--va:${escAttr(v.aspect)}">
+                ${v.poster ? `<img class="ce-video-poster" src="${escAttr(v.poster)}" alt="${escAttr(v.title)}" loading="lazy" decoding="async">` : ''}
+                <button type="button" class="ce-video-hit" data-play-now="${escAttr(v.entryId)}" aria-label="Play ${escAttr(v.title)}">
+                  <span class="ce-video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4.7v14.6c0 1 1.1 1.6 1.9 1.1l11.4-7.3c.8-.5.8-1.7 0-2.2L9.1 3.6c-.8-.5-1.9.1-1.9 1.1z"/></svg></span>
+                </button>
+                <a class="ce-video-open pic-link" href="${escAttr(v.src)}" data-pic="${escAttr(v.poster)}" data-motion="${escAttr(v.src)}" data-controls="1" data-caption="${escAttr(v.caption)}" data-alt="${escAttr(v.alt)}" aria-label="View ${escAttr(v.title)} full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-6.6 6.6M10 20H4v-6M4 20l6.6-6.6"/></svg></a>
+                <span class="ce-video-bar" aria-hidden="true"><i></i></span>
+              </div>
+              ${linesHTML}
             </div>
-            ${linesHTML}
+            <ol class="ce-tracks ce-previews tp-list" data-video="${escAttr(v.src)}" data-name="${escAttr(v.name)}"${v.poster ? ` data-poster="${escAttr(v.poster)}"` : ''} data-aspect="${escAttr(v.aspect)}"${v.quality ? ` data-quality="${escAttr(v.quality)}"` : ''} data-collapsed="1" data-whole="1" hidden><li><span class="n">01</span><button type="button" class="tp" data-src="${escAttr(v.src)}" aria-label="Play a preview of ${escAttr(v.name)}">${tpSvg}</button><span class="tp-name">${esc(v.name)}${v.artist ? `<span class="tp-artist"> · ${esc(v.artist)}</span>` : ''}</span></li></ol>
           </div>
-          <ol class="ce-tracks ce-previews tp-list" data-video="${escAttr(v.src)}" data-name="${escAttr(v.name)}"${v.poster ? ` data-poster="${escAttr(v.poster)}"` : ''} data-aspect="${escAttr(v.aspect)}"${v.quality ? ` data-quality="${escAttr(v.quality)}"` : ''} data-collapsed="1" data-whole="1" hidden><li><span class="n">01</span><button type="button" class="tp" data-src="${escAttr(v.src)}" aria-label="Play a preview of ${escAttr(v.name)}">${tpSvg}</button><span class="tp-name">${esc(v.name)}${v.artist ? `<span class="tp-artist"> · ${esc(v.artist)}</span>` : ''}</span></li></ol>
+          ${pullerHTML}
         </div>
+        ${v.notes && v.releaseLinksHTML ? `<div class="ce-release ce-release-tl">${v.releaseLinksHTML}</div>` : ''}
       </div>
     </div>`;
   }
@@ -741,15 +827,24 @@
 
     const isHidden = Boolean(c.hidden);
     const eyeLabel = isHidden ? 'Show on public homepage' : 'Hide from public homepage';
-    const hasDrawer = Boolean(c.resolvedPlay?.hasTracks || c.resolvedVideo);
-    const drawerOpen = c.resolvedPlay?.hasTracks ? Boolean(c.resolvedPlay.open) : Boolean(c.resolvedVideo?.open);
-    const drawerMenu = c.resolvedPlay?.hasTracks ? Boolean(c.resolvedPlay.menu) : Boolean(c.resolvedVideo?.menu);
+    const hasDrawer = Boolean(c.resolvedPlay?.hasTray || c.resolvedVideo);
+    const drawerOpen = c.resolvedPlay?.hasTray ? Boolean(c.resolvedPlay.open) : Boolean(c.resolvedVideo?.open);
+    const drawerMenu = c.resolvedPlay?.hasTray ? Boolean(c.resolvedPlay.menu) : Boolean(c.resolvedVideo?.menu);
+    const drawerPuller = c.resolvedPlay?.hasTray ? Boolean(c.resolvedPlay.puller) : Boolean(c.resolvedVideo?.puller);
+    const hasNotes = Boolean(c.resolvedPlay?.hasReleaseLinks || c.resolvedVideo?.hasReleaseLinks);
+    const drawerNotes = c.resolvedPlay?.hasTray ? Boolean(c.resolvedPlay.notes) : Boolean(c.resolvedVideo?.notes);
     const menuLabel = drawerMenu
       ? 'Hamburger button is shown (click to hide hamburger)'
       : 'Hamburger button is hidden (click to show hamburger)';
+    const pullerLabel = drawerPuller
+      ? 'Drawer puller is on (click to hide puller)'
+      : 'Drawer puller is off (click to show puller)';
     const drawerLabel = drawerOpen
       ? 'Player drawer opens on load (click to start closed)'
       : 'Player drawer starts closed on load (click to open on load)';
+    const notesLabel = drawerNotes
+      ? 'Liner notes & Also on links are shown (click to hide)'
+      : 'Liner notes & Also on links are hidden (click to show)';
     const cid = anchorId || '';
     const shareId = cid ? ` id="${escAttr(cid)}"` : '';
     const adminFoldBar = foldable && isAdmin
@@ -769,7 +864,9 @@
           <span class="hf-grip" title="${isMobileOrder ? 'Drag to reorder for mobile' : 'Drag to reorder or move between columns'}" aria-hidden="true">${SVG.grip}</span>
           <button type="button" class="hf-ctrl-btn" data-act="toggle-hidden" aria-pressed="${String(isHidden)}" title="${escAttr(eyeLabel)}" aria-label="${escAttr(eyeLabel)}">${isHidden ? SVG.eyeOff : SVG.eye}</button>
           ${hasDrawer ? `<button type="button" class="hf-ctrl-btn" data-act="toggle-player-menu" aria-pressed="${String(drawerMenu)}" title="${escAttr(menuLabel)}" aria-label="${escAttr(menuLabel)}">${drawerMenu ? SVG.menuOn : SVG.menuOff}</button>` : ''}
+          ${hasDrawer ? `<button type="button" class="hf-ctrl-btn" data-act="toggle-player-puller" aria-pressed="${String(drawerPuller)}" title="${escAttr(pullerLabel)}" aria-label="${escAttr(pullerLabel)}">${drawerPuller ? SVG.pullerOn : SVG.pullerOff}</button>` : ''}
           ${hasDrawer ? `<button type="button" class="hf-ctrl-btn" data-act="toggle-player-open" aria-pressed="${String(drawerOpen)}" title="${escAttr(drawerLabel)}" aria-label="${escAttr(drawerLabel)}">${drawerOpen ? SVG.drawerOpen : SVG.drawerClosed}</button>` : ''}
+          ${hasNotes ? `<button type="button" class="hf-ctrl-btn" data-act="toggle-player-notes" aria-pressed="${String(drawerNotes)}" title="${escAttr(notesLabel)}" aria-label="${escAttr(notesLabel)}">${drawerNotes ? SVG.notesOn : SVG.notesOff}</button>` : ''}
           ${canFold ? `<button type="button" class="hf-ctrl-btn" data-act="toggle-fold-cut" aria-pressed="${String(foldable)}" title="${escAttr(foldBtnLabel)}" aria-label="${escAttr(foldBtnLabel)}">${foldable ? SVG.foldOn : SVG.foldOff}</button>` : ''}
           <button type="button" class="hf-ctrl-btn" data-act="fold-toggle" aria-pressed="${String(!isBehind)}" title="${escAttr(pinLabel)}" aria-label="${escAttr(pinLabel)}">${SVG.pin}</button>
           ${isMobileOrder ? '' : `<button type="button" class="hf-ctrl-btn" data-act="swap-col" title="${escAttr(moveColLabel)}" aria-label="${escAttr(moveColLabel)}">${moveColIcon}</button>`}
@@ -780,10 +877,10 @@
       ${isLatestWriting ? renderLatestWritingHTML(c) : `
       ${c.resolvedTitle ? `<h2 class="hf-title">${esc(c.resolvedTitle)}</h2>` : ''}
       ${c.resolvedMeta ? `<div class="hf-meta">${inlineMd(c.resolvedMeta)}</div>` : ''}
-      ${!c.playAfterProse ? renderPlayerHTML(c.resolvedPlay) : ''}
+      ${!c.playAfterProse ? renderPlayerHTML(c.resolvedPlay, isAdmin) : ''}
       ${c.image ? renderArtPhotoHTML(c) : ''}
       <div class="hf-prose">${leadParas.map(p => `<p>${inlineMd(p)}</p>`).join('')}${!foldable ? jumpHTML + videoHTML : ''}</div>
-      ${c.playAfterProse ? renderPlayerHTML(c.resolvedPlay) : ''}
+      ${c.playAfterProse ? renderPlayerHTML(c.resolvedPlay, isAdmin) : ''}
       ${foldable ? (isAdmin ? `${adminFoldBar}<div class="hf-prose hf-prose-rest hf-prose-rest-admin"${isOpen ? '' : ' hidden'}>${restParas.map(p => `<p>${inlineMd(p)}</p>`).join('')}${jumpHTML}${videoHTML}</div>` : `<button type="button" class="hf-fold-btn" data-act="story-fold" aria-expanded="${String(isOpen)}"><span class="hf-fold-tri" aria-hidden="true">▸</span><span>${isOpen ? 'Collapse story' : 'Expand full story'}</span></button><div class="hf-prose hf-prose-rest"${isOpen ? '' : ' hidden'}>${restParas.map(p => `<p>${inlineMd(p)}</p>`).join('')}${jumpHTML}${videoHTML}</div><button type="button" class="hf-fold-btn hf-fold-btn-end" data-act="story-fold" aria-expanded="${String(isOpen)}"${isOpen ? '' : ' hidden'}><span class="hf-fold-tri" aria-hidden="true">▸</span><span>Collapse story</span></button>`) : ''}
       `}
       ${renderLinksHTML(c.links)}
@@ -989,6 +1086,130 @@
         if (hit) openContainingDetails(hit);
       }
     }
+    if (window.PTB && typeof window.PTB.paintPlayButtons === 'function') {
+      window.PTB.paintPlayButtons();
+    }
+    syncCappedTracklists(v02);
+    syncPlayerCues(v02);
+  }
+
+  const CUE_RETURN_MS = 15000;
+  const cueState = new Map();
+  let playerCueObs = null;
+
+  function syncCardCueFromButton(btn) {
+    if (!btn || !btn.matches('.play-card[data-play-now]')) return;
+    const entry = btn.closest('.credit-entry[id]');
+    const shell = btn.closest('.hf-player-shell');
+    if (!entry || !shell) return;
+    const entryId = entry.id;
+    let st = cueState.get(entryId);
+    if (!st) {
+      st = { timer: 0, hidden: false, wasPlaying: false };
+      cueState.set(entryId, st);
+    }
+    const playing = btn.classList.contains('is-playing');
+    if (playing) {
+      if (st.timer) {
+        clearTimeout(st.timer);
+        st.timer = 0;
+      }
+      st.hidden = true;
+      st.wasPlaying = true;
+      shell.classList.add('is-cue-hidden');
+    } else if (st.wasPlaying) {
+      st.wasPlaying = false;
+      if (st.timer) clearTimeout(st.timer);
+      st.timer = setTimeout(() => {
+        st.timer = 0;
+        st.hidden = false;
+        const liveShell = document.getElementById(entryId)?.querySelector('.hf-player-shell');
+        if (liveShell) liveShell.classList.remove('is-cue-hidden');
+      }, CUE_RETURN_MS);
+    } else {
+      shell.classList.toggle('is-cue-hidden', Boolean(st.hidden));
+    }
+  }
+
+  function syncPullerState(drawer) {
+    if (!drawer) return;
+    const shell = drawer.closest('.hf-player-shell');
+    if (!shell) return;
+    const hit = shell.querySelector('.hf-drawer-puller-hit');
+    if (!hit) return;
+    const open = !drawer.hidden;
+    const isVideo = drawer.classList.contains('ce-video-drawer');
+    hit.setAttribute('aria-expanded', String(open));
+    hit.setAttribute('aria-label', isVideo ? (open ? 'Close video tray' : 'Open video tray') : (open ? 'Close tracklist tray' : 'Open tracklist tray'));
+  }
+
+  function syncPlayerCues(v02) {
+    if (!v02) return;
+    v02.querySelectorAll('.hf-player-shell .play-card[data-play-now]').forEach(syncCardCueFromButton);
+    v02.querySelectorAll('.hf-player-shell .ce-tray-drawer, .hf-player-shell .ce-video-drawer').forEach(syncPullerState);
+    if (!playerCueObs && typeof MutationObserver === 'function') {
+      playerCueObs = new MutationObserver(records => {
+        for (const r of records) {
+          const t = r.target;
+          if (!t || t.nodeType !== 1) continue;
+          if (r.attributeName === 'class' && t.matches('.play-card[data-play-now]')) {
+            syncCardCueFromButton(t);
+          } else if (r.attributeName === 'hidden' && t.matches('.ce-tray-drawer, .ce-video-drawer')) {
+            syncPullerState(t);
+          }
+        }
+      });
+      playerCueObs.observe(v02, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+    }
+  }
+
+  function bindTrackScrollThumb(ol) {
+    if (!ol || ol.dataset.hfScrollBound) return;
+    ol.dataset.hfScrollBound = '1';
+    let hideTimer = 0;
+    const paintThumb = show => {
+      const thumb = ol.parentElement && ol.parentElement.querySelector('.hf-scroll-thumb');
+      if (!thumb) return;
+      const clientH = ol.clientHeight;
+      const scrollH = ol.scrollHeight;
+      if (scrollH <= clientH + 1) {
+        thumb.classList.remove('is-scrolling');
+        return;
+      }
+      const thumbH = Math.max(24, Math.round((clientH / scrollH) * clientH));
+      const maxScroll = Math.max(1, scrollH - clientH);
+      const thumbTop = ol.offsetTop + Math.round((ol.scrollTop / maxScroll) * (clientH - thumbH));
+      thumb.style.height = thumbH + 'px';
+      thumb.style.top = thumbTop + 'px';
+      if (show) {
+        thumb.classList.add('is-scrolling');
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          hideTimer = 0;
+          thumb.classList.remove('is-scrolling');
+        }, 700);
+      }
+    };
+    ol.addEventListener('scroll', () => paintThumb(true), { passive: true });
+  }
+
+  function syncCappedTracklists(scope) {
+    const root = scope || document.getElementById('home-v02');
+    if (!root) return;
+    root.querySelectorAll('ol.hf-tracks-capped[data-track-cap]').forEach(ol => {
+      bindTrackScrollThumb(ol);
+      if (ol.hidden || !ol.offsetParent) return;
+      const cap = parseInt(ol.dataset.trackCap, 10);
+      const items = ol.children;
+      if (!Number.isInteger(cap) || cap < 1 || items.length <= cap) {
+        ol.style.maxHeight = '';
+        return;
+      }
+      const firstRect = items[0].getBoundingClientRect();
+      const lastRect = items[cap - 1].getBoundingClientRect();
+      const exactH = Math.ceil(lastRect.bottom - firstRect.top);
+      if (exactH > 0) ol.style.maxHeight = exactH + 'px';
+    });
   }
 
   function setMoreExpanded(open) {
@@ -1391,8 +1612,56 @@
     if (verSel) {
       const route = verSel.dataset.route || currentRoute();
       setPageVersion(route, verSel.value);
+      return;
+    }
+    const capSel = e.target.closest('#home-v02 [data-act="set-player-tracks"]');
+    if (capSel && state.adminMode) {
+      const cardEl = capSel.closest('.hf-card');
+      if (!cardEl) return;
+      const id = cardEl.dataset.cardId;
+      const pos = findCardPos(id);
+      if (!pos) return;
+      const wasOpen = Boolean(cardEl.querySelector('.ce-tray-drawer:not([hidden])'));
+      const card = pos.arr[pos.idx];
+      const resolved = resolveCard(card);
+      const maxTracks = resolved.resolvedPlay?.maxTracks || 0;
+      const val = parseInt(capSel.value, 10);
+      if (Number.isInteger(val) && val >= 1 && val < maxTracks) card.playerTracks = val;
+      else delete card.playerTracks;
+      markDirty();
+      if (wasOpen) {
+        const nextCard = [...document.querySelectorAll('#home-v02 .hf-card')].find(c => c.dataset.cardId === id);
+        const drawer = nextCard && nextCard.querySelector('.ce-tray-drawer');
+        const ol = drawer && drawer.querySelector('.ce-previews');
+        const hm = nextCard && nextCard.querySelector('.play-card .hm-list');
+        if (drawer && ol && drawer.hidden) {
+          drawer.hidden = false;
+          ol.hidden = false;
+          if (hm) {
+            hm.setAttribute('aria-expanded', 'true');
+            hm.setAttribute('aria-label', 'Hide the tracks');
+          }
+          syncCappedTracklists(nextCard);
+        }
+      }
     }
   });
+
+  // Measure capped tracklist height right after Aptik opens a tray via .hm-list
+  document.addEventListener('click', e => {
+    const hm = e.target.closest('#home-v02 .hf-player-entry .play-card .hm-list');
+    if (!hm) return;
+    const entry = hm.closest('.hf-player-entry');
+    requestAnimationFrame(() => syncCappedTracklists(entry));
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const hm = e.target.closest && e.target.closest('#home-v02 .hf-player-entry .play-card .hm-list');
+    if (!hm) return;
+    const entry = hm.closest('.hf-player-entry');
+    requestAnimationFrame(() => syncCappedTracklists(entry));
+  }, true);
+  window.addEventListener('resize', () => syncCappedTracklists(), { passive: true });
 
   // Record origin before any internal content link navigates (capture phase runs before index.html jump handler)
   document.addEventListener('click', e => {
@@ -1479,6 +1748,37 @@
       setMoreExpanded(!state.expanded);
       return;
     }
+    if (act === 'toggle-drawer-puller') {
+      e.stopPropagation();
+      const shell = actEl.closest('.hf-player-shell');
+      const wrap = shell && shell.querySelector('.ce-tray-drawer, .ce-video-drawer');
+      if (!wrap) return;
+      const hm = shell.querySelector('.play-card .hm-list');
+      if (wrap.classList.contains('ce-video-drawer')) {
+        const open = wrap.hidden;
+        wrap.hidden = !open;
+        if (hm) {
+          hm.setAttribute('aria-expanded', String(open));
+          hm.setAttribute('aria-label', open ? 'Hide video' : 'Show video');
+        }
+      } else {
+        const ol = wrap.querySelector('.ce-previews');
+        if (!ol) return;
+        const open = ol.hidden;
+        wrap.hidden = !open;
+        ol.hidden = !open;
+        if (hm) {
+          hm.setAttribute('aria-expanded', String(open));
+          hm.setAttribute('aria-label', open ? 'Hide the tracks' : 'Show the tracks');
+        }
+        if (open) {
+          const entry = shell.closest('.hf-player-entry');
+          requestAnimationFrame(() => syncCappedTracklists(entry));
+        }
+      }
+      syncPullerState(wrap);
+      return;
+    }
     const cardEl = actEl.closest('.hf-card');
     if (!cardEl) return;
     const id = cardEl.dataset.cardId;
@@ -1497,17 +1797,33 @@
     } else if (act === 'toggle-player-menu') {
       const card = pos.arr[pos.idx];
       const resolved = resolveCard(card);
-      const hasDrawer = Boolean(resolved.resolvedPlay?.hasTracks || resolved.resolvedVideo);
+      const hasDrawer = Boolean(resolved.resolvedPlay?.hasTray || resolved.resolvedVideo);
       if (!hasDrawer) return;
       if (card.playerMenu === false) delete card.playerMenu;
       else card.playerMenu = false;
       markDirty();
+    } else if (act === 'toggle-player-puller') {
+      const card = pos.arr[pos.idx];
+      const resolved = resolveCard(card);
+      const hasDrawer = Boolean(resolved.resolvedPlay?.hasTray || resolved.resolvedVideo);
+      if (!hasDrawer) return;
+      if (card.playerPuller === false) delete card.playerPuller;
+      else card.playerPuller = false;
+      markDirty();
+    } else if (act === 'toggle-player-notes') {
+      const card = pos.arr[pos.idx];
+      const resolved = resolveCard(card);
+      const hasNotes = Boolean(resolved.resolvedPlay?.hasReleaseLinks || resolved.resolvedVideo?.hasReleaseLinks);
+      if (!hasNotes) return;
+      if (card.playerNotes === true) delete card.playerNotes;
+      else card.playerNotes = true;
+      markDirty();
     } else if (act === 'toggle-player-open') {
       const card = pos.arr[pos.idx];
       const resolved = resolveCard(card);
-      const hasDrawer = Boolean(resolved.resolvedPlay?.hasTracks || resolved.resolvedVideo);
+      const hasDrawer = Boolean(resolved.resolvedPlay?.hasTray || resolved.resolvedVideo);
       if (!hasDrawer) return;
-      const currentlyOpen = resolved.resolvedPlay?.hasTracks
+      const currentlyOpen = resolved.resolvedPlay?.hasTray
         ? Boolean(resolved.resolvedPlay.open)
         : Boolean(resolved.resolvedVideo?.open);
       card.playerOpen = !currentlyOpen;

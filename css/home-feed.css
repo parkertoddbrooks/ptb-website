@@ -490,12 +490,16 @@ html.has-prev-offset .ptb-back-pill {
   color: var(--fg-heading);
 }
 .hf-ctrl-btn[data-act="toggle-player-menu"][aria-pressed="true"],
-.hf-ctrl-btn[data-act="toggle-player-open"][aria-pressed="true"] {
+.hf-ctrl-btn[data-act="toggle-player-puller"][aria-pressed="true"],
+.hf-ctrl-btn[data-act="toggle-player-open"][aria-pressed="true"],
+.hf-ctrl-btn[data-act="toggle-player-notes"][aria-pressed="true"] {
   background: rgba(0, 0, 0, 0.08);
   color: var(--fg-heading);
 }
 .hf-ctrl-btn[data-act="toggle-player-menu"][aria-pressed="true"] svg,
-.hf-ctrl-btn[data-act="toggle-player-open"][aria-pressed="true"] svg {
+.hf-ctrl-btn[data-act="toggle-player-puller"][aria-pressed="true"] svg,
+.hf-ctrl-btn[data-act="toggle-player-open"][aria-pressed="true"] svg,
+.hf-ctrl-btn[data-act="toggle-player-notes"][aria-pressed="true"] svg {
   fill: none;
 }
 .hf-fold-cut-bar {
@@ -637,6 +641,229 @@ html.has-prev-offset .ptb-back-pill {
 .credit-entry.hf-player-entry .play-card + .ce-tray-drawer {
   margin-top: 0;
   max-width: none;
+}
+.hf-player-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.hf-player-shell > .play-card,
+.hf-player-shell > .ce-tray-drawer,
+.hf-player-shell > .ce-video-drawer {
+  position: relative;
+  z-index: 2;
+}
+.hf-player-shell:has(> .ce-tray-drawer[hidden]) + .ce-release-tl,
+.hf-player-shell:has(> .ce-video-drawer[hidden]) + .ce-release-tl,
+.hf-player-shell:has(> .ce-tray-drawer[hidden]) + .ce-tl-links {
+  display: none;
+}
+.hf-player-shell + .ce-release-tl {
+  margin-top: 14px;
+}
+.hf-player-shell + .ce-release-tl > .rb-group:first-child > .rb-also:first-child {
+  margin-top: 0;
+}
+
+/* 16:9 widescreen thumbnail on video cards (matching audio 48px height) */
+.hf-video-entry .play-card .hm-art.is-wide {
+  position: relative;
+  width: 84px;
+  height: 48px;
+  border-radius: 7px;
+}
+.hf-video-entry .play-card .hm-art.is-wide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+/* Compact right controls + icon-only media pill (slow fade-out on play, 15s idle return) */
+.hf-play-ctrls {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.credit-entry .play-card .hf-media-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 17px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.055);
+  color: #929297;
+  margin-right: 2px;
+  overflow: hidden;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    width 500ms cubic-bezier(0.4, 0, 0.2, 1),
+    margin-right 500ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 1200ms cubic-bezier(0.22, 0.61, 0.36, 1) 250ms,
+    transform 1200ms cubic-bezier(0.22, 0.61, 0.36, 1) 250ms;
+}
+.credit-entry .play-card .hf-media-pill svg {
+  width: 9.5px;
+  height: 9.5px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+.hf-player-shell.is-cue-hidden .play-card .hf-media-pill {
+  opacity: 0;
+  transform: scale(0.86);
+  width: 0;
+  margin-right: 0;
+  pointer-events: none;
+  transition:
+    opacity 1200ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 1200ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    width 700ms cubic-bezier(0.4, 0, 0.2, 1) 550ms,
+    margin-right 700ms cubic-bezier(0.4, 0, 0.2, 1) 550ms;
+}
+
+/* Centered tactile drawer puller (z-index: 1 tucked 4px behind card/tray -> zero seam) */
+.hf-drawer-puller {
+  position: relative;
+  z-index: 1;
+  width: 78px;
+  height: 10px;
+  margin: -4px auto 0;
+  background: #e7e7e7;
+  border: 0.5px solid rgba(0, 0, 0, 0.1);
+  border-top: 0;
+  border-radius: 0 0 9px 9px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2px;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition:
+    opacity 260ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 160ms ease;
+}
+.hf-drawer-puller::after {
+  content: "";
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.22);
+  transition: background 160ms ease;
+}
+.hf-drawer-puller-hit {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  width: 106px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: none) and (pointer: coarse) {
+  .hf-drawer-puller {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .hf-drawer-puller-hit {
+    pointer-events: auto;
+  }
+}
+/* Desktop rollover ONLY (:hover and :has(:focus-visible), NEVER :focus-within) */
+.hf-player-shell:hover .hf-drawer-puller,
+.hf-player-shell:has(:focus-visible) .hf-drawer-puller {
+  opacity: 1;
+  transform: translateY(0);
+}
+.hf-player-shell:hover .hf-drawer-puller-hit,
+.hf-player-shell:has(:focus-visible) .hf-drawer-puller-hit {
+  pointer-events: auto;
+}
+.hf-player-shell:not(:has(> .ce-tray-drawer:not([hidden]), > .ce-video-drawer:not([hidden]))):has(.hf-drawer-puller-hit:hover) .hf-drawer-puller {
+  transform: translateY(1.5px);
+  background: #dfdfdf;
+}
+.hf-player-shell:has(> .ce-tray-drawer:not([hidden]), > .ce-video-drawer:not([hidden])):has(.hf-drawer-puller-hit:hover) .hf-drawer-puller {
+  transform: translateY(-1px);
+  background: #dfdfdf;
+}
+.hf-player-shell:has(.hf-drawer-puller-hit:hover) .hf-drawer-puller::after {
+  background: rgba(0, 0, 0, 0.44);
+}
+.hf-player-shell.is-puller-off .hf-drawer-puller,
+.hf-player-shell.is-puller-off .hf-drawer-puller-hit {
+  display: none !important;
+}
+.hf-track-cap-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 4px 6px 4px 10px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.025);
+  font-family: var(--font-mono);
+  font-size: calc(10.5px * var(--ts));
+  letter-spacing: 0.05em;
+  color: var(--fg-muted);
+}
+.hf-track-cap-label {
+  white-space: nowrap;
+}
+.hf-track-cap-wrap .hf-track-cap-select {
+  padding: 3px 22px 3px 9px;
+  font-size: calc(10.5px * var(--ts));
+}
+.hf-player-entry .ce-audio-tray .ce-tracks.hf-tracks-capped {
+  max-height: calc(var(--hf-track-cap, 3) * 44px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hf-player-entry .ce-audio-tray .ce-tracks.hf-tracks-capped::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.hf-scroll-thumb {
+  position: absolute;
+  right: 2px;
+  top: 8px;
+  width: 4px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  z-index: 2;
+}
+.hf-scroll-thumb.is-scrolling {
+  opacity: 1;
+  transition: opacity 80ms ease;
 }
 .hf-video-entry .play-card {
   margin-top: 0;
