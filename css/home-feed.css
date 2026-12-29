@@ -562,7 +562,7 @@ html.has-prev-offset .ptb-back-pill {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(21px, 3.4vw, 31px);
+  font-size: calc(31px * var(--ts));
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--fg-heading);
@@ -1178,7 +1178,7 @@ html.has-prev-offset .ptb-back-pill {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(19px, 2.3vw, 22px);
+  font-size: calc(22px * var(--ts));
   line-height: 1.18;
   letter-spacing: -0.015em;
   color: var(--fg-heading);
