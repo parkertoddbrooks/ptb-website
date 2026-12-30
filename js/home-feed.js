@@ -674,7 +674,7 @@
       ? `data-audio="${escAttr(play.audio.src)}" data-name="${escAttr(play.audio.name || play.title)}"${play.audio.quality ? ` data-quality="${escAttr(play.audio.quality)}"` : ''} data-collapsed="1" data-whole="1"`
       : `data-album="${escAttr(play.albumId)}" data-collapsed="1"`;
     const capClass = play.trackCap > 0 ? ' hf-tracks-capped' : '';
-    const capAttrs = play.trackCap > 0 ? ` data-track-cap="${play.trackCap}" style="--hf-track-cap:${play.trackCap}"` : '';
+    const capAttrs = play.trackCap > 0 ? ` data-hf-track-cap="${play.trackCap}" style="--hf-track-cap:${play.trackCap}"` : '';
     const connectBtn = isHosted
       ? ''
       : '<button type="button" class="ce-connect"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span>Connect to Apple Music</span></button>';
@@ -714,19 +714,30 @@
     if (!card.image) return '';
     const img = card.image;
     const series = card.galleryRef ? findSiteEntry(card.galleryRef)?.item : null;
-    const shots = (series && series.gallery) || [];
+    const shots = (Array.isArray(card.gallery) && card.gallery.length)
+      ? card.gallery
+      : ((series && series.gallery) || []);
+    const seriesTitle = (series && (series.title || series.name)) || card.resolvedTitle || 'Gallery';
     const galName = 'home-v02-' + slugify(card.id || 'art');
-    const badge = window.PTB && typeof window.PTB.galleryBadge === 'function' ? window.PTB.galleryBadge() : '';
-    const mainHref = shots.length ? shots[0].src : (card.links?.[0] ? jumpHref(card.links[0]) : '#works');
+    const badge = shots.length && window.PTB && typeof window.PTB.galleryBadge === 'function' ? window.PTB.galleryBadge() : '';
+    const firstLink = card.links?.[0];
+    const extHref = firstLink?.page ? '' : safeHref(firstLink?.href);
+    const fallbackHref = firstLink?.page ? jumpHref(firstLink) : (extHref || '#works');
+    const mainHref = shots.length ? shots[0].src : fallbackHref;
     const mainAttrs = shots.length
       ? `class="hf-photo pic-link" href="${escAttr(mainHref)}" data-gallery-start="${escAttr(galName)}"`
-      : `class="hf-photo" href="${escAttr(mainHref)}"${card.links?.[0]?.section ? ` data-jump="${escAttr(card.links[0].section)}"` : ''}`;
+      : (firstLink?.page
+        ? `class="hf-photo" href="${escAttr(mainHref)}"${firstLink.section ? ` data-jump="${escAttr(firstLink.section)}"` : ''}`
+        : `class="hf-photo" href="${escAttr(mainHref)}"${extHref ? ' target="_blank" rel="noopener"' : ''}`);
     const hiddenShots = shots.length
-      ? `<div class="home-art-shots" hidden>${shots.map((g, k) => `<a class="pic-link" href="${escAttr(g.src)}" data-pic="${escAttr(g.src)}" data-gallery="${escAttr(galName)}" data-index="${k}" data-caption="${escAttr(g.caption || series.title)}"${g.note ? ` data-note="${escAttr(g.note)}"` : ''} data-alt="${escAttr(g.alt || series.title)}"></a>`).join('')}</div>`
+      ? `<div class="home-art-shots" hidden>${shots.map((g, k) => `<a class="pic-link" href="${escAttr(g.src)}" data-pic="${escAttr(g.src)}" data-gallery="${escAttr(galName)}" data-index="${k}" data-caption="${escAttr(g.caption || seriesTitle)}"${g.note ? ` data-note="${escAttr(g.note)}"` : ''} data-alt="${escAttr(g.alt || seriesTitle)}"></a>`).join('')}</div>`
       : '';
     const imgW = Math.max(1, parseInt(img.width, 10) || 600);
     const imgH = Math.max(1, parseInt(img.height, 10) || 450);
-    return `<a ${mainAttrs} aria-label="Open the gallery: ${escAttr(card.resolvedTitle || 'Art')}"><img src="${escAttr(img.src)}" width="${imgW}" height="${imgH}" alt="${escAttr(img.alt || '')}" loading="lazy" decoding="async">${badge}</a>${hiddenShots}`;
+    const aria = shots.length
+      ? `Open the gallery: ${card.resolvedTitle || 'Art'}`
+      : (card.resolvedTitle || img.alt || 'View image');
+    return `<a ${mainAttrs} aria-label="${escAttr(aria)}"><img src="${escAttr(img.src)}" width="${imgW}" height="${imgH}" alt="${escAttr(img.alt || '')}" loading="lazy" decoding="async">${badge}</a>${hiddenShots}`;
   }
 
   function renderVideoCardHTML(v, isAdmin = false, adminBarHTML = '') {
@@ -1043,6 +1054,28 @@
     syncTopOffsets();
   }
 
+  const parkedEntries = new Map();
+  let videoParkHost = null;
+
+  function getVideoParkHost() {
+    if (!videoParkHost) {
+      videoParkHost = document.createElement('div');
+      videoParkHost.className = 'hf-video-park';
+      videoParkHost.hidden = true;
+      videoParkHost.setAttribute('aria-hidden', 'true');
+    }
+    if (!videoParkHost.isConnected && document.body) {
+      document.body.appendChild(videoParkHost);
+    }
+    return videoParkHost;
+  }
+
+  function pruneVideoParkHost() {
+    if (videoParkHost && !videoParkHost.childElementCount && videoParkHost.isConnected) {
+      videoParkHost.remove();
+    }
+  }
+
   function renderHome() {
     const v01 = document.getElementById('home-v01');
     const v02 = document.getElementById('home-v02');
@@ -1087,7 +1120,38 @@
     const anchorIds = buildCardAnchorMap(feed);
     const vis = list => isAdmin ? (list || []) : (list || []).filter(c => !c.hidden);
     const showMore = isAdmin || state.expanded;
+    const PARK_ID_PREFIX = 'hf-parked-';
+    const rawActiveId = window.PTB && window.PTB.player && typeof window.PTB.player.state === 'function'
+      ? (window.PTB.player.state()?.entryId || '')
+      : '';
+    const activeEntryId = rawActiveId.startsWith(PARK_ID_PREFIX)
+      ? rawActiveId.slice(PARK_ID_PREFIX.length)
+      : rawActiveId;
+    for (const id of [...parkedEntries.keys()]) {
+      if (id !== activeEntryId) {
+        const stale = parkedEntries.get(id);
+        if (stale && stale.parkedEntry && stale.parkedEntry.parentNode) {
+          stale.parkedEntry.remove();
+        }
+        parkedEntries.delete(id);
+      }
+    }
+    pruneVideoParkHost();
+    const savedEntries = new Map(parkedEntries);
+    v02.querySelectorAll('.credit-entry[id]').forEach(entry => {
+      const ol = entry.querySelector('ol.ce-previews');
+      if (!ol || !ol.children.length) return;
+      const slot = entry.querySelector('.ce-video-slot');
+      const drawer = entry.querySelector('.ce-video-drawer');
+      savedEntries.set(entry.id, {
+        ol,
+        slot,
+        drawerOpen: Boolean(slot && drawer && !drawer.hidden),
+        parkedEntry: null,
+      });
+    });
 
+    let nextHTML = '';
     if (layout === 'mobile') {
       const byId = cardMap(feed);
       const topCards = vis((feed.mobile.top || []).map(id => byId[id]).filter(Boolean));
@@ -1099,7 +1163,7 @@
       const botHTML = moreCards.length
         ? moreCards.map((c, i) => renderCardHTML(c, 'mobile', 'mobile-more', i, moreCards.length, anchorIds[c.id])).join('')
         : (isAdmin ? 'Drop card below ∞' : '');
-      v02.innerHTML = `
+      nextHTML = `
         <div class="hf-grid hf-grid-mobile">
           <div class="hf-col" data-col="mobile">
             ${isAdmin ? '<div class="hf-layout-note">Mobile order (single column)</div>' : ''}
@@ -1138,7 +1202,7 @@
         `;
       };
 
-      v02.innerHTML = `
+      nextHTML = `
         <div class="hf-grid">
           ${renderCol('left')}
           ${renderCol('right')}
@@ -1152,6 +1216,109 @@
         </div>
       `;
     }
+    const nextFrag = document.createElement('div');
+    nextFrag.innerHTML = nextHTML;
+    const nextEntries = new Map();
+    nextFrag.querySelectorAll('.credit-entry[id]').forEach(el => nextEntries.set(el.id, el));
+    const oldChildren = [...v02.childNodes];
+    const nextNodes = [...nextFrag.childNodes];
+    for (const node of nextNodes) v02.appendChild(node);
+
+    if (savedEntries.size) {
+      for (const [entryId, saved] of savedEntries) {
+        const liveOl = saved.ol;
+        const newEntry = nextEntries.get(entryId);
+        const newOl = newEntry ? newEntry.querySelector('ol.ce-previews') : null;
+        const sameSrc = Boolean(newOl && newOl !== liveOl
+          && (liveOl.dataset.album || '') === (newOl.dataset.album || '')
+          && (liveOl.dataset.audio || '') === (newOl.dataset.audio || '')
+          && (liveOl.dataset.video || '') === (newOl.dataset.video || ''));
+        if (!sameSrc) {
+          if (entryId === activeEntryId) {
+            const oldEntry = liveOl.closest('.credit-entry');
+            if (saved.slot && oldEntry) {
+              const host = getVideoParkHost();
+              if (oldEntry.id !== PARK_ID_PREFIX + entryId) oldEntry.id = PARK_ID_PREFIX + entryId;
+              if (oldEntry.parentElement !== host) {
+                const liveVid = saved.slot.querySelector('video.ap-video');
+                const wasPlaying = Boolean(liveVid && !liveVid.paused);
+                if (oldEntry.isConnected && typeof host.moveBefore === 'function') {
+                  try {
+                    host.moveBefore(oldEntry, null);
+                  } catch {
+                    host.appendChild(oldEntry);
+                  }
+                } else {
+                  host.appendChild(oldEntry);
+                }
+                if (wasPlaying && liveVid && liveVid.paused) {
+                  liveVid.play().catch(() => {});
+                }
+              }
+              saved.parkedEntry = oldEntry;
+            } else if (oldEntry && oldEntry.parentNode) {
+              oldEntry.remove();
+            }
+            parkedEntries.set(entryId, saved);
+          }
+          continue;
+        }
+        parkedEntries.delete(entryId);
+        liveOl.className = newOl.className;
+        liveOl.hidden = newOl.hidden;
+        if (newOl.hasAttribute('data-open')) liveOl.setAttribute('data-open', newOl.getAttribute('data-open'));
+        else liveOl.removeAttribute('data-open');
+        if (newOl.hasAttribute('data-hf-track-cap')) liveOl.setAttribute('data-hf-track-cap', newOl.getAttribute('data-hf-track-cap'));
+        else liveOl.removeAttribute('data-hf-track-cap');
+        const newStyle = newOl.getAttribute('style');
+        if (newStyle) liveOl.setAttribute('style', newStyle);
+        else liveOl.removeAttribute('style');
+        newOl.replaceWith(liveOl);
+
+        const liveVid = saved.slot ? saved.slot.querySelector('video.ap-video') : null;
+        if (saved.slot && liveVid) {
+          const newSlot = newEntry.querySelector('.ce-video-slot');
+          if (newSlot && newSlot !== saved.slot) {
+            const wasPlaying = !liveVid.paused;
+            const slotParent = newSlot.parentElement;
+            if (slotParent && saved.slot.isConnected && typeof slotParent.moveBefore === 'function') {
+              try {
+                slotParent.moveBefore(saved.slot, newSlot);
+                newSlot.remove();
+              } catch {
+                newSlot.replaceWith(saved.slot);
+              }
+            } else {
+              newSlot.replaceWith(saved.slot);
+            }
+            if (wasPlaying && liveVid.paused) {
+              liveVid.play().catch(() => {});
+            }
+            const playerSt = window.PTB && window.PTB.player && typeof window.PTB.player.state === 'function'
+              ? window.PTB.player.state()
+              : null;
+            const slotPlaying = Boolean(playerSt && playerSt.entryId === entryId && playerSt.playing && !liveVid.paused);
+            saved.slot.classList.add('has-video');
+            saved.slot.classList.toggle('is-vplaying', slotPlaying);
+            const drawer = newEntry.querySelector('.ce-video-drawer');
+            if (drawer) drawer.hidden = false;
+            const lb = newEntry.querySelector('.play-card .hm-list');
+            if (lb) {
+              lb.setAttribute('aria-expanded', 'true');
+              lb.setAttribute('aria-label', 'Hide video');
+            }
+          }
+        }
+        if (saved.parkedEntry && saved.parkedEntry.parentNode) {
+          saved.parkedEntry.remove();
+        }
+      }
+    }
+
+    for (const node of oldChildren) {
+      if (node.parentNode === v02) node.remove();
+    }
+    pruneVideoParkHost();
     if (hadLiveMark && activeHomeHl && Date.now() < activeHomeHlUntil && currentRoute() === 'home') {
       const liveCard = activeHomeAnchorId ? document.getElementById(activeHomeAnchorId) : null;
       const restoreRoot = activeHomeAnchorId
@@ -1419,10 +1586,10 @@
   function syncCappedTracklists(scope) {
     const root = scope || document.getElementById('home-v02');
     if (!root) return;
-    root.querySelectorAll('ol.hf-tracks-capped[data-track-cap]').forEach(ol => {
+    root.querySelectorAll('ol.hf-tracks-capped[data-hf-track-cap]').forEach(ol => {
       bindTrackScrollThumb(ol);
       if (ol.hidden || !ol.offsetParent) return;
-      const cap = parseInt(ol.dataset.trackCap, 10);
+      const cap = parseInt(ol.dataset.hfTrackCap, 10);
       const items = ol.children;
       if (!Number.isInteger(cap) || cap < 1 || items.length <= cap) {
         ol.style.maxHeight = '';

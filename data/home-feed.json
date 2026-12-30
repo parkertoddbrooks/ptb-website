@@ -150,7 +150,56 @@
         ]
       }
     ],
-    "right": []
+    "right": [
+      {
+        "id": "aptik-model-1",
+        "kicker": "WIP Computer",
+        "title": "Aptik Model 1",
+        "body": "Over the holidays, I started pulling together all the projects I’ve been working on. Some are further along than others. This is a very early one I want to keep building on.\n\nI want my hi-fi out and my high-end speakers on the floor. For the rest of the house and outside, I’ve always wanted modern audio built right into the walls, and I don’t want to control any of it with my phone.\n\nNow that Apple has built the technology with AirPlay, putting speakers in the walls and running audio through the house is finally possible. What’s been missing is a real way to control it from the wall. Aptik Model 1 is the first step in that direction.",
+        "image": {
+          "src": "media/images/tech/thumbs/aptik-model-1-panel.jpg",
+          "width": 1200,
+          "height": 900,
+          "alt": "Aptik Model 1 square stainless two-gang wall panel with brushed aluminum rotary knob and black-glass QR setup screen centered on white"
+        },
+        "gallery": [
+          {
+            "src": "media/images/tech/aptik-model-1-panel.jpg",
+            "width": 1448,
+            "height": 1086,
+            "caption": "Aptik Model 1 · Wall panel",
+            "alt": "Aptik Model 1 square stainless two-gang wall panel with brushed aluminum rotary knob and black-glass QR setup screen centered on white"
+          },
+          {
+            "src": "media/images/tech/aptik-model-1-setup.jpg",
+            "width": 1448,
+            "height": 1086,
+            "caption": "Aptik Model 1 · Wall panel and iPhone Wi-Fi setup",
+            "alt": "Aptik Model 1 wall panel beside an iPhone running Set up your Aptik Wi-Fi setup"
+          },
+          {
+            "src": "media/images/tech/aptik-model-1-devices.jpg",
+            "width": 1448,
+            "height": 1086,
+            "caption": "Aptik Model 1 · Virtual Devices (HomePod, Syng, Sonos, sauna, grill, and Matter lights)",
+            "alt": "Grid of eight virtual devices supported by Aptik Model 1: Den HomePod, Kitchen HomePod mini, Studio Syng Cell Alpha, Bedroom Sonos Five, HUUM sauna, Traeger grill, Outside Light Matter plug, and Kitchen Lights Matter dimmer"
+          },
+          {
+            "src": "media/images/tech/aptik-model-1-cad.jpg",
+            "width": 1448,
+            "height": 1086,
+            "caption": "Aptik Model 1 · Exploded 3D hardware view and bill of materials",
+            "alt": "Exploded 3D CAD model of Aptik Model 1 showing the two-gang Decora plate, knurled aluminum knob, rotary encoder, enclosure, and bill of materials sidebar"
+          }
+        ],
+        "links": [
+          {
+            "label": "Try the Aptik Model 1 demo",
+            "href": "https://wip.computer/aptik/"
+          }
+        ]
+      }
+    ]
   },
   "mobile": {
     "top": [
@@ -163,7 +212,8 @@
       "paul-kalkbrenner"
     ],
     "more": [
-      "infinite-ui"
+      "infinite-ui",
+      "aptik-model-1"
     ]
   }
 }
