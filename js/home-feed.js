@@ -595,6 +595,21 @@
     };
   }
 
+  function resolveFoldState(c) {
+    const isLatestWriting = c.type === 'latest-writing';
+    const total = c.paragraphs.length;
+    const hasPlayer = Boolean(c.resolvedPlay || c.resolvedVideo);
+    const playerEndInFold = hasPlayer && (Number.isInteger(c.playerPos)
+      ? (c.playerPos >= total && c.playerInFold !== false)
+      : Boolean(c.resolvedVideo || c.playAfterProse));
+    const hasTrailing = Boolean(playerEndInFold || c.resolvedJump);
+    const canFold = !isLatestWriting && (total > 1 || (total >= 1 && hasTrailing));
+    const maxCut = hasTrailing ? total : Math.max(1, total - 1);
+    const foldCut = Number.isInteger(c.foldAfter) ? Math.min(Math.max(1, c.foldAfter), maxCut) : 0;
+    const foldable = canFold && foldCut > 0;
+    return { total, hasPlayer, playerEndInFold, hasTrailing, canFold, maxCut, foldCut, foldable };
+  }
+
   function resolvePlayerPlacement(c, foldCut, foldable) {
     const hasPlayer = Boolean(c.resolvedPlay || c.resolvedVideo);
     if (!hasPlayer) return null;
@@ -602,17 +617,26 @@
     const defaultAtEnd = Boolean(c.resolvedVideo || c.playAfterProse);
     const rawPos = Number.isInteger(c.playerPos) ? c.playerPos : (defaultAtEnd ? total : 0);
     const pos = Math.min(Math.max(0, rawPos), total);
+    const canAfterFold = foldable && foldCut < total;
     let inFold = false;
+    let afterFold = false;
     if (foldable) {
-      if (pos > foldCut) inFold = true;
-      else if (pos < foldCut) inFold = false;
-      else inFold = typeof c.playerInFold === 'boolean' ? c.playerInFold : defaultAtEnd;
+      if (pos >= total && c.playerInFold === false && canAfterFold) {
+        afterFold = true;
+      } else if (pos > foldCut) {
+        inFold = true;
+      } else if (pos < foldCut) {
+        inFold = false;
+      } else {
+        inFold = typeof c.playerInFold === 'boolean' ? c.playerInFold : defaultAtEnd;
+      }
     }
-    return { pos, inFold, total };
+    return { pos, inFold, afterFold, canAfterFold, total };
   }
 
   function playerPosLabel(placement, foldCut, foldable) {
     if (!placement) return '';
+    if (placement.afterFold) return 'Below fold';
     if (placement.pos === 0) return 'Under title';
     if (foldable && placement.pos === foldCut) {
       return placement.inFold ? 'Inside fold' : 'Above fold';
@@ -626,8 +650,12 @@
 
   function renderPlayerAdminBar(placement, foldCut, foldable, play) {
     if (!placement) return '';
-    const canUp = placement.pos > 0 || (foldable && placement.pos === foldCut && placement.inFold);
-    const canDown = placement.pos < placement.total || (foldable && placement.pos === foldCut && !placement.inFold);
+    const canUp = placement.afterFold || placement.pos > 0 || (foldable && placement.pos === foldCut && placement.inFold);
+    const canDown = !placement.afterFold && (
+      placement.pos < placement.total
+      || (foldable && placement.pos === foldCut && !placement.inFold)
+      || (placement.canAfterFold && placement.pos === placement.total && placement.inFold)
+    );
     let tracksHTML = '';
     if (play && play.hasTracks && play.maxTracks >= 2) {
       const opts = [`<option value=""${!play.trackCap ? ' selected' : ''}>All (${play.maxTracks})</option>`];
@@ -858,16 +886,7 @@
     const isMobileOrder = col === 'mobile';
     const isBehind = zone === 'more' || zone === 'mobile-more';
     const isAdmin = isAdminActive();
-    const totalParas = c.paragraphs.length;
-    const hasPlayer = Boolean(c.resolvedPlay || c.resolvedVideo);
-    const playerEndInFold = hasPlayer && (Number.isInteger(c.playerPos)
-      ? (c.playerPos >= totalParas && (c.playerPos > (c.foldAfter || 0) || c.playerInFold !== false))
-      : Boolean(c.resolvedVideo));
-    const hasTrailing = Boolean(playerEndInFold || c.resolvedJump);
-    const canFold = !isLatestWriting && (totalParas > 1 || (totalParas >= 1 && hasTrailing));
-    const maxCut = hasTrailing ? totalParas : Math.max(1, totalParas - 1);
-    const foldCut = Number.isInteger(c.foldAfter) ? Math.min(Math.max(1, c.foldAfter), maxCut) : 0;
-    const foldable = canFold && foldCut > 0;
+    const { canFold, maxCut, foldCut, foldable } = resolveFoldState(c);
     const isOpen = !!state.openFolds[c.id];
     const leadParas = foldable ? c.paragraphs.slice(0, foldCut) : c.paragraphs;
     const restParas = foldable ? c.paragraphs.slice(foldCut) : [];
@@ -881,7 +900,7 @@
       : renderVideoCardHTML(c.resolvedVideo, isAdmin, adminPlayerBar);
     const leadSectionHTML = (() => {
       const renderP = list => list.map(p => `<p>${inlineMd(p)}</p>`).join('');
-      if (playerHTML && placement && !placement.inFold) {
+      if (playerHTML && placement && !placement.inFold && !placement.afterFold) {
         const at = Math.min(placement.pos, leadParas.length);
         const before = leadParas.slice(0, at);
         const after = leadParas.slice(at);
@@ -907,6 +926,7 @@
       }
       return `${renderP(restParas)}${jumpHTML}`;
     })();
+    const afterFoldHTML = playerHTML && placement && placement.afterFold ? playerHTML : '';
     const canUp = idx > 0 || (isBehind && idx === 0);
     const canDown = idx < zoneLen - 1 || (!isBehind && idx === zoneLen - 1);
     const moveColIcon = col === 'left' ? SVG.toRight : SVG.toLeft;
@@ -969,6 +989,7 @@
       ${c.image ? renderArtPhotoHTML(c) : ''}
       ${leadSectionHTML}
       ${foldable ? (isAdmin ? `${adminFoldBar}<div class="hf-prose hf-prose-rest hf-prose-rest-admin"${isOpen ? '' : ' hidden'}>${restSectionHTML}</div>` : `<button type="button" class="hf-fold-btn" data-act="story-fold" aria-expanded="${String(isOpen)}"><span class="hf-fold-tri" aria-hidden="true">▸</span><span>${isOpen ? 'Collapse story' : 'Expand full story'}</span></button><div class="hf-prose hf-prose-rest"${isOpen ? '' : ' hidden'}>${restSectionHTML}</div><button type="button" class="hf-fold-btn hf-fold-btn-end" data-act="story-fold" aria-expanded="${String(isOpen)}"${isOpen ? '' : ' hidden'}><span class="hf-fold-tri" aria-hidden="true">▸</span><span>Collapse story</span></button>`) : ''}
+      ${afterFoldHTML}
       `}
       ${renderLinksHTML(c.links)}
     </article>`;
@@ -2221,24 +2242,21 @@
     } else if (act === 'player-pos-up' || act === 'player-pos-down') {
       const card = pos.arr[pos.idx];
       const resolved = resolveCard(card);
-      const total = resolved.paragraphs.length;
-      const hasPlayer = Boolean(resolved.resolvedPlay || resolved.resolvedVideo);
+      const { total, hasPlayer, foldCut, foldable } = resolveFoldState(resolved);
       if (!hasPlayer) return;
-      const playerEndInFold = Number.isInteger(card.playerPos)
-        ? (card.playerPos >= total && (card.playerPos > (card.foldAfter || 0) || card.playerInFold !== false))
-        : Boolean(resolved.resolvedVideo);
-      const hasTrailing = Boolean(playerEndInFold || resolved.resolvedJump);
-      const canFold = total > 1 || (total >= 1 && hasTrailing);
-      const maxCut = hasTrailing ? total : Math.max(1, total - 1);
-      const foldCut = Number.isInteger(card.foldAfter) ? Math.min(Math.max(1, card.foldAfter), maxCut) : 0;
-      const foldable = canFold && foldCut > 0;
       const placement = resolvePlayerPlacement(resolved, foldCut, foldable);
       if (!placement) return;
       const wasDrawerOpen = Boolean(cardEl.querySelector('.ce-tray-drawer:not([hidden]), .ce-video-drawer:not([hidden])'));
       let nextPos = placement.pos;
       let nextInFold = placement.inFold;
+      let nextAfterFold = placement.afterFold;
       if (act === 'player-pos-up') {
-        if (foldable && placement.pos === foldCut && placement.inFold) {
+        if (placement.afterFold) {
+          nextPos = total;
+          nextInFold = true;
+          nextAfterFold = false;
+          state.openFolds[id] = true;
+        } else if (foldable && placement.pos === foldCut && placement.inFold) {
           nextInFold = false;
         } else if (placement.pos > 0) {
           nextPos = placement.pos - 1;
@@ -2247,22 +2265,29 @@
           return;
         }
       } else {
-        if (foldable && placement.pos === foldCut && !placement.inFold) {
+        if (placement.afterFold) {
+          return;
+        } else if (foldable && placement.pos === foldCut && !placement.inFold) {
           nextInFold = true;
           state.openFolds[id] = true;
         } else if (placement.pos < total) {
           nextPos = placement.pos + 1;
           nextInFold = foldable && nextPos > foldCut;
+        } else if (placement.canAfterFold && placement.pos === total && placement.inFold) {
+          nextPos = total;
+          nextInFold = false;
+          nextAfterFold = true;
         } else {
           return;
         }
       }
       card.playerPos = nextPos;
-      if (foldable && nextPos === foldCut) card.playerInFold = nextInFold;
+      if (nextAfterFold) card.playerInFold = false;
+      else if (foldable && nextPos === foldCut) card.playerInFold = nextInFold;
       else delete card.playerInFold;
-      if (foldable && !nextInFold && foldCut >= total && !resolved.resolvedJump) {
-        if (total > 1) card.foldAfter = total - 1;
-        else delete card.foldAfter;
+      if (foldable && !nextInFold && !nextAfterFold && foldCut >= total && !resolved.resolvedJump) {
+        delete card.foldAfter;
+        delete card.playerInFold;
       }
       markDirty();
       if (wasDrawerOpen) {
@@ -2284,13 +2309,7 @@
     } else if (act === 'toggle-fold-cut') {
       const card = pos.arr[pos.idx];
       const resolved = resolveCard(card);
-      const total = resolved.paragraphs.length;
-      const hasPlayer = Boolean(resolved.resolvedPlay || resolved.resolvedVideo);
-      const playerEndInFold = hasPlayer && (Number.isInteger(card.playerPos)
-        ? (card.playerPos >= total && card.playerInFold !== false)
-        : Boolean(resolved.resolvedVideo));
-      const hasTrailing = Boolean(playerEndInFold || resolved.resolvedJump);
-      const canFold = total > 1 || (total >= 1 && hasTrailing);
+      const { canFold } = resolveFoldState(resolved);
       if (!canFold) return;
       if (Number.isInteger(card.foldAfter) && card.foldAfter >= 1) {
         delete card.foldAfter;
@@ -2302,18 +2321,15 @@
     } else if (act === 'fold-cut-up' || act === 'fold-cut-down') {
       const card = pos.arr[pos.idx];
       const resolved = resolveCard(card);
-      const total = resolved.paragraphs.length;
-      const hasPlayer = Boolean(resolved.resolvedPlay || resolved.resolvedVideo);
-      const playerEndInFold = hasPlayer && (Number.isInteger(card.playerPos)
-        ? (card.playerPos >= total && (card.playerPos > (card.foldAfter || 0) || card.playerInFold !== false))
-        : Boolean(resolved.resolvedVideo));
-      const hasTrailing = Boolean(playerEndInFold || resolved.resolvedJump);
-      const maxCut = hasTrailing ? total : Math.max(1, total - 1);
+      const { total, maxCut } = resolveFoldState(resolved);
       const cur = Number.isInteger(card.foldAfter) ? card.foldAfter : 1;
       const next = Math.min(maxCut, Math.max(1, cur + (act === 'fold-cut-down' ? 1 : -1)));
       if (next !== cur) {
+        const wasAfterFold = cur < total && Number.isInteger(card.playerPos) && card.playerPos >= total && card.playerInFold === false;
         card.foldAfter = next;
-        if (Number.isInteger(card.playerPos) && card.playerPos === next) {
+        if (wasAfterFold && next < total) {
+          card.playerInFold = false;
+        } else if (Number.isInteger(card.playerPos) && card.playerPos === next) {
           card.playerInFold = act === 'fold-cut-up' || (next >= total && !resolved.resolvedJump);
         } else {
           delete card.playerInFold;

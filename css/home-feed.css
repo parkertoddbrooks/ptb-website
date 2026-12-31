@@ -635,6 +635,14 @@ html.has-prev-offset .ptb-back-pill {
 .hf-prose + .hf-video-block {
   margin-top: 18px;
 }
+.hf-fold-btn + .hf-player-entry,
+.hf-fold-btn + .hf-video-block,
+.hf-fold-cut-bar + .hf-player-entry,
+.hf-fold-cut-bar + .hf-video-block,
+.hf-prose-rest + .hf-player-entry,
+.hf-prose-rest + .hf-video-block {
+  margin-top: 16px;
+}
 .hf-player-entry + .hf-prose,
 .hf-video-block + .hf-prose {
   margin-top: 16px;
