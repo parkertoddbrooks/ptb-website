@@ -1054,7 +1054,7 @@ html.has-prev-offset .ptb-back-pill {
   width: 100%;
   height: auto;
 }
-.hf-photo:hover { opacity: 0.92; }
+a.hf-photo:hover { opacity: 0.92; }
 
 /* In-place expand/collapse control, clearly distinct from navigation links */
 .hf-fold-btn {

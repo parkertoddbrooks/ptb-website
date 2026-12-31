@@ -750,6 +750,18 @@
     const badge = shots.length && window.PTB && typeof window.PTB.galleryBadge === 'function' ? window.PTB.galleryBadge() : '';
     const firstLink = card.links?.[0];
     const extHref = firstLink?.page ? '' : safeHref(firstLink?.href);
+    const imgW = Math.max(1, parseInt(img.width, 10) || 600);
+    const imgH = Math.max(1, parseInt(img.height, 10) || 450);
+    const targetGal = card.galleryTarget && typeof card.galleryTarget === 'object' ? card.galleryTarget : null;
+    if (targetGal && typeof targetGal.gallery === 'string' && targetGal.gallery) {
+      const targetPic = typeof targetGal.pic === 'string' ? targetGal.pic : '';
+      const targetBadge = window.PTB && typeof window.PTB.galleryBadge === 'function' ? window.PTB.galleryBadge() : '';
+      const targetAria = `Open the gallery: ${card.resolvedTitle || 'Photography'}`;
+      return `<a class="hf-photo" href="${escAttr(targetPic || '#works')}" data-open-gallery="${escAttr(targetGal.gallery)}"${targetPic ? ` data-open-pic="${escAttr(targetPic)}"` : ''} aria-label="${escAttr(targetAria)}"><img src="${escAttr(img.src)}" width="${imgW}" height="${imgH}" alt="${escAttr(img.alt || '')}" loading="lazy" decoding="async">${targetBadge}</a>`;
+    }
+    if (!shots.length && (img.link === false || (!firstLink?.page && !extHref))) {
+      return `<div class="hf-photo is-static"><img src="${escAttr(img.src)}" width="${imgW}" height="${imgH}" alt="${escAttr(img.alt || '')}" loading="lazy" decoding="async"></div>`;
+    }
     const fallbackHref = firstLink?.page ? jumpHref(firstLink) : (extHref || '#works');
     const mainHref = shots.length ? shots[0].src : fallbackHref;
     const mainAttrs = shots.length
@@ -760,8 +772,6 @@
     const hiddenShots = shots.length
       ? `<div class="home-art-shots" hidden>${shots.map((g, k) => `<a class="pic-link" href="${escAttr(g.src)}" data-pic="${escAttr(g.src)}" data-gallery="${escAttr(galName)}" data-index="${k}" data-caption="${escAttr(g.caption || seriesTitle)}"${g.note ? ` data-note="${escAttr(g.note)}"` : ''} data-alt="${escAttr(g.alt || seriesTitle)}"></a>`).join('')}</div>`
       : '';
-    const imgW = Math.max(1, parseInt(img.width, 10) || 600);
-    const imgH = Math.max(1, parseInt(img.height, 10) || 450);
     const aria = shots.length
       ? `Open the gallery: ${card.resolvedTitle || 'Art'}`
       : (card.resolvedTitle || img.alt || 'View image');
@@ -2065,6 +2075,18 @@
     const entry = hm.closest('.hf-player-entry');
     requestAnimationFrame(() => syncCappedTracklists(entry));
   }, true);
+  document.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const galLink = e.target.closest('#home-v02 a.hf-photo[data-open-gallery]');
+    if (!galLink) return;
+    const gName = galLink.dataset.openGallery;
+    const picSrc = galLink.dataset.openPic;
+    const target = (picSrc && document.querySelector(`a.pic-link[data-gallery="${CSS.escape(gName)}"][data-pic="${CSS.escape(picSrc)}"]`))
+      || document.querySelector(`a.pic-link[data-gallery="${CSS.escape(gName)}"]`);
+    if (!target) return;
+    e.preventDefault();
+    target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }));
+  });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const hm = e.target.closest && e.target.closest('#home-v02 .hf-player-entry .play-card .hm-list');
