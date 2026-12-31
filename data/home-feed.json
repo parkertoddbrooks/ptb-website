@@ -24,6 +24,7 @@
       {
         "id": "music-rights",
         "kicker": "Music & Rights",
+        "title": "A proposal: The settlement layer for AI music",
         "body": "At Apple Music, I helped build a way to identify the records in a DJ Mix so the people who made them could get paid. Years later, I made a cover of *It Ain’t All Flowers* by Sturgill Simpson with AI. That put me on the other side of a familiar question. Whose work went into what I’d made, and how should they get credit?",
         "play": "works-it-aint-all-flowers",
         "links": [
@@ -41,6 +42,13 @@
         "kicker": "Technology",
         "title": "CLVR (klōvər)",
         "foldAfter": 2,
+        "image": {
+          "src": "media/images/tech/thumbs/clvr-logo.jpg",
+          "width": 1280,
+          "height": 720,
+          "alt": "CLVR metallic cloverleaf logo centered on black",
+          "link": false
+        },
         "body": "I’ve spent a good part of my life making copies of files and adding dates to their names. My memory likes to tell me I’ve wanted my Mac to do this for me since the first time I hit ⌘D on my 512K.\n\nCLVR was the first Mac app I built with AI and the first app I published on the App Store. I started it in July 2024. I built most of it with Claude in a command-line agent called Claude Engineer. A conversation would fill up while we were still working on a bug. Or worse, the CLI would crash with an API error and I’d have to start clean. The next session could read the code, but how would it know what we’d already tried?\n\nSo I had the AI write a progress summary at the end of each session. I’d start the next one by telling it to read that summary and “review all files before we do anything.” I saved the transcripts, numbered the progress notes, and kept the errors in Markdown, along with a running list of next steps.\n\nWhen the app wouldn’t start in the background, I wrote a prompt that told the next session which files to read and where we’d left off. Then I made a version I could use on any project, so any model could pick up where the last one stopped.",
         "video": {
           "lead": "See how CLVR works:",
@@ -198,6 +206,28 @@
             "href": "https://wip.computer/aptik/"
           }
         ]
+      },
+      {
+        "id": "atypical-daydream-ep3",
+        "kicker": "Podcast",
+        "title": "Atypical Daydream: Episode 3",
+        "body": "“Parker Todd Brooks takes us to Berlin, Germany, a city that is full of wonderfully odd nooks and crannies.” —*Atypical Daydream*",
+        "galleryTarget": {
+          "gallery": "photography-grid",
+          "pic": "media/images/photography/2018-10-28-1.jpg"
+        },
+        "image": {
+          "src": "media/images/photography/thumbs/2018-10-28-1-home.jpg",
+          "width": 1080,
+          "height": 810,
+          "alt": "Illuminated HOTEL sign in the Michelberger Hotel lobby in Berlin, black and white"
+        },
+        "links": [
+          {
+            "label": "Apple Podcasts (Episode 3)",
+            "href": "https://podcasts.apple.com/us/podcast/atypical-daydream/id1646907297?i=1000584040116"
+          }
+        ]
       }
     ]
   },
@@ -213,7 +243,8 @@
     ],
     "more": [
       "infinite-ui",
-      "aptik-model-1"
+      "aptik-model-1",
+      "atypical-daydream-ep3"
     ]
   }
 }
