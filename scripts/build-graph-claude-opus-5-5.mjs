@@ -191,9 +191,13 @@ for (const b of S.blog) {
   if (b.href) blogByHref[b.href.replace(/\/$/, '')] = id;
   for (const l of b.links || []) if (l.href) blogByHref[l.href.replace(/\/$/, '')] = blogByHref[l.href.replace(/\/$/, '')] || id;
   if (b.credit) {
-    for (const m of b.credit.matchAll(/(By|Written by|between)\s+(.+?)\.(?=\s|$)/g)) for (const n of m[2].split(/\s+and\s+/)) {
-      const nm = canon(n.replace(/^Parker Todd Brooks$/, 'Parker Todd Brooks')); const e = entity(nm, KIND_OF[nm] || 'person');
-      edge(e, id, m[1] === 'between' ? 'in conversation' : 'wrote', 'credit', { node: id, quote: strip(b.credit) });
+    for (const m of b.credit.matchAll(/(By|Written by|between)\s+(.+?)\.(?=\s|$)/g)) {
+      const rawCredit = canon(m[2]);
+      const parts = KIND_OF[rawCredit] ? [rawCredit] : m[2].split(/\s+(?:and|&)\s+/i);
+      for (const n of parts) {
+        const nm = canon(n.replace(/^Parker Todd Brooks$/, 'Parker Todd Brooks')); const e = entity(nm, KIND_OF[nm] || 'person');
+        edge(e, id, m[1] === 'between' ? 'in conversation' : 'wrote', 'credit', { node: id, quote: strip(b.credit) });
+      }
     }
   }
   for (const t of [b.desc, b.sub]) if (t) texts.push([id, strip(t)]);

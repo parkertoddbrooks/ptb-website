@@ -298,6 +298,34 @@
   let tabEl = null;
   let backEl = null;
   const backStack = [];
+  const BACK_ORIGIN_KEY = 'ptb:back-origin';
+  const BACK_RESTORE_KEY = 'ptb:back-restore';
+
+  function peekPendingBackRestore() {
+    try {
+      const raw = sessionStorage.getItem(BACK_RESTORE_KEY);
+      if (!raw) return null;
+      const r = JSON.parse(raw);
+      if (!r || typeof r.ts !== 'number' || Date.now() - r.ts >= 15000) return null;
+      if (r.route !== currentRoute() || typeof r.scrollY !== 'number') return null;
+      return r;
+    } catch {
+      return null;
+    }
+  }
+
+  function applyPendingBackRestore() {
+    const r = peekPendingBackRestore();
+    if (!r) return false;
+    try { sessionStorage.removeItem(BACK_RESTORE_KEY); } catch {}
+    if (window.PTB && window.PTB.holdSnap) window.PTB.holdSnap(2500);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: r.scrollY, left: 0, behavior: 'instant' });
+      });
+    });
+    return true;
+  }
 
   function ensureBackPillMounted() {
     if (backEl) return;
@@ -840,7 +868,17 @@
     }).join('')}</div>`;
   }
 
+  function safeCanonicalPath(u) {
+    const s = String(u || '').trim();
+    return /^\/writing\/[a-z0-9-]+\/?$/i.test(s) ? s : '';
+  }
+
   function renderWritingSourceHTML(post) {
+    const canonical = safeCanonicalPath(post.canonical);
+    if (canonical) {
+      const label = /^field note/i.test(post.kind || '') ? 'Read field note' : 'Read essay';
+      return `<a class="hf-lw-source" href="${escAttr(canonical)}">${label}&nbsp;${SVG.arrowRight}</a>`;
+    }
     const first = (post.links && post.links[0]) || null;
     if (first && first.page) {
       return `<a class="hf-lw-source" href="${escAttr(jumpHref(first))}"${first.section ? ` data-jump="${escAttr(first.section)}"` : ''}>${inlineMd(first.label || 'Read')}&nbsp;${SVG.arrowRight}</a>`;
@@ -856,10 +894,11 @@
     const posts = (S.blog || []).slice(0, count);
     if (!posts.length) return '';
     const lead = posts[0];
-    const leadHref = safeHref((lead.links && lead.links[0] && lead.links[0].href) || lead.href);
+    const leadCanonical = safeCanonicalPath(lead.canonical);
+    const leadHref = leadCanonical || safeHref((lead.links && lead.links[0] && lead.links[0].href) || lead.href);
     const leadMeta = [lead.date, lead.kind].filter(Boolean).join(' · ');
     const leadTitle = leadHref
-      ? `<a class="hf-lw-title-link" href="${escAttr(leadHref)}" target="_blank" rel="noopener">${esc(lead.title)}</a>`
+      ? `<a class="hf-lw-title-link" href="${escAttr(leadHref)}"${leadCanonical ? '' : ' target="_blank" rel="noopener"'}>${esc(lead.title)}</a>`
       : esc(lead.title);
     const rest = posts.slice(1);
     const restHTML = rest.length
@@ -2101,9 +2140,30 @@
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     // Explicit topbar, mobile menu, or footer navigation starts a fresh trail
     if (e.target.closest('header.topbar a, .mobile-menu a, footer.site a')) {
+      try { sessionStorage.removeItem(BACK_ORIGIN_KEY); } catch {}
       if (backStack.length) {
         backStack.length = 0;
         renderBackPill();
+      }
+      return;
+    }
+    const pageLink = e.target.closest('main a[href^="/"]');
+    if (pageLink && !pageLink.hasAttribute('download')
+      && (pageLink.getAttribute('target') || '').toLowerCase() !== '_blank'
+      && !pageLink.classList.contains('pic-link')
+      && !pageLink.hasAttribute('data-play-now')
+      && !pageLink.hasAttribute('data-play-open')) {
+      const pHref = pageLink.getAttribute('href') || '';
+      if (!pHref.startsWith('//') && !pHref.startsWith('/\\') && !pHref.startsWith('/#')) {
+        const fromRoute = currentRoute();
+        try {
+          sessionStorage.setItem(BACK_ORIGIN_KEY, JSON.stringify({
+            url: '/#' + fromRoute,
+            route: fromRoute,
+            scrollY: Math.round(window.scrollY),
+            ts: Date.now(),
+          }));
+        } catch {}
       }
       return;
     }
@@ -2545,11 +2605,21 @@
       }
     } catch {}
     renderHome();
-    if (state.feed && state.pageVersions.home === 'v02' && currentRoute() === 'home') {
+    const restoredBack = applyPendingBackRestore();
+    if (!restoredBack && state.feed && state.pageVersions.home === 'v02' && currentRoute() === 'home') {
       applyPendingHomeLanding();
     }
   }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { ensureBackPillMounted(); observeCrumbs(); boot(); });
-    else { ensureBackPillMounted(); observeCrumbs(); boot(); }
+  function start() {
+    if (peekPendingBackRestore() && window.PTB && window.PTB.holdSnap) {
+      window.PTB.holdSnap(2500);
+    }
+    ensureBackPillMounted();
+    observeCrumbs();
+    boot();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();

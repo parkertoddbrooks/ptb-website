@@ -6,8 +6,8 @@
   "fullGraph": "/data/connections/claude-opus-5-5/graph.json",
   "stats": {
     "nodes": 549,
-    "edges": 943,
-    "verifiedUrlEdges": 837,
+    "edges": 944,
+    "verifiedUrlEdges": 838,
     "clusters": 10,
     "nodeKinds": {
       "ai": 8,
@@ -25,7 +25,7 @@
       "writing": 30
     },
     "edgeKinds": {
-      "credit": 194,
+      "credit": 195,
       "firsthand": 93,
       "link": 166,
       "mention": 82,
@@ -36,13 +36,13 @@
       "story": 13
     },
     "evidence": {
-      "published": 600,
+      "published": 601,
       "public": 232,
       "firsthand": 93,
       "unverified": 18
     },
     "verifiedByEvidence": {
-      "published": 600,
+      "published": 601,
       "public": 232,
       "firsthand": 5
     }
@@ -104,7 +104,7 @@
       "id": "parker",
       "label": "Parker Todd Brooks",
       "kind": "person",
-      "degree": 200
+      "degree": 201
     },
     {
       "id": "w:years",
@@ -452,7 +452,7 @@
         "id": "parker",
         "label": "Parker Todd Brooks",
         "kind": "person",
-        "degree": 200
+        "degree": 201
       },
       {
         "id": "p:josh-caldwell",
