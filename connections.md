@@ -4,7 +4,7 @@ Version: 1
 
 The network graph of Parker Todd Brooks's notebook (parkertoddbrooks.com), derived from the published site. Built by Claude Opus 5.5.
 
-- Nodes: 549 | Edges: 943 (837 with verified proof URLs: 600 published site credits, 232 public-source links, 5 firsthand accounts linked to site entries; plus 106 without proof URLs: 88 firsthand notes, 18 unlinked edges).
+- Nodes: 549 | Edges: 944 (838 with verified proof URLs: 601 published site credits, 232 public-source links, 5 firsthand accounts linked to site entries; plus 106 without proof URLs: 88 firsthand notes, 18 unlinked edges).
 - Compact JSON: [`/data/connections-summary.json`](https://parkertoddbrooks.com/data/connections-summary.json) | Full graph JSON: [`/data/connections/claude-opus-5-5/graph.json`](https://parkertoddbrooks.com/data/connections/claude-opus-5-5/graph.json)
 - Query deeper via MCP at [`/mcp`](https://parkertoddbrooks.com/mcp) using `related` and `connection`.
 
@@ -23,7 +23,7 @@ The network graph of Parker Todd Brooks's notebook (parkertoddbrooks.com), deriv
 
 ## Top hubs
 
-- Parker Todd Brooks (`parker`, person) - 200 connections
+- Parker Todd Brooks (`parker`, person) - 201 connections
 - [Through the years](https://parkertoddbrooks.com/#profile/profile-years) (`w:years`, work, cluster: profile) - 58 connections
 - Topspin Media (`c:topspin-media`, company) - 36 connections
 - [Apple Music DJ Mixes](https://parkertoddbrooks.com/#tech/tech-apple-music-dj-mixes) (`t:apple-music-dj-mixes`, project, cluster: tech) - 35 connections
@@ -52,7 +52,7 @@ The network graph of Parker Todd Brooks's notebook (parkertoddbrooks.com), deriv
 - **company**: Topspin Media (36); Apple (25); Beats Music (16); Feral House (11); [WIP Computer](https://parkertoddbrooks.com/#tech/sec-wip-computer) (8)
 - **group**: Les Blanks (30); Muso (26); Drükenfit (5); Le Switch (5); Nine Inch Nails (4)
 - **label**: !K7 Records (3); Bump the Trunk Recordings (2); Because Music (1); Bomp Records (1); Joytime Collective (1)
-- **person**: Parker Todd Brooks (200); Josh Caldwell (25); Ian Rogers (11); Tiffani Anne Williams (10); Tim Anderson (10)
+- **person**: Parker Todd Brooks (201); Josh Caldwell (25); Ian Rogers (11); Tiffani Anne Williams (10); Tim Anderson (10)
 - **photo**: [Dazed and Confused, 1992](https://parkertoddbrooks.com/#profile/profile-years) (8); [Les Blanks, 2011](https://parkertoddbrooks.com/#profile/profile-years) (8); [Muso at SXSW, 2007](https://parkertoddbrooks.com/#profile/profile-years) (8); [Daily Paper, 2017](https://parkertoddbrooks.com/#profile/profile-years) (7); [Gang of Two, 2015](https://parkertoddbrooks.com/#profile/profile-years) (7)
 - **place**: Los Angeles (12); Austin, Texas (9); CalArts, Santa Clarita (6); Amsterdam (4); At Coco Conn's house in Hollywood (2)
 - **press**: Billboard (7); Billboard Music Awards (3); Aquarium Drunkard (2); Acheteur de Fenêtre (1); Again (1)

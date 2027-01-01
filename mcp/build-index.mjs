@@ -115,6 +115,7 @@ export function entries(siteOverride = null) {
     const m = String(p.kind || '').match(/^([^(]+?)\s*(?:\(([^)]*)\))?$/) || [];
     const section = podcast ? 'Podcasts' : 'Writing';
     const links = [];
+    if (p.canonical) links.push({ label: 'Canonical page', url: `${SITE_URL}${p.canonical}` });
     if (p.href) links.push({ label: platform(p.href), url: p.href });
     for (const l of p.links || []) links.push({ label: l.label, url: siteHref(l) });
     const anchor = autoAnchor(p, podcast ? 'speaking-' : 'writing-', p.title);

@@ -8,9 +8,18 @@ import { checkGenerated } from './check-generated.mjs';
 import { checkAiDisclosures } from './check-ai-disclosures.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const { pages } = archive(loadSite());
-const files = pages.map(p => p.route.slice(1) + 'index.html');
-const expected = new Set([...files, ...pages.map(p => p.route.slice(1, -1))]);
+const { pages, redirects = [], versions = [] } = archive(loadSite());
+const files = [
+  ...pages.map(p => p.route.slice(1) + 'index.html'),
+  ...versions.map(v => v.route.slice(1) + 'index.html'),
+  ...redirects.map(r => r.route.slice(1) + 'index.html'),
+];
+const expected = new Set([
+  ...files,
+  ...pages.map(p => p.route.slice(1, -1)),
+  ...versions.map(v => v.route.slice(1, -1)),
+  ...redirects.map(r => r.route.slice(1, -1)),
+]);
 for (const section of pages.filter(p => !p.entry)) {
   const dir = section.route.slice(1);
   for (const name of readdirSync(root + dir, { recursive: true })) {

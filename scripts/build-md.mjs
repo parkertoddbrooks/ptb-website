@@ -93,7 +93,7 @@ let year = null;
 for (const p of writing) {
   const y = p.date.slice(0, 4);
   if (y !== year) { if (year) line(); year = y; line(`### ${y}`); line(); }
-  line(`- ${p.date} — ${link(p.title, p.href)} — ${p.kind}`);
+  line(`- ${p.date} — ${link(p.title, p.canonical ? SITE_URL + p.canonical : p.href)} — ${p.kind}`);
   if (p.sub) line(`  - ${escSub(p.sub)}`);
   if (p.credit) line(`  - ${esc(p.credit)}`);
   if (p.desc) line(`  - ${escSub(p.desc)}`);

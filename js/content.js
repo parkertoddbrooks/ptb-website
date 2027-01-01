@@ -171,8 +171,8 @@ window.SITE = {
 
   // REAL blog list, in source order from blogotech/index.html
   blog: [
-    { date: "2026.12.24", title: "We Are Everywhere Computer", credit: "Written by Gemini 4 Neon. Published by Parker Todd Brooks.", desc: "A review by Google’s Gemini 4 Neon of the WEAC (We Are Everywhere Computer) server’s code from September 2025, plus the original prompt.",
-      kind: "Field Note (Emergent Behavior)", href: "https://x.com/Boomcat/status/2136364924649746615",
+    { date: "2026.12.24", title: "We Are Everywhere Computer", credit: "Written by Parker Todd Brooks & Gemini 4 Neon.", desc: "A review by Google’s Gemini 4 Neon of WEAC (We Are Everywhere Computer) server’s code from September 2025, plus the original prompt.",
+      kind: "Field Note (Emergent Behavior)", canonical: "/writing/we-are-everywhere-computer/", href: "https://x.com/Boomcat/status/2136364924649746615",
       links: [ { label: "X (Article)", href: "https://x.com/Boomcat/status/2136364924649746615" }, { label: "Related: WEAC (Selected Works)", page: "works", section: "works-weac" } ] },
     { date: "2026.12.19", title: "Did My Imagination Become Your Competition?", desc: "What interests me is how closely the economic incentives of frontier AI companies could come to resemble their safety policies. And how difficult it’s going to be for any of us to tell the difference.",
       kind: "Essay (AI)", href: "https://x.com/Boomcat/status/2134442351787704694",

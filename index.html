@@ -1245,14 +1245,32 @@
     .index-list .title .sub-note { display: block; font-family: var(--font-mono); font-size: calc(12px * var(--ts)); color: var(--fg-muted); margin-top: 6px; letter-spacing: 0; font-style: normal; }
     /* Who wrote or made a piece, under its title (Beautiful Things, Letters From The Other Side, Day 63): the sub-note style, outside the title link. */
     .index-list .credit-line { display: block; font-family: var(--font-mono); font-size: calc(12px * var(--ts)); line-height: 1.6; color: var(--fg-muted); margin: 6px 0 8px; max-width: 640px; text-wrap: pretty; }
-    /* Titles wrap about 20% sooner so they don't run up against the links (not on phones). */
-    @media (min-width: 600px) { .index-list li > div { max-width: 80%; } }
+    /* Titles wrap about 20% sooner so they don't run up against the links (not on phones).
+       Use padding-right rather than max-width on the grid child so WebKit doesn't reserve extra
+       row height from the narrower percentage pass. */
+    @media (min-width: 600px) { .index-list li > div:not(.alt-links):not(.row-meta) { padding-right: 20%; box-sizing: border-box; } }
     .index-list .alt-link { white-space: nowrap; }
     .index-list .alt-links { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; justify-self: end; }
     .index-list .alt-link.is-soon { color: var(--fg-muted); }
     /* The lead-in on a site link ("Related"): the link's own mono, in italic and grey. */
     .index-list .alt-link .lbl-lead { font-style: italic; color: var(--fg-muted); }
     @media (min-width: 600px) { .index-list .alt-link .lbl-lead { display: block; text-align: right; } .index-list .alt-link:has(.lbl-lead) { text-align: right; } .index-list .alt-link .lbl-colon { display: none; } }  /* two lines on desktop: "Related" over the name, no colon */
+    /* Canonical Writing entries on desktop/tablet: show kind (bold) and tags (regular) in the right column
+       using .type-line's mono style and --fg-faint color, hiding the bottom type-line and right-column links.
+       Mobile (<= 599px) stays unchanged. */
+    .index-list .row-meta { display: none; }
+    @media (min-width: 600px) {
+      .index-list li.is-canonical .type-line,
+      .index-list li.is-canonical .alt-links { display: none; }
+      .index-list li.is-canonical > .row-meta {
+        display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+        justify-self: end; padding-top: 1px; max-width: none;
+        font-family: var(--font-mono); font-size: calc(12px * var(--ts));
+        letter-spacing: 0.04em; color: var(--fg-faint); text-align: right; white-space: nowrap;
+      }
+      .index-list li.is-canonical .row-kind { font-weight: 700; }
+      .index-list li.is-canonical .row-tag { font-weight: 400; }
+    }
     /* Links that stay on the site sit a little lower than the outside links above them, so the two read as separate groups. */
     .index-list .alt-link:not([data-jump]) + .alt-link[data-jump],
     .tech-card .alt-link:not([data-jump]) + .alt-link[data-jump],
@@ -1793,7 +1811,7 @@
   <script src="./js/photo-viewer.js?v=c7f87364"></script>
   <script src="./js/gestures.js?v=6475402f"></script>
   <script src="./js/lesa-orb.js?v=6a402ac8"></script>
-  <script src="./js/content.js?v=05438f21"></script>
+  <script src="./js/content.js?v=d6203bc5"></script>
   <script src="./js/highlight-to-share.js?v=3ae8c8cb"></script>
   <script src="./js/site-shell.js?v=bf4a4a18"></script>
   <script src="./js/ai-disclosure.js?v=ecedff97"></script>
@@ -1802,7 +1820,7 @@
   <script src="./js/shared.js?v=d935584c"></script>
   <script src="./js/waves.js?v=8eeb1f8f"></script>
   <script src="./js/network-graph.js?v=c304eebe"></script>
-  <script src="./js/home-feed.js?v=7bb8a976"></script>
+  <script src="./js/home-feed.js?v=07729bf5"></script>
   <script>
     const S = window.SITE;
 
@@ -2582,11 +2600,19 @@ function linkLabel(url) {
     // Desktop shows the same type and topic just above the title (the phone keeps them on the date line).
     const typeTopicLine = kind => { const m = String(kind || '').match(/^([^(]+?)\s*(?:\(([^)]*)\))?$/); if (!m) return '';
       return `<span class="type-line">${m[1]}${m[2] ? ` · ${m[2]}` : ''}</span>`; };
-    const blogItem = p => `
-      <li id="${autoAnchor(p, p.kind === 'Podcast' ? 'speaking-' : 'writing-', p.title)}"${p.href || p.pic ? '' : ' class="no-link"'}>
+    const escMeta = t => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const rowMeta = kind => { const m = String(kind || '').match(/^([^(]+?)\s*(?:\(([^)]*)\))?$/); if (!m) return '';
+      const tags = m[2] ? m[2].split(/\s*,\s*/).filter(Boolean).map(t => `<span class="row-tag">${escMeta(t)}</span>`).join('') : '';
+      return `<div class="row-meta"><span class="row-kind">${escMeta(m[1].trim())}</span>${tags}</div>`; };
+    const safeCanonical = u => { const s = String(u || '').trim(); return /^\/writing\/[a-z0-9-]+\/?$/i.test(s) ? s : ''; };
+    const blogItem = p => {
+      const canonical = safeCanonical(p.canonical);
+      const cls = [canonical ? 'is-canonical' : '', canonical || p.href || p.pic ? '' : 'no-link'].filter(Boolean).join(' ');
+      return `
+      <li id="${autoAnchor(p, p.kind === 'Podcast' ? 'speaking-' : 'writing-', p.title)}"${cls ? ` class="${cls}"` : ''}>
         <span class="when">${p.date}${typeTopic(p.kind)}</span>
         <div>
-          ${p.href ? `<a class="title" href="${p.href}" target="_blank" rel="noopener">` : p.pic ? `<a class="title pic-link" href="${p.pic.src}" data-pic="${p.pic.src}" data-caption="${tq(p.pic.caption || p.title)}" data-alt="${tq(p.pic.alt || p.title)}">` : '<span class="title">'}<span class="title-text">${p.title}</span>${p.sub ? `<span class="${p.kind === 'Podcast' || /^(Originally published|v\d{4})/i.test(p.sub) ? 'sub-note' : 'subtitle'}">${inlineMd(p.sub)}</span>` : ''}${p.href || p.pic ? '</a>' : '</span>'}
+          ${canonical ? `<a class="title" href="${tq(canonical)}">` : p.href ? `<a class="title" href="${p.href}" target="_blank" rel="noopener">` : p.pic ? `<a class="title pic-link" href="${p.pic.src}" data-pic="${p.pic.src}" data-caption="${tq(p.pic.caption || p.title)}" data-alt="${tq(p.pic.alt || p.title)}">` : '<span class="title">'}<span class="title-text">${p.title}</span>${p.sub ? `<span class="${p.kind === 'Podcast' || /^(Originally published|v\d{4})/i.test(p.sub) ? 'sub-note' : 'subtitle'}">${inlineMd(p.sub)}</span>` : ''}${canonical || p.href || p.pic ? '</a>' : '</span>'}
           ${p.credit ? `<span class="credit-line">${p.credit}</span>` : ''}
           ${p.desc ? `<p class="desc">${inlineMd(p.desc)}</p>` : ''}
           ${(() => { const g = p.gallery || (p.galleryOf && ((S.tech || []).find(t => t.anchor === p.galleryOf) || {}).gallery); return g ? galleryStrip(g, 'writing-' + (p.galleryOf || autoAnchor(p, 'writing-', p.title)), p.title) : ''; })()}
@@ -2594,9 +2620,10 @@ function linkLabel(url) {
         </div>
         ${p.links ? `<div class="alt-links">${p.links.map(l => l.pic ? `<a class="alt-link pic-link" href="${l.pic}" data-pic="${l.pic}" data-caption="${tq((p.pic && p.pic.caption) || p.title)}" data-alt="${tq((p.pic && p.pic.alt) || p.title)}">${l.label} ${lucide('image')}</a>` : !l.href && !l.section ? `<span class="alt-link is-soon">${l.label}</span>` : l.section
           ? `<a class="alt-link" href="#${l.page}" data-jump="${l.section}">${l.label.replace(/^([^:]+):\s+/, '<span class="lbl-lead">$1<span class="lbl-colon">:</span></span> ')} ${lucide('arrow-right')}</a>`   // stays on the site; "Related policy:" breaks onto its own line on desktop
-          : `<a class="alt-link${l.href === p.href ? ' is-default' : ''}" href="${l.href}" target="_blank" rel="noopener">${l.label} ${lucide('arrow-up-right')}</a>`).join('')}</div>` : ''}
+          : `<a class="alt-link${!canonical && l.href === p.href ? ' is-default' : ''}" href="${l.href}" target="_blank" rel="noopener">${l.label} ${lucide('arrow-up-right')}</a>`).join('')}</div>` : ''}
+        ${canonical ? rowMeta(p.kind) : ''}
       </li>
-    `;
+    `; };
     document.getElementById('blog-list').innerHTML = S.blog.filter(p => p.kind !== 'Podcast').map(blogItem).join('');
     document.getElementById('podcast-list').innerHTML = S.blog.filter(p => p.kind === 'Podcast').map(blogItem).join('');
 

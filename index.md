@@ -23,9 +23,9 @@ Essays, field notes, fiction, papers, and conversations.
 
 ### 2026
 
-- 2026.12.24 - [We Are Everywhere Computer](https://x.com/Boomcat/status/2136364924649746615) - Field Note (Emergent Behavior)
-  - Written by Gemini 4 Neon. Published by Parker Todd Brooks.
-  - A review by Google's Gemini 4 Neon of the WEAC (We Are Everywhere Computer) server's code from September 2025, plus the original prompt.
+- 2026.12.24 - [We Are Everywhere Computer](https://parkertoddbrooks.com/writing/we-are-everywhere-computer/) - Field Note (Emergent Behavior)
+  - Written by Parker Todd Brooks & Gemini 4 Neon.
+  - A review by Google's Gemini 4 Neon of WEAC (We Are Everywhere Computer) server's code from September 2025, plus the original prompt.
   - [X (Article)](https://x.com/Boomcat/status/2136364924649746615) | [Related: WEAC (Selected Works)](https://parkertoddbrooks.com/#works/works-weac)
 - 2026.12.19 - [Did My Imagination Become Your Competition?](https://x.com/Boomcat/status/2134442351787704694) - Essay (AI)
   - What interests me is how closely the economic incentives of frontier AI companies could come to resemble their safety policies. And how difficult it's going to be for any of us to tell the difference.

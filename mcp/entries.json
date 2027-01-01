@@ -9,8 +9,12 @@
       "tags": [
         "Emergent Behavior"
       ],
-      "text": "A review by Google’s Gemini 4 Neon of the WEAC (We Are Everywhere Computer) server’s code from September 2025, plus the original prompt.\n\nCredit: Written by Gemini 4 Neon. Published by Parker Todd Brooks.\n\n- [X](https://x.com/Boomcat/status/2136364924649746615)\n- [X (Article)](https://x.com/Boomcat/status/2136364924649746615)\n- [Related: WEAC (Selected Works)](https://parkertoddbrooks.com/#works/works-weac)",
+      "text": "A review by Google’s Gemini 4 Neon of WEAC (We Are Everywhere Computer) server’s code from September 2025, plus the original prompt.\n\nCredit: Written by Parker Todd Brooks & Gemini 4 Neon.\n\n- [Canonical page](https://parkertoddbrooks.com/writing/we-are-everywhere-computer/)\n- [X](https://x.com/Boomcat/status/2136364924649746615)\n- [X (Article)](https://x.com/Boomcat/status/2136364924649746615)\n- [Related: WEAC (Selected Works)](https://parkertoddbrooks.com/#works/works-weac)",
       "links": [
+        {
+          "label": "Canonical page",
+          "url": "https://parkertoddbrooks.com/writing/we-are-everywhere-computer/"
+        },
         {
           "label": "X",
           "url": "https://x.com/Boomcat/status/2136364924649746615"
