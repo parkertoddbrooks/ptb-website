@@ -28,7 +28,7 @@ const manifest = root + 'scripts/dev-kit.lock.json';
 const lock = write ? { revision: git('rev-parse', 'HEAD').toString().trim(), files: {} }
                    : JSON.parse(readFileSync(manifest));
 const html = readFileSync(root + 'index.html', 'utf8');
-const shell = write ? null : {"connect": {"css": ["/css/connect-mcp.css?v=7ceb9f11"], "js": ["/js/connect-mcp.js?v=252733d7"]}};
+const shell = write ? null : {"connect": {"css": ["/css/connect-mcp.css?v=7ceb9f11"], "js": ["/js/connect-mcp.js?v=a0a9bc02"]}};
 const assets = files.map(source => {
   const tool = source.endsWith('.mjs');
   const kind = extname(source).slice(1);
